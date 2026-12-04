@@ -1,14 +1,16 @@
-import { getInjectableHTML } from "@/utils/text";
 import { Box, Button, Image, Link } from "@chakra-ui/react";
+import { useSortable } from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import useGlobalState from "@hooks/use-global-state";
 import { RESOURCE_SIZE } from "@static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
 import useTranslation from "next-translate/useTranslation";
 import React from "react";
 import { LuCheck, LuDelete, LuGripVertical, LuLink, LuPencil, LuX } from "react-icons/lu";
-import { SortableElement } from "react-sortable-hoc";
 
-const GalleryItemsRow: any = SortableElement(({ itemDetails, onDelete, onEdit }) => {
+import { getInjectableHTML } from "@/utils/text";
+
+const GalleryItemsRow = ({ id, itemDetails, onDelete, onEdit }: any) => {
   const { t } = useTranslation();
   const { title, customDescripition, moreLinks, fileName, truncated } = itemDetails;
   const { currentGroup } = useGlobalState();
@@ -18,13 +20,35 @@ const GalleryItemsRow: any = SortableElement(({ itemDetails, onDelete, onEdit })
     RESOURCE_SIZE.LIST_THUMBNAIL
   );
 
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id
+  });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1
+  };
+
   return (
-    <tr>
+    <tr ref={setNodeRef} style={style}>
       <Box as="td" w="16rem">
-        <LuGripVertical cursor="move" /> {title}
+        <Box as="span" display="inline-flex" alignItems="center" gap={2}>
+          <Box
+            as="span"
+            display="inline-flex"
+            cursor="grab"
+            style={{ touchAction: "none" }}
+            {...attributes}
+            {...listeners}
+          >
+            <LuGripVertical />
+          </Box>
+          {title}
+        </Box>
       </Box>
       <td>
-        <Image src={imgUrl} />
+        <Image src={imgUrl} alt={title || "Gallery image"} />
       </td>
       <td>
         <Box
@@ -57,6 +81,6 @@ const GalleryItemsRow: any = SortableElement(({ itemDetails, onDelete, onEdit })
       </td>
     </tr>
   );
-});
+};
 
 export default GalleryItemsRow;

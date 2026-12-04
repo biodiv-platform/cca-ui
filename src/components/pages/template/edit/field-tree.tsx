@@ -1,6 +1,5 @@
-import "react-sortable-tree/style.css";
-
 import { IconButton } from "@chakra-ui/react";
+import SortableTree from "@components/@core/sortable-tree";
 import styled from "@emotion/styled";
 import CalendarIcon from "@icons/calendar";
 import DeleteIcon from "@icons/delete";
@@ -19,7 +18,6 @@ import TitleIcon from "@icons/title";
 import { FORM_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
 import React from "react";
-import SortableTree from "react-sortable-tree";
 
 import { Tooltip } from "@/components/ui/tooltip";
 

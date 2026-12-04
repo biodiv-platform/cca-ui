@@ -10,11 +10,12 @@ import { NextSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
 import React, { useEffect, useState } from "react";
 
-import ParticipateCard from "./participate-card";
-import EditIcon from "@/icons/edit";
 import { useLocalRouter } from "@/components/@core/local-link";
+import EditIcon from "@/icons/edit";
 import { Role } from "@/interfaces/custom";
 import { hasAccess } from "@/utils/auth";
+
+import ParticipateCard from "./participate-card";
 
 export default function TemplateParticipateListPageComponent() {
   const [templates, setTemplates] = useState<any>();

@@ -1,9 +1,7 @@
-import "react-sortable-tree/style.css";
-
 import { IconButton } from "@chakra-ui/react";
+import SortableTree, { toggleExpandedForAll } from "@components/@core/sortable-tree";
 import CopyIcon from "@icons/copy";
 import React, { useState } from "react";
-import SortableTree, { toggleExpandedForAll } from "react-sortable-tree";
 
 import { PageListContainer } from "./field-tree";
 import useTemplate from "./use-template";

@@ -2,12 +2,12 @@ import { Box, Button, ButtonGroup } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
 import React, { useState } from "react";
 
+import MiniGroupGalleryItem from "@/components/pages/home/group/mini-group-gallery/mini-group-gallery-item";
 import AddIcon from "@/icons/add";
 
 import CreateMiniGalleryForm from "./create";
 import EditMiniGalleryForm from "./edit";
 import MiniGalleryItem from "./mini-gallery-item";
-import MiniGroupGalleryItem from "@/components/pages/home/group/mini-group-gallery/mini-group-gallery-item";
 
 export default function MiniGallery({
   miniGallery,

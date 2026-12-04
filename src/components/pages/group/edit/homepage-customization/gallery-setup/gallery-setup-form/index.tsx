@@ -1,4 +1,4 @@
-import { Box, Button, ColorPicker, Flex, HStack, parseColor, Portal, Text } from "@chakra-ui/react";
+import { Box, Button, ColorPicker, HStack, parseColor, Portal } from "@chakra-ui/react";
 import { CheckboxField } from "@components/form/checkbox";
 import { SelectInputField } from "@components/form/select";
 import { SubmitButton } from "@components/form/submit-button";
@@ -6,23 +6,23 @@ import { TextBoxField } from "@components/form/text";
 import SITE_CONFIG from "@configs/site-config";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useGlobalState from "@hooks/use-global-state";
+import dynamic from "next/dynamic";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuArrowLeft } from "react-icons/lu";
 import * as Yup from "yup";
 
 import TranslationTab from "@/components/pages/common/translation-tab";
+import {
+  axCreateGroupHomePageGallery,
+  axInsertMiniGroupHomePageGallery
+} from "@/services/usergroup.service";
 import { axCreateHomePageGallery, axMiniInsertHomePageGallery } from "@/services/utility.service";
 import notification, { NotificationType } from "@/utils/notification";
 
 import { galleryFieldValidationSchema } from "./common";
 import NewResourceForm from "./new-resource-form";
-import dynamic from "next/dynamic";
-import {
-  axCreateGroupHomePageGallery,
-  axInsertMiniGroupHomePageGallery
-} from "@/services/usergroup.service";
 
 const WYSIWYGField = dynamic(() => import("@components/form/wysiwyg"), { ssr: false });
 

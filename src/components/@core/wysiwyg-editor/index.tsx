@@ -1,6 +1,6 @@
 /* eslint-disable simple-import-sort/imports */
-import "tinymce/skins/ui/oxide/content.min.css";
-import "tinymce/skins/ui/oxide/skin.min.css";
+import "tinymce/skins/ui/oxide/content.css";
+import "tinymce/skins/ui/oxide/skin.css";
 
 import "tinymce/tinymce";
 import "tinymce/models/dom/model";
@@ -29,6 +29,7 @@ export default function WYSIWYGEditor({
 }: WYSIWYGEditorProps) {
   return (
     <Editor
+      licenseKey="gpl"
       {...props}
       init={{
         skin: false,

@@ -42,7 +42,7 @@ export default function UserGroups({ name, label }: IUserGroupsProps) {
       </Button>
       <Collapsible.Root open={open} unmountOnExit={true}>
         <Collapsible.Content>
-          <Input  onChange={onQuery} placeholder={t("header:search")} />
+          <Input onChange={onQuery} placeholder={t("header:search")} />
           <CheckBoxItems
             options={filterGroups}
             defaultValue={field.value}

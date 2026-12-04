@@ -78,7 +78,13 @@ export default function GroupPost({
 
   return (
     <>
-      <Button variant="plain" colorPalette="blue" ref={editButtonRef} onClick={onEditClick} fontWeight={"bold"}>
+      <Button
+        variant="plain"
+        colorPalette="blue"
+        ref={editButtonRef}
+        onClick={onEditClick}
+        fontWeight={"bold"}
+      >
         {t("common:edit")}
         <EditIcon />
       </Button>
@@ -105,10 +111,9 @@ export default function GroupPost({
           ))}
       </SimpleGrid>
 
-
       <Collapsible.Root open={open} unmountOnExit={true} p={4}>
         <Collapsible.Content>
-            <Input onChange={onQuery} placeholder={t("header:search")} />
+          <Input onChange={onQuery} placeholder={t("header:search")} />
 
           {groups?.length > 0 ? (
             <CheckBoxItems

@@ -2,6 +2,7 @@ import { Box, Flex, HStack, IconButton, Link, Stack, useDisclosure } from "@chak
 import SITE_CONFIG from "@configs/site-config";
 import React from "react";
 import { LuMenu, LuX } from "react-icons/lu";
+
 import NavbarAuthOption from "./auth-option";
 import GroupListItem from "./group-list-item";
 import LanguageSwitcher from "./language-switcher";

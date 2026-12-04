@@ -1,8 +1,9 @@
-@import "./nprogress.scss";
-@import "./transitions.scss";
-@import "./table.scss";
-@import "./components.scss";
-@import "./page.scss";
+@use "./nprogress.scss";
+@use "./transitions.scss";
+@use "./table.scss";
+@use "./components.scss";
+@use "./page.scss";
+@use "maplibre-gl/dist/maplibre-gl.css";
 
 :root {
   --heading-height: 124px;

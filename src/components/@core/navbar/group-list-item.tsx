@@ -1,4 +1,4 @@
-import { Box, Flex, Image, Input, Link, Menu, Portal, Text } from "@chakra-ui/react";
+import { Flex, Image, Input, Menu, Portal, Text } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import useGlobalState from "@hooks/use-global-state";
 import debounce from "debounce-promise";
@@ -57,9 +57,7 @@ const GroupListItem = () => {
                         aria-label={`${g.name} Logo`}
                         mr={2}
                       />
-                      <Text lineHeight="1rem">
-                        {g.name} {console.info(g.name, groupURL)}
-                      </Text>
+                      <Text lineHeight="1rem">{g.name}</Text>
                     </Flex>
                   </a>
                 </Menu.Item>

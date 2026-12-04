@@ -9,7 +9,7 @@ export default function FollowActionButton({
   resourceId,
   toggleFollowFunc,
   followTitle,
-  unFollowTitle,
+  unFollowTitle
 }) {
   const [isFollowing, setIsFollowing] = useState(following);
 

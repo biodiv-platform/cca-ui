@@ -1,8 +1,9 @@
 import { Badge, Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
-import { Tooltip } from "@/components/ui/tooltip";
-import { IoInformationCircleOutline } from "react-icons/io5";
 import { axGetIUCNAggregation, GBIFSearchBuffers } from "@services/cca.service";
 import React, { useEffect, useState } from "react";
+import { IoInformationCircleOutline } from "react-icons/io5";
+
+import { Tooltip } from "@/components/ui/tooltip";
 
 interface IUCNAggregation {
   iucnRedListCategory: string;
@@ -67,7 +68,14 @@ export default function IUCNAggregation({
   return (
     <Box borderRadius="md" boxShadow="md" overflow="hidden">
       {/* Header Panel */}
-      <Box bg="teal.500" px={6} py={4} display="flex" justifyContent="space-between" alignItems="center">
+      <Box
+        bg="teal.500"
+        px={6}
+        py={4}
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+      >
         <HStack gap={2}>
           <Heading size="md" color="white">
             IUCN Red List Categories (Click to filter)
@@ -79,7 +87,12 @@ export default function IUCNAggregation({
           </Tooltip>
         </HStack>
         {selectedIucnCategory && (
-          <Button size="xs" colorPalette="white" variant="outline" onClick={() => onSelectIucnCategory(null)}>
+          <Button
+            size="xs"
+            colorPalette="white"
+            variant="outline"
+            onClick={() => onSelectIucnCategory(null)}
+          >
             Clear Filter
           </Button>
         )}
@@ -111,12 +124,16 @@ export default function IUCNAggregation({
                     onClick={() => onSelectIucnCategory(agg.iucnRedListCategory)}
                     cursor="pointer"
                     bg={selectedIucnCategory === agg.iucnRedListCategory ? "teal.50" : undefined}
-                    _hover={{ bg: selectedIucnCategory === agg.iucnRedListCategory ? "teal.100" : "gray.50" }}
+                    _hover={{
+                      bg: selectedIucnCategory === agg.iucnRedListCategory ? "teal.100" : "gray.50"
+                    }}
                   >
                     <Table.Cell>
                       <Badge
                         colorPalette={getIUCNColor(agg.iucnRedListCategory)}
-                        fontWeight={selectedIucnCategory === agg.iucnRedListCategory ? "bold" : "normal"}
+                        fontWeight={
+                          selectedIucnCategory === agg.iucnRedListCategory ? "bold" : "normal"
+                        }
                       >
                         {agg.iucnRedListCategory}
                       </Badge>

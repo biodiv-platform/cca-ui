@@ -1,9 +1,10 @@
-import { RESOURCE_SIZE } from "@/static/constants";
-import { getNextResourceThumbnail, RESOURCE_CTX } from "@/utils/media";
-import { Box, Button, chakra, GridItem, Image, SimpleGrid, Carousel } from "@chakra-ui/react";
+import { Box, Button, Carousel, chakra, GridItem, Image, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
 import React from "react";
+
+import { RESOURCE_SIZE } from "@/static/constants";
+import { getNextResourceThumbnail, RESOURCE_CTX } from "@/utils/media";
 
 export default function WhyThisPortal({ items }) {
   if (!items?.length) return null;

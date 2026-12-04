@@ -1,8 +1,7 @@
-import { Box, Button, ColorPicker, HStack, Image, parseColor, Portal } from "@chakra-ui/react";
+import { Box, Button, ColorPicker, HStack, parseColor, Portal } from "@chakra-ui/react";
 import { SelectInputField } from "@components/form/select";
 import { SubmitButton } from "@components/form/submit-button";
 import { TextBoxField } from "@components/form/text";
-import { TextAreaField } from "@components/form/textarea";
 import ImageUploaderField from "@components/pages/group/common/image-uploader-field";
 import SITE_CONFIG from "@configs/site-config";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -10,17 +9,18 @@ import {
   axEditGroupHomePageGallery,
   axEditMiniGroupHomePageGallery
 } from "@services/usergroup.service";
-import { NotificationType } from "@utils/notification";
 import notification from "@utils/notification";
+import { NotificationType } from "@utils/notification";
+import dynamic from "next/dynamic";
 import useTranslation from "next-translate/useTranslation";
 import React, { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuArrowLeft } from "react-icons/lu";
 import * as Yup from "yup";
 
-import { galleryFieldValidationSchema } from "./common";
 import TranslationTab from "@/components/pages/common/translation-tab";
-import dynamic from "next/dynamic";
+
+import { galleryFieldValidationSchema } from "./common";
 
 const WYSIWYGField = dynamic(() => import("@components/form/wysiwyg"), { ssr: false });
 

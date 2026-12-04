@@ -21,7 +21,7 @@ interface DateRangeFilterProp {
 import {
   AccordionItem,
   AccordionItemContent,
-  AccordionItemTrigger,
+  AccordionItemTrigger
 } from "@/components/ui/accordion";
 
 export default function DateRangeFilter({ filterKey, translateKey }: DateRangeFilterProp) {
@@ -32,7 +32,7 @@ export default function DateRangeFilter({ filterKey, translateKey }: DateRangeFi
       filter[filterKey.min]
         ? [
             dayjs(filter[filterKey.min]).toDate(),
-            filter[filterKey.max] ? dayjs(filter[filterKey.max]).toDate() : null,
+            filter[filterKey.max] ? dayjs(filter[filterKey.max]).toDate() : null
           ]
         : [null, null],
     []

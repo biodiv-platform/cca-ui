@@ -17,15 +17,11 @@ import { SwitchField } from "@components/form/switch";
 import { TextBoxField } from "@components/form/text";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useGlobalState from "@hooks/use-global-state";
-
-import { Role } from "@interfaces/custom";
 import {
   axCreateMiniGroupGallery,
   axUpdateGroupHomePageDetails,
   axUserGroupCreate
 } from "@services/usergroup.service";
-import { hasAccess } from "@utils/auth";
-import dayjs, { dateToUTC, parseDate } from "@utils/date";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
 import React, { useState } from "react";
@@ -34,18 +30,18 @@ import { LuCheck, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import * as Yup from "yup";
 
 import EditIcon from "@/icons/edit";
-
-import AdminInviteField from "../common/admin-invite-field";
-import ImageUploaderField from "../common/image-uploader-field";
-import { STATIC_GROUP_PAYLOAD } from "../common/static";
-import GallerySetupFrom from "../edit/homepage-customization/gallery-setup/gallery-setup-form";
-import GallerySetupTable from "../edit/homepage-customization/gallery-setup/gallery-setup-tabel";
 import HomeIcon from "@/icons/home";
 import ImageIcon from "@/icons/image";
 import UserCheckIcon from "@/icons/user-check";
 import { GallerySlider } from "@/interfaces/userGroup";
-import AreaDrawField from "../common/area-draw-field";
+
 import MiniGallery from "../../admin/homegallery/mini-gallery";
+import AdminInviteField from "../common/admin-invite-field";
+import AreaDrawField from "../common/area-draw-field";
+import ImageUploaderField from "../common/image-uploader-field";
+import { STATIC_GROUP_PAYLOAD } from "../common/static";
+import GallerySetupFrom from "../edit/homepage-customization/gallery-setup/gallery-setup-form";
+import GallerySetupTable from "../edit/homepage-customization/gallery-setup/gallery-setup-tabel";
 
 interface GroupCreatePageComponentProps {
   languages;
@@ -118,7 +114,6 @@ export default function CreateGroupPageComponent({ languages }: GroupCreatePageC
       showDesc: true
     }
   });
-  const isAdmin = hasAccess([Role.Admin]);
 
   const handleFormSubmit = async () => {
     const { founder, moderator, ...otherValues } = hForm.getValues();

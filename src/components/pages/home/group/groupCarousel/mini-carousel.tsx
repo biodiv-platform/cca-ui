@@ -1,24 +1,23 @@
-import React, { memo, useMemo } from "react";
 import {
   Box,
   Button,
+  Carousel,
   chakra,
+  GridItem,
+  Heading,
   Image,
   SimpleGrid,
-  Carousel,
-  Stack,
-  Heading,
-  GridItem
+  Stack
 } from "@chakra-ui/react";
-
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
+import React, { memo, useMemo } from "react";
+import { LuMoveRight } from "react-icons/lu";
 
 import { RESOURCE_SIZE } from "@/static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@/utils/media";
 import { getInjectableHTML } from "@/utils/text";
 
-import { LuMoveRight } from "react-icons/lu";
 import Statistics from "../../statistics";
 
 /* ------------ helper: stable dangerouslySetInnerHTML object ------------ */
@@ -298,14 +297,15 @@ const CarouselShell = memo(function CarouselShell({
 /* ---------------- Mini Carousel (SSR-only) ---------------- */
 export default function MiniCarousel({ featured, aggregationData }: any) {
   const { gallerySlider, slidesPerView = 1 } = featured || {};
-  if (!gallerySlider?.length) return null;
-
-  const bgColor = gallerySlider[0]?.bgColor || "white";
 
   const isCta = useMemo(() => {
     const ctaValues = ["cta", "सीटीए", "कॉल टू एक्शन"];
     return !ctaValues.includes((featured?.title || "").toLowerCase());
   }, [featured?.title]);
+
+  if (!gallerySlider?.length) return null;
+
+  const bgColor = gallerySlider[0]?.bgColor || "white";
 
   return (
     <Box bg={bgColor}>

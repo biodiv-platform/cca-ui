@@ -25,6 +25,8 @@ export default function GroupCarousel({ featured }) {
           md: hasTitle ? "1/3" : "1/4" // Dynamically adjust grid span
         }}
         position="relative"
+        minW={0}
+        overflow="hidden"
       >
         <Carousel.Root
           slideCount={featured.length}
@@ -32,7 +34,7 @@ export default function GroupCarousel({ featured }) {
           gap="4"
           position="relative"
           colorPalette="white"
-          autoplay={{ delay: 5000 }}
+          autoplay={{ delay: 10000 }}
           page={page}
           onPageChange={(e) => setPage(e.page)}
         >
@@ -40,7 +42,7 @@ export default function GroupCarousel({ featured }) {
             <Carousel.ItemGroup width="full">
               {featured.map((item, index) => (
                 <Carousel.Item key={index} index={index}>
-                  <Slide resource={item} />
+                  <Slide resource={item} priority={index === 0} />
                 </Carousel.Item>
               ))}
             </Carousel.ItemGroup>

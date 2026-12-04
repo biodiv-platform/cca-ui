@@ -59,14 +59,13 @@ function getInitials(name: string) {
 
 interface AvatarGroupProps extends GroupProps, SlotRecipeProps<"avatar"> {}
 
-export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
-  props,
-  ref
-) {
-  const { size, variant, borderless, ...rest } = props;
-  return (
-    <ChakraAvatar.PropsProvider value={{ size, variant, borderless }}>
-      <Group gap="0" spaceX="-3" ref={ref} {...rest} />
-    </ChakraAvatar.PropsProvider>
-  );
-});
+export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
+  function AvatarGroup(props, ref) {
+    const { size, variant, borderless, ...rest } = props;
+    return (
+      <ChakraAvatar.PropsProvider value={{ size, variant, borderless }}>
+        <Group gap="0" spaceX="-3" ref={ref} {...rest} />
+      </ChakraAvatar.PropsProvider>
+    );
+  }
+);

@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports
 import { useEffect, useLayoutEffect as useOriginalLayoutEffect } from "react";
 
 // Silence silly warning

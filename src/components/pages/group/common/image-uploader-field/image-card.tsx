@@ -24,13 +24,7 @@ export default function ResourceCard({ resource, setValue, imageSize, simpleUplo
       position="relative"
       p={simpleUpload ? 0 : 2}
     >
-      <Image
-        objectFit="contain"
-        h="full"
-        w="full"
-        borderRadius="md"
-        src={imageURL}
-      />
+      <Image objectFit="contain" h="full" w="full" borderRadius="md" src={imageURL} />
       {!disabled && (
         <CloseButton position="absolute" top={0} right={0} size="lg" onClick={handleRemovePhoto} />
       )}

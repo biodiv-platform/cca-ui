@@ -1,4 +1,4 @@
-import {  AlertTitle } from "@chakra-ui/react";
+import { AlertTitle } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
 import React, { useMemo } from "react";
 
@@ -14,8 +14,8 @@ export default function FormUploadMessage() {
       uploadStatus === null
         ? { status: "info", message: t("map:upload_progress") }
         : uploadStatus
-        ? { status: "success", message: t("map:upload_success") }
-        : { status: "error", message: t("map:upload_error") },
+          ? { status: "success", message: t("map:upload_success") }
+          : { status: "error", message: t("map:upload_error") },
     [uploadStatus]
   );
 

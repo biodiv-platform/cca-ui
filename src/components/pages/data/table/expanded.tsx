@@ -35,8 +35,8 @@ export default function ExpandedComponent(props) {
           key === keyToFind
             ? acc.concat(object)
             : typeof value === "object" && value
-            ? acc.concat(findCCAFieldValuesByKey(value, keyToFind))
-            : acc,
+              ? acc.concat(findCCAFieldValuesByKey(value, keyToFind))
+              : acc,
         []
       ) || []
     );

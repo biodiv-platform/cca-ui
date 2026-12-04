@@ -4,8 +4,8 @@ module.exports = {
   apps: [
     {
       name: "cca",
-      script: "yarn",
-      args: "start",
+      script: "pnpm",
+      args: "serve",
       interpreter: "none",
       instances: "max",
       exec_mode: "cluster"

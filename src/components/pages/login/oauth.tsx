@@ -1,27 +1,73 @@
 import { Box } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
+import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import notification from "@utils/notification";
-import React from "react";
-import GoogleLoginI from "react-google-login";
+import jwtDecode from "jwt-decode";
+import React, { useLayoutEffect, useRef, useState } from "react";
 
-const GoogleLogin: any = GoogleLoginI;
+interface IGoogleClaims {
+  email: string;
+  name: string;
+}
 
 export default function Oauth({ onSuccess, text, mb = 4 }) {
-  const onFailure = ({ error }) => {
-    notification(error);
-  };
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [buttonWidth, setButtonWidth] = useState<number>(0);
+
+  useLayoutEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const measure = () => {
+      const width = el.getBoundingClientRect().width;
+      if (width) setButtonWidth(Math.floor(width));
+    };
+
+    measure();
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <Box mb={mb} textAlign="center" lineHeight={1}>
-      <GoogleLogin
-        clientId={SITE_CONFIG.TOKENS.OAUTH_GOOGLE}
-        onAutoLoadFinished={() => null}
-        buttonText={text}
-        theme="dark"
-        onSuccess={onSuccess}
-        onFailure={onFailure}
-        cookiePolicy="single_host_origin"
-      />
+    <Box ref={containerRef} width="100%" mb={mb} display="flex" justifyContent="center" pb={2}>
+      {buttonWidth > 0 && (
+        <GoogleOAuthProvider
+          clientId={
+            typeof SITE_CONFIG.TOKENS.OAUTH_GOOGLE === "string"
+              ? SITE_CONFIG.TOKENS.OAUTH_GOOGLE
+              : ""
+          }
+        >
+          <GoogleLogin
+            theme="filled_blue"
+            text={text}
+            shape="rectangular"
+            width={buttonWidth}
+            onSuccess={(credentialResponse) => {
+              try {
+                const credential = credentialResponse.credential;
+
+                if (!credential) {
+                  notification("Google login failed: missing credential");
+                  return;
+                }
+
+                const claims = jwtDecode<IGoogleClaims>(credential);
+
+                onSuccess({
+                  profileObj: { email: claims.email, name: claims.name },
+                  tokenId: credential
+                });
+              } catch (err) {
+                notification("Google login failed");
+              }
+            }}
+            onError={() => notification("Google login failed")}
+          />
+        </GoogleOAuthProvider>
+      )}
     </Box>
   );
 }

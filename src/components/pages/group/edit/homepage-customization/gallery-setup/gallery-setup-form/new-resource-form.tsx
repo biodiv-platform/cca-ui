@@ -1,6 +1,5 @@
 import { TextBoxField } from "@components/form/text";
 import ImageUploaderField from "@components/pages/group/common/image-uploader-field";
-import SITE_CONFIG from "@configs/site-config";
 import useTranslation from "next-translate/useTranslation";
 import React from "react";
 

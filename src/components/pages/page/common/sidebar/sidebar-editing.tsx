@@ -1,8 +1,6 @@
-import "react-sortable-tree/style.css";
-
 import { useLocalRouter } from "@components/@core/local-link";
+import SortableTree from "@components/@core/sortable-tree";
 import React from "react";
-import SortableTree from "react-sortable-tree";
 
 import usePagesSidebar from "./use-pages-sidebar";
 

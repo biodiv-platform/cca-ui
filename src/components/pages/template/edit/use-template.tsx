@@ -1,10 +1,10 @@
+import { toggleExpandedForAll } from "@components/@core/sortable-tree";
 import SITE_CONFIG from "@configs/site-config";
 import { axPullTemplateTranslations, axUpdateTemplate } from "@services/cca.service";
 import { addOrUpdateObjectById, deleteObjectById } from "@utils/json";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
 import React, { createContext, useContext, useState } from "react";
-import { toggleExpandedForAll } from "react-sortable-tree";
 import uuid from "uuid-random";
 
 interface TemplateContextProps {

@@ -32,12 +32,7 @@ export default function DownloadButtons({ documentPath, documentId, title }) {
 
   return (
     <SimpleGrid columns={{ base: 1, md: 2 }} mb={4} gap={4}>
-      <Button
-        variant="outline"
-        onClick={downloadPDF}
-        disabled={!documentPath}
-        colorPalette="red"
-      >
+      <Button variant="outline" onClick={downloadPDF} disabled={!documentPath} colorPalette="red">
         <DownloadIcon />
         {t("document:download.title")}
       </Button>

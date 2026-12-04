@@ -1,10 +1,11 @@
-import { getInjectableHTML } from "@/utils/text";
 import { Box, Button, chakra, GridItem, Image, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
 import useTranslation from "next-translate/useTranslation";
 import React from "react";
 import { LuMoveRight } from "react-icons/lu";
+
+import { getInjectableHTML } from "@/utils/text";
 
 export default function Statistics({ stats, props, hasArrowIcon }) {
   const { t } = useTranslation();

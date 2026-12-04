@@ -45,7 +45,13 @@ export default function TagsShow({
           {tags?.map((tag) => (
             <LinkTag href={href} label={tag.label} key={tag?.label} />
           ))}
-          <IconButton variant="plain" colorPalette="blue" onClick={onToggle} aria-label="Edit" size={"xs"}>
+          <IconButton
+            variant="plain"
+            colorPalette="blue"
+            onClick={onToggle}
+            aria-label="Edit"
+            size={"xs"}
+          >
             <EditIcon />
           </IconButton>
         </Box>

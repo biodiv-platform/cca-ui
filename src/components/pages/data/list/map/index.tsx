@@ -1,64 +1,214 @@
-import "mapbox-gl/dist/mapbox-gl.css";
-
-import { Box } from "@chakra-ui/react";
-import ExternalBlueLink from "@components/@core/blue-link/external";
-import SITE_CONFIG from "@configs/site-config";
-import useGlobalState from "@hooks/use-global-state";
-import { Role } from "@interfaces/custom";
+import { Box, Flex, Text } from "@chakra-ui/react";
 import { axGetDataSummaryById } from "@services/cca.service";
-import { ENDPOINT, isBrowser } from "@static/constants";
-import { hasAccess } from "@utils/auth";
+import { mapStyles } from "@static/constants";
 import { getMapDataProps } from "@utils/location";
 import dynamic from "next/dynamic";
-import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import useResponseList from "../use-response-list";
 
-const NakshaMapboxList: any = dynamic(
-  () => import("naksha-components-react").then((mod: any) => mod.NakshaMapboxList),
+const CLUSTER_LAYER_ID = "clusters";
+const CLUSTER_COUNT_LAYER_ID = "cluster-count";
+const UNCLUSTERED_POINT_LAYER_ID = "unclustered-point";
+
+const ClusterMapView = dynamic(
+  () =>
+    import("react-map-gl/maplibre").then((mod) => {
+      const { Layer, Map: MapLibreMap, NavigationControl, Popup, Source } = mod;
+
+      return function ClusterMapInner({
+        geoJSON,
+        defaultViewState,
+        fetchMarkerInfo
+      }: {
+        geoJSON: any;
+        defaultViewState: any;
+        fetchMarkerInfo: (id: any) => Promise<any>;
+      }) {
+        const mapRef = useRef<any>(null);
+        const [hoveredMarker, setHoveredMarker] = useState<{
+          lngLat: [number, number];
+          id: any;
+        } | null>(null);
+        const [markerCache, setMarkerCache] = useState<Record<string, any>>({});
+
+        const handleClick = useCallback(
+          async (event: any) => {
+            const feature = event.features?.[0];
+            if (!feature) return;
+
+            if (feature.layer.id === CLUSTER_LAYER_ID) {
+              const clusterId = feature.properties.cluster_id;
+              const source = mapRef.current?.getSource("points");
+              if (source?.getClusterExpansionZoom) {
+                try {
+                  const zoom = await source.getClusterExpansionZoom(clusterId);
+                  mapRef.current?.easeTo({
+                    center: feature.geometry.coordinates,
+                    zoom,
+                    duration: 500
+                  });
+                } catch (e) {
+                  console.error(e);
+                }
+              }
+            } else if (feature.layer.id === UNCLUSTERED_POINT_LAYER_ID) {
+              const id = feature.properties.id;
+              setHoveredMarker({
+                lngLat: feature.geometry.coordinates,
+                id
+              });
+              if (!markerCache[id]) {
+                try {
+                  const data = await fetchMarkerInfo(id);
+                  setMarkerCache((prev) => ({ ...prev, [id]: data }));
+                } catch (e) {
+                  console.error("Error fetching marker details:", e);
+                }
+              }
+            }
+          },
+          [fetchMarkerInfo, markerCache]
+        );
+
+        const handleMouseMove = useCallback(
+          async (event: any) => {
+            const canvas = mapRef.current?.getCanvas?.();
+            const feature = event.features?.[0];
+
+            if (!feature) {
+              if (canvas) canvas.style.cursor = "default";
+              setHoveredMarker(null);
+              return;
+            }
+
+            if (canvas) canvas.style.cursor = "pointer";
+
+            if (feature.layer.id === UNCLUSTERED_POINT_LAYER_ID) {
+              const id = feature.properties.id;
+              setHoveredMarker({
+                lngLat: feature.geometry.coordinates,
+                id
+              });
+              if (!markerCache[id]) {
+                try {
+                  const data = await fetchMarkerInfo(id);
+                  setMarkerCache((prev) => ({ ...prev, [id]: data }));
+                } catch (e) {
+                  console.error("Error fetching marker details:", e);
+                }
+              }
+            }
+          },
+          [fetchMarkerInfo, markerCache]
+        );
+
+        const hoveredData = hoveredMarker ? markerCache[hoveredMarker.id] : null;
+        const popupTitle = hoveredData?.titlesValues?.[0]?.value || "Details";
+
+        return (
+          <MapLibreMap
+            ref={mapRef}
+            id="cca-data-map"
+            workerUrl="/maplibre-gl-worker.mjs"
+            initialViewState={defaultViewState}
+            minZoom={3}
+            style={{ width: "100%", height: "100%" }}
+            mapStyle={mapStyles[0].style}
+            interactiveLayerIds={[CLUSTER_LAYER_ID, UNCLUSTERED_POINT_LAYER_ID]}
+            onClick={handleClick}
+            onMouseMove={handleMouseMove}
+          >
+            <NavigationControl position="bottom-right" showZoom showCompass />
+
+            <Source
+              id="points"
+              type="geojson"
+              data={geoJSON}
+              cluster={true}
+              clusterMaxZoom={14}
+              clusterRadius={50}
+            >
+              <Layer
+                id={CLUSTER_LAYER_ID}
+                type="circle"
+                filter={["has", "point_count"]}
+                paint={{
+                  "circle-color": [
+                    "step",
+                    ["get", "point_count"],
+                    "#008cff",
+                    50,
+                    "#ffbf00",
+                    100,
+                    "#ff0000"
+                  ],
+                  "circle-radius": ["step", ["get", "point_count"], 20, 100, 30, 750, 40]
+                }}
+              />
+              <Layer
+                id={CLUSTER_COUNT_LAYER_ID}
+                type="symbol"
+                filter={["has", "point_count"]}
+                layout={{
+                  "text-field": "{point_count_abbreviated}",
+                  "text-size": 12
+                }}
+              />
+              <Layer
+                id={UNCLUSTERED_POINT_LAYER_ID}
+                type="circle"
+                filter={["!", ["has", "point_count"]]}
+                paint={{
+                  "circle-color": "#e53e3e",
+                  "circle-radius": 7,
+                  "circle-stroke-width": 2,
+                  "circle-stroke-color": "#ffffff"
+                }}
+              />
+            </Source>
+
+            {hoveredMarker && hoveredData && (
+              <Popup
+                longitude={hoveredMarker.lngLat[0]}
+                latitude={hoveredMarker.lngLat[1]}
+                closeButton={false}
+                offset={12}
+              >
+                <Box bg="white" p={1} maxW="260px">
+                  <Text fontSize="sm" fontWeight="bold" mb={1}>
+                    {popupTitle}
+                  </Text>
+                  <Flex direction="column" gap={0.5}>
+                    {hoveredData.values?.map((item: any, idx: number) => (
+                      <Flex key={idx} fontSize="xs" truncate>
+                        <Text as="span" fontWeight="bold" mr={1}>
+                          {item.name}:
+                        </Text>
+                        <Text as="span" truncate>
+                          {Array.isArray(item.value)
+                            ? item.value.map((v: any) => v.label).join(", ")
+                            : item.value}
+                        </Text>
+                      </Flex>
+                    ))}
+                  </Flex>
+                </Box>
+              </Popup>
+            )}
+          </MapLibreMap>
+        );
+      };
+    }),
   {
     ssr: false,
     loading: () => <p>Loading...</p>
   }
 );
 
-import { toaster } from "@/components/ui/toaster";
-
 export default function Map() {
-  const { t, lang } = useTranslation();
-  const { user } = useGlobalState();
-  const isAdmin = hasAccess([Role.Admin]);
-
-  const { addFilter, filter, map } = useResponseList();
-
-  const [selectedLayers, setSelectedLayers] = useState(filter.f.layers);
+  const { map } = useResponseList();
   const [mapData, setMapData] = useState([]);
-
-  const handleOnDownload = async (layerId) => {
-    console.debug(`Layer download requested ${layerId}`);
-    toaster.create({
-      title: t("common:success"),
-      description: (
-        <div>
-          {t("page:mail.sent")}{" "}
-          <ExternalBlueLink href="/user/download-logs">
-            {t("page:mail.download_logs")}
-          </ExternalBlueLink>
-        </div>
-      ),
-      // variant: "left-accent",
-      type: "success",
-      duration: 9000
-      // closable: true
-    });
-  };
-
-  useEffect(() => {
-    if (isBrowser) {
-      addFilter("layers", selectedLayers?.toString());
-    }
-  }, [selectedLayers]);
 
   useEffect(() => {
     if (map.length > 0) {
@@ -84,27 +234,10 @@ export default function Map() {
   return (
     <Box boxSize="full" width="full" height="calc(100vh - var(--heading-height))">
       {mapData.length > 0 ? (
-        <NakshaMapboxList
-          lang={lang}
-          clusterMarkers={geoJSON}
-          hoverFunction={fetchMarkerInfo}
+        <ClusterMapView
+          geoJSON={geoJSON}
           defaultViewState={defaultViewState}
-          loadToC={true}
-          showToC={false}
-          showLayerHoverPopup={false}
-          selectedLayers={selectedLayers}
-          onSelectedLayersChange={setSelectedLayers}
-          nakshaEndpointToken={`Bearer ${user.accessToken}`}
-          mapboxAccessToken={SITE_CONFIG.TOKENS.MAPBOX}
-          nakshaApiEndpoint={ENDPOINT.NAKSHA}
-          onLayerDownload={handleOnDownload}
-          canLayerShare={true}
-          geoserver={{
-            endpoint: ENDPOINT.GEOSERVER,
-            store: SITE_CONFIG.GEOSERVER.STORE,
-            workspace: SITE_CONFIG.GEOSERVER.WORKSPACE
-          }}
-          managePublishing={isAdmin}
+          fetchMarkerInfo={fetchMarkerInfo}
         />
       ) : (
         <p>No data available</p>

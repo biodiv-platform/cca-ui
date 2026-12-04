@@ -1,8 +1,9 @@
-import NextLink from "@/components/@core/next-link";
 import { Box, Link, Stack, Text } from "@chakra-ui/react";
 import { FORM_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
 import React, { useMemo } from "react";
+
+import NextLink from "@/components/@core/next-link";
 
 const NavigationLink = ({ href, children }) => (
   <NextLink href={href}>

@@ -45,7 +45,7 @@ export default function UserInfoSidebar({ user }: UserEditPageComponentProps) {
         </AspectRatio>
         <Box pl={{ base: 4, md: 0 }}>
           <Button type="button" as="label" cursor="pointer" w="full" colorPalette="blue">
-          <VisuallyHidden asChild>
+            <VisuallyHidden asChild>
               <input
                 type="file"
                 id="user-profile"

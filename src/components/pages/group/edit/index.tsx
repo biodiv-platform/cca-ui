@@ -4,17 +4,17 @@ import HomeIcon from "@icons/home";
 import ImageIcon from "@icons/image";
 import UserCheckIcon from "@icons/user-check";
 import { Role } from "@interfaces/custom";
-import { getParsedUser, hasAccess } from "@utils/auth";
+import { hasAccess } from "@utils/auth";
 import useTranslation from "next-translate/useTranslation";
 import React, { useState } from "react";
 
 import EditIcon from "@/icons/edit";
 
+import Wizard from "../../common/wizard";
 import ContactAdmin from "./contact-admin";
 import UserGroupEditForm from "./form";
 import GroupAdministratorsEditForm from "./group-administrator-edit-form";
 import GroupHomePageCustomization from "./homepage-customization";
-import Wizard from "../../common/wizard";
 
 interface GroupEditPageProps {
   speciesGroups;

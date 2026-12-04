@@ -1,4 +1,4 @@
-import { Link, Menu, Separator } from "@chakra-ui/react";
+import { Menu, Separator } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
 import useGlobalState from "@hooks/use-global-state";
 import { getPagesMenu } from "@utils/pages";

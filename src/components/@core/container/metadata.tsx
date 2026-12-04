@@ -1,5 +1,6 @@
 import SITE_CONFIG from "@configs/site-config";
 import useGlobalState from "@hooks/use-global-state";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { DefaultSeo } from "next-seo";
@@ -30,7 +31,10 @@ export default function Metadata() {
           ]
         }}
       />
-      {SITE_CONFIG.TRACKING.ENABLED && (
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
+      {SITE_CONFIG.TRACKING?.ENABLED && SITE_CONFIG.TRACKING?.GTM_ID && (
         <>
           {/* GTM Head Tag */}
           <Script

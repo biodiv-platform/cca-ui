@@ -1,4 +1,4 @@
-import { parse as p, ParseOptions, parseUrl as pUrl, stringify as s } from "query-string";
+import queryString, { ParseOptions } from "query-string";
 
 // extends existing `query-string` package and sets below option by default
 
@@ -8,10 +8,10 @@ const DEFAULT_OPTIONS: ParseOptions = {
   parseBooleans: true
 };
 
-export const stringify = (object) => s(object, DEFAULT_OPTIONS);
+export const stringify = (object) => queryString.stringify(object, DEFAULT_OPTIONS);
 
 export const parse = (object, arrayFields?: string[]) => {
-  const parsed = p(object, DEFAULT_OPTIONS);
+  const parsed = queryString.parse(object, DEFAULT_OPTIONS);
 
   // forces keys inside arrayFields to be parsed as array
   if (arrayFields) {
@@ -26,4 +26,4 @@ export const parse = (object, arrayFields?: string[]) => {
   return parsed;
 };
 
-export const parseUrl = (object) => pUrl(object, DEFAULT_OPTIONS);
+export const parseUrl = (object) => queryString.parseUrl(object, DEFAULT_OPTIONS);

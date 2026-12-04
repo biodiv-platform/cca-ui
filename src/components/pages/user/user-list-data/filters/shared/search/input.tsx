@@ -26,10 +26,10 @@ export default function TextFilterInput({ filterKey, label, mb = 0 }) {
   const hForm = useForm<any>({
     resolver: yupResolver(
       Yup.object().shape({
-        query: Yup.string(),
+        query: Yup.string()
       })
     ),
-    defaultValues: { query: defaultValue },
+    defaultValues: { query: defaultValue }
   });
 
   const handleOnChange = (v) => {
@@ -39,7 +39,7 @@ export default function TextFilterInput({ filterKey, label, mb = 0 }) {
   return (
     <FormProvider {...hForm}>
       <TextFilterForm onSubmit={hForm.handleSubmit(handleOnChange)}>
-        <TextBoxField name="query"  label={label} mb={mb} />
+        <TextBoxField name="query" label={label} mb={mb} />
         <IconButton variant="solid" colorPalette="blue" type="submit" aria-label={`Find ${label}`}>
           <LuSearch />
         </IconButton>

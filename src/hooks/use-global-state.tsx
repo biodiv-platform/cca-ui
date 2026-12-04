@@ -86,6 +86,11 @@ export const GlobalStateProvider = ({ initialState, children }: GlobalStateProvi
     getPageTree();
   }, [initialState.currentGroup?.id, initialState.languageId]);
 
+  useEffect(() => {
+    // Reconcile client state with actual browser auth cookies (restores accessToken client-side)
+    setUser(getParsedUser());
+  }, [initialState.user?.id]);
+
   useListener(() => {
     setUser(getParsedUser());
   }, [AUTHWALL.SUCCESS]);

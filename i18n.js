@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
 const { LANG } = require("./src/configs/site-config");
 
 module.exports = {
@@ -15,7 +14,6 @@ module.exports = {
     "/group/[groupName]/chart": ["chart"],
     "rgx:/map": ["page", "map"],
     "/chart": ["chart"],
-    "rgx:/admin": ["admin"],
     "rgx:/page/": ["page", "activity"],
     "rgx:/participate/": ["template"],
     "rgx:/register": ["user"],

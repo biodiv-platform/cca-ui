@@ -6,19 +6,24 @@ Community Conserved Areas UI
 [![typed with TypeScript](https://badgen.net/badge/icon/typescript?icon=typescript&label)](https://www.typescriptlang.org)
 [![framework: nextjs](https://badgen.net/badge/framework/next.js)](https://nextjs.org)
 
+## 🔧 Prerequisites
+
+1. Install [Node.js LTS](https://nodejs.org/)
+2. Install [pnpm 📦](https://pnpm.io/)
+
 ### 📦 Getting Started
 
 ```sh
-yarn install
+pnpm install
 cp src/configs/site-config.example.js src/configs/site-config.js  # setup with appropriate properties
-yarn start # will start development server on port 3000
+pnpm dev # will start development server on port 3000
 ```
 
 ### 👷 Production Build
 
 ```sh
-yarn build
-yarn serve           # will start production server
+pnpm build
+pnpm serve           # will start production server
 ```
 
 ### 📝 Generate TS Interfaces from Swagger UI
@@ -28,6 +33,10 @@ For end to end typesafe models this grately reduces chances of typos and amazing
 ```sh
 ./typegen.sh         # To regenerate modal(s) from microservices endpoints
 ```
+
+### 🔧 Configuration
+
+Code quality checks are done with `prettier` and `eslint`.
 
 ### 📄 License
 

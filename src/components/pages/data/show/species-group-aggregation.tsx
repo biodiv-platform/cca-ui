@@ -1,8 +1,9 @@
-import { Badge, Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
-import { Tooltip } from "@/components/ui/tooltip";
-import { IoInformationCircleOutline } from "react-icons/io5";
+import { Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
 import { axGetSpeciesGroupAggregation, GBIFSearchBuffers } from "@services/cca.service";
 import React, { useEffect, useState } from "react";
+import { IoInformationCircleOutline } from "react-icons/io5";
+
+import { Tooltip } from "@/components/ui/tooltip";
 
 interface SpeciesGroupAggregation {
   speciesGroup: string;
@@ -53,7 +54,14 @@ export default function SpeciesGroupAggregation({
   return (
     <Box borderRadius="md" boxShadow="md" overflow="hidden">
       {/* Header Panel */}
-      <Box bg="teal.500" px={6} py={4} display="flex" justifyContent="space-between" alignItems="center">
+      <Box
+        bg="teal.500"
+        px={6}
+        py={4}
+        display="flex"
+        justifyContent="space-between"
+        alignItems="center"
+      >
         <HStack gap={2}>
           <Heading size="md" color="white">
             Species Groups (Click to filter)
@@ -65,7 +73,12 @@ export default function SpeciesGroupAggregation({
           </Tooltip>
         </HStack>
         {selectedSpeciesGroup && (
-          <Button size="xs" colorPalette="white" variant="outline" onClick={() => onSelectSpeciesGroup(null)}>
+          <Button
+            size="xs"
+            colorPalette="white"
+            variant="outline"
+            onClick={() => onSelectSpeciesGroup(null)}
+          >
             Clear Filter
           </Button>
         )}
@@ -97,9 +110,13 @@ export default function SpeciesGroupAggregation({
                     onClick={() => onSelectSpeciesGroup(agg.speciesGroup)}
                     cursor="pointer"
                     bg={selectedSpeciesGroup === agg.speciesGroup ? "teal.50" : undefined}
-                    _hover={{ bg: selectedSpeciesGroup === agg.speciesGroup ? "teal.100" : "gray.50" }}
+                    _hover={{
+                      bg: selectedSpeciesGroup === agg.speciesGroup ? "teal.100" : "gray.50"
+                    }}
                   >
-                    <Table.Cell fontWeight={selectedSpeciesGroup === agg.speciesGroup ? "bold" : "normal"}>
+                    <Table.Cell
+                      fontWeight={selectedSpeciesGroup === agg.speciesGroup ? "bold" : "normal"}
+                    >
                       {agg.speciesGroup}
                     </Table.Cell>
                     <Table.Cell>{agg.totalCount.toLocaleString()}</Table.Cell>

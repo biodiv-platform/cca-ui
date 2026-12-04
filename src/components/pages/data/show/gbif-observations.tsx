@@ -1,4 +1,15 @@
-import { Badge, Box, Button, Heading, HStack, Link, Spinner, Stack, Table, Text } from "@chakra-ui/react";
+import {
+  Badge,
+  Box,
+  Button,
+  Heading,
+  HStack,
+  Link,
+  Spinner,
+  Stack,
+  Table,
+  Text
+} from "@chakra-ui/react";
 import { axGetGBIFObservations, GBIFSearchBuffers } from "@services/cca.service";
 import React, { useEffect, useState } from "react";
 import { LuExternalLink } from "react-icons/lu";
@@ -101,166 +112,178 @@ export default function GBIFObservations({
   return (
     <Stack gap={4} minW={0}>
       {/* GBIF Observations Table */}
-      <Box borderRadius="md" border="1px solid var(--chakra-colors-gray-300)" boxShadow="sm" overflow="hidden">
+      <Box
+        borderRadius="md"
+        border="1px solid var(--chakra-colors-gray-300)"
+        boxShadow="sm"
+        overflow="hidden"
+      >
         {/* Header Panel */}
         <Box bg="white" px={6} py={4} borderBottom="1px solid var(--chakra-colors-gray-300)">
           <Heading size="md" color="gray.800">
             GBIF Species Observations{" "}
             {totalCount > 0 &&
               `(${totalCount} species, ${totalOccurrenceRecords} occurrence records)`}
-          {selectedSpeciesGroup && (
-            <Badge ml={3} colorPalette="yellow">
-              Species: {selectedSpeciesGroup}
-            </Badge>
-          )}
-          {selectedIucnCategory && (
-            <Badge ml={3} colorPalette="orange">
-              IUCN: {selectedIucnCategory}
-            </Badge>
-          )}
-        </Heading>
-      </Box>
+            {selectedSpeciesGroup && (
+              <Badge ml={3} colorPalette="yellow">
+                Species: {selectedSpeciesGroup}
+              </Badge>
+            )}
+            {selectedIucnCategory && (
+              <Badge ml={3} colorPalette="orange">
+                IUCN: {selectedIucnCategory}
+              </Badge>
+            )}
+          </Heading>
+        </Box>
 
-      {/* Content Panel */}
-      <Box bg="white" p={6}>
-        {loading && aggregations.length === 0 ? (
-          <Box textAlign="center" py={8}>
-            <Spinner size="lg" />
-            <Text mt={4} color="gray.500">
-              Loading species data...
-            </Text>
-          </Box>
-        ) : (
-          <>
-            <Table.ScrollArea maxH="500px" borderWidth="1px" borderColor="gray.200" borderRadius="md">
-              <Table.Root size="sm" minW="640px" stickyHeader>
-                <Table.Header>
-                  <Table.Row>
-                    <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap" data-sticky bg="white">
-                      Scientific Name
-                    </Table.ColumnHeader>
-                    <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                      Species Group
-                    </Table.ColumnHeader>
-                    <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                      Observations
-                    </Table.ColumnHeader>
-                    <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                      IUCN Status
-                    </Table.ColumnHeader>
-                    <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                      IBP Species Page
-                    </Table.ColumnHeader>
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                  {aggregations.length === 0 ? (
+        {/* Content Panel */}
+        <Box bg="white" p={6}>
+          {loading && aggregations.length === 0 ? (
+            <Box textAlign="center" py={8}>
+              <Spinner size="lg" />
+              <Text mt={4} color="gray.500">
+                Loading species data...
+              </Text>
+            </Box>
+          ) : (
+            <>
+              <Table.ScrollArea
+                maxH="500px"
+                borderWidth="1px"
+                borderColor="gray.200"
+                borderRadius="md"
+              >
+                <Table.Root size="sm" minW="640px" stickyHeader>
+                  <Table.Header>
                     <Table.Row>
-                      <Table.Cell colSpan={5} textAlign="center" py={8}>
-                        <Text color="gray.500">No observations found</Text>
-                      </Table.Cell>
+                      <Table.ColumnHeader
+                        fontWeight="bold"
+                        whiteSpace="nowrap"
+                        data-sticky
+                        bg="white"
+                      >
+                        Scientific Name
+                      </Table.ColumnHeader>
+                      <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
+                        Species Group
+                      </Table.ColumnHeader>
+                      <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
+                        Observations
+                      </Table.ColumnHeader>
+                      <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
+                        IUCN Status
+                      </Table.ColumnHeader>
+                      <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
+                        IBP Species Page
+                      </Table.ColumnHeader>
                     </Table.Row>
-                  ) : (
-                    aggregations.map((agg, index) => (
-                    <Table.Row key={`${agg.scientificName}-${index}`}>
-                      <Table.Cell fontStyle="italic" whiteSpace="nowrap" data-sticky bg="white">
-                        <Link
-                          href={`https://www.gbif.org/taxon/${agg.taxonKey}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          color="teal.600"
-                          _hover={{ textDecoration: "underline" }}
-                        >
-                          <HStack gap={1} display="inline-flex" alignItems="center">
-                            <Text as="span">{agg.scientificName}</Text>
-                            <LuExternalLink size={16} />
-                          </HStack>
-                        </Link>
-                      </Table.Cell>
-                      <Table.Cell whiteSpace="nowrap">
-                        {agg.speciesGroup ? (
-                          <Text>{agg.speciesGroup}</Text>
-                        ) : (
-                          <Text color="gray.400" fontSize="sm">
-                            -
-                          </Text>
-                        )}
-                      </Table.Cell>
-                      <Table.Cell whiteSpace="nowrap">{agg.count.toLocaleString()}</Table.Cell>
-                      <Table.Cell whiteSpace="nowrap">
-                        {agg.iucnRedListCategory ? (
-                          agg.iucnLink ? (
+                  </Table.Header>
+                  <Table.Body>
+                    {aggregations.length === 0 ? (
+                      <Table.Row>
+                        <Table.Cell colSpan={5} textAlign="center" py={8}>
+                          <Text color="gray.500">No observations found</Text>
+                        </Table.Cell>
+                      </Table.Row>
+                    ) : (
+                      aggregations.map((agg, index) => (
+                        <Table.Row key={`${agg.scientificName}-${index}`}>
+                          <Table.Cell fontStyle="italic" whiteSpace="nowrap" data-sticky bg="white">
                             <Link
-                              href={agg.iucnLink}
+                              href={`https://www.gbif.org/taxon/${agg.taxonKey}`}
                               target="_blank"
                               rel="noopener noreferrer"
+                              color="teal.600"
+                              _hover={{ textDecoration: "underline" }}
                             >
                               <HStack gap={1} display="inline-flex" alignItems="center">
-                                <Badge colorPalette={getIUCNColor(agg.iucnRedListCategory)}>
-                                  {agg.iucnRedListCategory}
-                                </Badge>
+                                <Text as="span">{agg.scientificName}</Text>
                                 <LuExternalLink size={16} />
                               </HStack>
                             </Link>
-                          ) : (
-                            <Badge colorPalette={getIUCNColor(agg.iucnRedListCategory)}>
-                              {agg.iucnRedListCategory}
-                            </Badge>
-                          )
-                        ) : (
-                          <Text color="gray.400" fontSize="sm">
-                            -
-                          </Text>
-                        )}
-                      </Table.Cell>
-                      <Table.Cell whiteSpace="nowrap">
-                        {agg.speciesId ? (
-                          <Link
-                            href={`${IBP_SPECIES_PAGE_URL}/${agg.speciesId}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <HStack gap={1} display="inline-flex" alignItems="center">
-                              <Badge colorPalette="teal">IBP</Badge>
-                              <LuExternalLink size={16} />
-                            </HStack>
-                          </Link>
-                        ) : (
-                          <Text color="gray.400" fontSize="sm">
-                            -
-                          </Text>
-                        )}
-                      </Table.Cell>
-                    </Table.Row>
-                  )))}
-                </Table.Body>
-              </Table.Root>
-            </Table.ScrollArea>
+                          </Table.Cell>
+                          <Table.Cell whiteSpace="nowrap">
+                            {agg.speciesGroup ? (
+                              <Text>{agg.speciesGroup}</Text>
+                            ) : (
+                              <Text color="gray.400" fontSize="sm">
+                                -
+                              </Text>
+                            )}
+                          </Table.Cell>
+                          <Table.Cell whiteSpace="nowrap">{agg.count.toLocaleString()}</Table.Cell>
+                          <Table.Cell whiteSpace="nowrap">
+                            {agg.iucnRedListCategory ? (
+                              agg.iucnLink ? (
+                                <Link href={agg.iucnLink} target="_blank" rel="noopener noreferrer">
+                                  <HStack gap={1} display="inline-flex" alignItems="center">
+                                    <Badge colorPalette={getIUCNColor(agg.iucnRedListCategory)}>
+                                      {agg.iucnRedListCategory}
+                                    </Badge>
+                                    <LuExternalLink size={16} />
+                                  </HStack>
+                                </Link>
+                              ) : (
+                                <Badge colorPalette={getIUCNColor(agg.iucnRedListCategory)}>
+                                  {agg.iucnRedListCategory}
+                                </Badge>
+                              )
+                            ) : (
+                              <Text color="gray.400" fontSize="sm">
+                                -
+                              </Text>
+                            )}
+                          </Table.Cell>
+                          <Table.Cell whiteSpace="nowrap">
+                            {agg.speciesId ? (
+                              <Link
+                                href={`${IBP_SPECIES_PAGE_URL}/${agg.speciesId}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <HStack gap={1} display="inline-flex" alignItems="center">
+                                  <Badge colorPalette="teal">IBP</Badge>
+                                  <LuExternalLink size={16} />
+                                </HStack>
+                              </Link>
+                            ) : (
+                              <Text color="gray.400" fontSize="sm">
+                                -
+                              </Text>
+                            )}
+                          </Table.Cell>
+                        </Table.Row>
+                      ))
+                    )}
+                  </Table.Body>
+                </Table.Root>
+              </Table.ScrollArea>
 
-            {loading && aggregations.length > 0 && (
-              <Box textAlign="center" py={4}>
-                <Spinner size="md" />
-              </Box>
-            )}
+              {loading && aggregations.length > 0 && (
+                <Box textAlign="center" py={4}>
+                  <Spinner size="md" />
+                </Box>
+              )}
 
-            {hasMore && !loading && (
-              <Box textAlign="center" mt={4}>
-                <Button onClick={handleLoadMore} colorPalette="blue" variant="outline" size="sm">
-                  Load More
-                </Button>
-              </Box>
-            )}
+              {hasMore && !loading && (
+                <Box textAlign="center" mt={4}>
+                  <Button onClick={handleLoadMore} colorPalette="blue" variant="outline" size="sm">
+                    Load More
+                  </Button>
+                </Box>
+              )}
 
-            {!hasMore && aggregations.length > 0 && (
-              <Box textAlign="center" mt={4}>
-                <Text fontSize="sm" color="gray.500">
-                  All species loaded
-                </Text>
-              </Box>
-            )}
-          </>
-        )}
-      </Box>
+              {!hasMore && aggregations.length > 0 && (
+                <Box textAlign="center" mt={4}>
+                  <Text fontSize="sm" color="gray.500">
+                    All species loaded
+                  </Text>
+                </Box>
+              )}
+            </>
+          )}
+        </Box>
       </Box>
     </Stack>
   );

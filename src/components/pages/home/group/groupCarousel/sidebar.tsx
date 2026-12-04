@@ -1,13 +1,13 @@
-import NoSSR from "@/components/@core/no-ssr";
-import { preProcessContent } from "@/utils/pages.util";
-import { stripTags } from "@/utils/text";
-import { Box, Button, Center, Flex, Heading, Text } from "@chakra-ui/react";
+import { Box, Button, Center, Heading, Text } from "@chakra-ui/react";
 import BlurBox from "@components/@core/blur-box";
 import { RESOURCE_SIZE } from "@static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
 import useTranslation from "next-translate/useTranslation";
 import React, { useMemo } from "react";
 import { LuMoveRight } from "react-icons/lu";
+
+import NoSSR from "@/components/@core/no-ssr";
+import { preProcessContent } from "@/utils/pages.util";
 
 const ReadMore = ({ resource, readMoreButtonText, readMoreUIType }) => {
   const isButtonWithArrow = readMoreUIType?.toLowerCase() === "button_with_arrow";

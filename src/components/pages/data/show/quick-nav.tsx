@@ -65,7 +65,11 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveId(entry.target.id);
-            window.history.replaceState(null, "", `#${idToSlug[entry.target.id] ?? entry.target.id}`);
+            window.history.replaceState(
+              null,
+              "",
+              `#${idToSlug[entry.target.id] ?? entry.target.id}`
+            );
           }
         });
       },

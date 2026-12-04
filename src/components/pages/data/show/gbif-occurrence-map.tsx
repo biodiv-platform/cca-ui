@@ -5,7 +5,6 @@ import { GoogleMap, InfoWindow, LoadScriptNext } from "@react-google-maps/api";
 import { axGetGBIFOccurrenceLocations, GBIFSearchBuffers } from "@services/cca.service";
 import React, { useEffect, useMemo, useState } from "react";
 
-
 import { getCcaGeometry, getGeometryKinds } from "./cca-geometry";
 import GBIFSearchDistance from "./gbif-search-distance";
 import useTemplateResponseShow from "./use-template-response-show";
@@ -84,8 +83,7 @@ const toPaths = (geometry): google.maps.LatLngLiteral[][] => {
   }
 };
 
-const tierOf = (location: OccurrenceLocation): Tier =>
-  location.insidePolygon ? "cca" : "buffer";
+const tierOf = (location: OccurrenceLocation): Tier => (location.insidePolygon ? "cca" : "buffer");
 
 const markerScale = (recordCount: number) => Math.min(4 + Math.log10(recordCount + 1) * 2.5, 14);
 
@@ -126,7 +124,10 @@ export default function GBIFOccurrenceMap({
 
   // Only polygons have an inside; point CCAs just have the buffer around them. Points
   // and the other shapes are buffered by different distances.
-  const { hasPolygon, hasPoint, hasShape } = useMemo(() => getGeometryKinds(ccaGeometry), [ccaGeometry]);
+  const { hasPolygon, hasPoint, hasShape } = useMemo(
+    () => getGeometryKinds(ccaGeometry),
+    [ccaGeometry]
+  );
 
   // The server returns only locations inside the buffered area, and tested every raw record
   // against the exact shapes to set the tiers
@@ -255,7 +256,7 @@ export default function GBIFOccurrenceMap({
     });
 
     layer.setStyle((feature) => {
-      const location: ClassifiedLocation = feature.getProperty("location");
+      const location = feature.getProperty("location") as ClassifiedLocation;
       return {
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
@@ -270,7 +271,9 @@ export default function GBIFOccurrenceMap({
       };
     });
 
-    const listener = layer.addListener("click", (e) => setSelected(e.feature.getProperty("location")));
+    const listener = layer.addListener("click", (e) =>
+      setSelected(e.feature.getProperty("location"))
+    );
 
     return () => {
       listener.remove();
@@ -289,8 +292,8 @@ export default function GBIFOccurrenceMap({
     hasPoint && hasShape
       ? `within ${bufferKm} km of the CCA or ${pointBufferKm} km of its point location`
       : hasPoint
-      ? `within ${pointBufferKm} km of the CCA location`
-      : `within ${bufferKm} km of the CCA`;
+        ? `within ${pointBufferKm} km of the CCA location`
+        : `within ${bufferKm} km of the CCA`;
   const insideRecords = data?.insideRecords ?? 0;
   const ccaRecords = data?.polygonRecords ?? 0;
   const bufferRecords = insideRecords - ccaRecords;
@@ -301,7 +304,12 @@ export default function GBIFOccurrenceMap({
   };
 
   return (
-    <Box borderRadius="md" border="1px solid var(--chakra-colors-gray-300)" boxShadow="sm" overflow="hidden">
+    <Box
+      borderRadius="md"
+      border="1px solid var(--chakra-colors-gray-300)"
+      boxShadow="sm"
+      overflow="hidden"
+    >
       <Box bg="white" px={6} py={4} borderBottom="1px solid var(--chakra-colors-gray-300)">
         <Heading size="md" color="gray.800">
           GBIF Occurrences Map
@@ -354,7 +362,15 @@ export default function GBIFOccurrenceMap({
         </LoadScriptNext>
 
         {loading && (
-          <Box position="absolute" top={3} right={14} bg="white" borderRadius="md" p={2} boxShadow="md">
+          <Box
+            position="absolute"
+            top={3}
+            right={14}
+            bg="white"
+            borderRadius="md"
+            p={2}
+            boxShadow="md"
+          >
             <Spinner size="sm" />
           </Box>
         )}
@@ -382,7 +398,9 @@ export default function GBIFOccurrenceMap({
             }
             label={hasPolygon ? "CCA boundary" : "CCA location"}
           />
-          {hasPolygon && <LegendItem swatch={<Dot color={COLORS.TIER.cca} />} label={TIER_LABELS.cca} />}
+          {hasPolygon && (
+            <LegendItem swatch={<Dot color={COLORS.TIER.cca} />} label={TIER_LABELS.cca} />
+          )}
           <LegendItem swatch={<Dot color={COLORS.TIER.buffer} />} label={TIER_LABELS.buffer} />
           <LegendItem
             swatch={<Box w="18px" borderTop="2px dashed" borderColor="gray.500" flexShrink={0} />}

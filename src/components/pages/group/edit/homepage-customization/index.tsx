@@ -8,8 +8,9 @@ import React, { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as Yup from "yup";
 
-import GallerySetup from "./gallery-setup";
 import MiniGallery from "@/components/pages/admin/homegallery/mini-gallery";
+
+import GallerySetup from "./gallery-setup";
 
 export default function GroupHomePageCustomization({
   userGroupId,

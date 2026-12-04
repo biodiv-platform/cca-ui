@@ -2,9 +2,9 @@ import { Button, Menu, Portal } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import useGlobalState from "@hooks/use-global-state";
 import TranslateIcon from "@icons/translate";
+import { getClientCookies, setClientCookie } from "@utils/auth";
 import setLanguage from "next-translate/setLanguage";
 import useTranslation from "next-translate/useTranslation";
-import { parseCookies, setCookie } from "nookies";
 import React, { useEffect } from "react";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
@@ -14,7 +14,7 @@ export default function LanguageSwitcher() {
   const { isPreviewMode } = useGlobalState();
 
   const changeLanguage = (language, force?) => {
-    setCookie(null, LOCALE_COOKIE, language, {
+    setClientCookie(LOCALE_COOKIE, language, {
       maxAge: 100 * 24 * 60 * 60,
       path: "/"
     });
@@ -25,7 +25,7 @@ export default function LanguageSwitcher() {
   };
 
   useEffect(() => {
-    const cookies = parseCookies();
+    const cookies = getClientCookies();
     if (!cookies[LOCALE_COOKIE]) {
       changeLanguage(lang);
     }

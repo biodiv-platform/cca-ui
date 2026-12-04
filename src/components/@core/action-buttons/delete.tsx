@@ -11,7 +11,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogRoot,
+  DialogRoot
 } from "@/components/ui/dialog";
 
 import SimpleActionButton from "./simple";
@@ -25,7 +25,7 @@ export default function DeleteActionButton({
   deleted,
   refreshFunc = () => {
     return null;
-  },
+  }
 }) {
   const { t } = useTranslation();
   const router = useRouter();

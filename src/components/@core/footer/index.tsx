@@ -1,14 +1,4 @@
-import {
-  Box,
-  chakra,
-  Flex,
-  Image,
-  Link,
-  SimpleGrid,
-  Stack,
-  Text,
-  VisuallyHidden
-} from "@chakra-ui/react";
+import { Box, Flex, Image, Link, SimpleGrid, Stack, Text } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import useGlobalState from "@hooks/use-global-state";
 import GithubIcon from "@icons/github";
@@ -26,23 +16,22 @@ import { Container } from "../container";
 import LocalLink from "../local-link";
 
 const SocialButton = ({ children, label, href }) => (
-  <Link href={href}>
-    <chakra.button
+  <Link href={href} aria-label={label} title={label} target="_blank" rel="noreferrer noopener">
+    <Box
+      as="span"
       bg="blackAlpha.100"
       rounded="full"
-      w={8}
-      h={8}
+      w={10}
+      h={10}
       cursor="pointer"
       display="inline-flex"
       alignItems="center"
       justifyContent="center"
       transition="background 0.3s ease"
       _hover={{ bg: "blackAlpha.200" }}
-      rel="noreferrer noopener"
     >
-      <VisuallyHidden hidden>{label}</VisuallyHidden>
       {children}
-    </chakra.button>
+    </Box>
   </Link>
 );
 
@@ -51,7 +40,7 @@ export default function Footer() {
   const { pages } = useGlobalState();
 
   return (
-    <Box bg="gray.100" colorPalette="gray.700" className="no-print">
+    <Box bg="gray.100" colorPalette="gray.700" className="footer no-print">
       <Container as={Stack} maxW={containerMaxW} py={20}>
         <SimpleGrid templateColumns={{ md: "4fr 2fr" }} gap={8}>
           <Stack gap={4}>
@@ -59,13 +48,13 @@ export default function Footer() {
               <Image alt={t("common:site.title")} src="/next-assets/logo.png" />
             </Flex>
             <Text fontSize="sm">
-              <ExternalBlueLink color="gray.600" href="https://github.com/biodiv-platform">
+              <ExternalBlueLink color="gray.700" href="https://github.com/biodiv-platform">
                 {t("common:powered_by")} Biodiversity Informatics Platform - v{APP_VERSION}
               </ExternalBlueLink>
             </Text>
             <Text fontSize="sm">
               <ExternalBlueLink
-                color="gray.600"
+                color="gray.700"
                 href="https://creativecommons.org/licenses/by/4.0/"
               >
                 {t("common:license")}

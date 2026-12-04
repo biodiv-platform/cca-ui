@@ -24,11 +24,7 @@ export default function FilterIconList({ filterIds, filterList, title, type }) {
               positioning={{ placement: "top" }}
               showArrow={true}
             >
-              <Image
-                boxSize="3rem"
-                src={getLocalIcon(name, type)}
-                alt={name}
-              />
+              <Image boxSize="3rem" src={getLocalIcon(name, type)} alt={name} />
             </Tooltip>
           </Box>
         ))}

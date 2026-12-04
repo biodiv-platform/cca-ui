@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { Dialog, Portal } from "@chakra-ui/react";
+import React, { useEffect, useState } from "react";
+
 import useTemplate from "../../use-template";
 import UpdateFieldForm from "./form";
-import { Dialog, Portal } from "@chakra-ui/react";
 
 export default function UpdateFieldModal() {
   const { currentField, clearCurrentField } = useTemplate();
