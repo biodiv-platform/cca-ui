@@ -60,7 +60,7 @@
     "maplibre-gl": "^6.16.0",
     "memory-cache": "^0.2.0",
     "mq-styled-components": "^2.1.2",
-    "naksha-components-react": "5.0.13",
+    "naksha-components-react": "5.0.15-beta.2",
     "nanoid": "^6.0.1",
     "next": "16.4.6",
     "next-seo": "^6.8.0",
