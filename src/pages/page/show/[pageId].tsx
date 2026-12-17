@@ -2,6 +2,8 @@ import PageShowPageComponent from "@components/pages/page/show";
 import { axGetPageByID } from "@services/pages.service";
 import React from "react";
 
+import { translatePageData } from "@/utils/translate.server";
+
 import Error from "../../_error";
 
 export default function PageShowPage({ success, data }) {
@@ -22,5 +24,7 @@ export const getServerSideProps = async (ctx) => {
     };
   }
 
-  return { props };
+  const translatedData = await translatePageData(props.data, ctx.locale);
+
+  return { props: { ...props, data: translatedData } };
 };

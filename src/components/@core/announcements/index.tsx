@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { LuBell, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 import useGlobalState from "@/hooks/use-global-state";
+import { useOnTheFlyTranslate } from "@/hooks/use-on-the-fly-translate";
 import { AnnouncementType } from "@/interfaces/custom";
 import { getInjectableHTML } from "@/utils/text";
 
@@ -71,11 +72,26 @@ export default function Announcement() {
   const handleMouseEnter = () => setIsPaused(true);
   const handleMouseLeave = () => setIsPaused(false);
 
+  const currentAnnouncement = filteredAnnouncements[currentIndex];
+  const hasNativeTranslation = Boolean(currentAnnouncement?.translations?.[languageId]);
+  const fallbackText =
+    currentAnnouncement?.translations?.[languageId] ||
+    currentAnnouncement?.translations?.[SITE_CONFIG.LANG.DEFAULT_ID] ||
+    "";
+  const displayAnnouncementHtml = useOnTheFlyTranslate({
+    text: fallbackText,
+    enabled: Boolean(
+      open &&
+      currentAnnouncement &&
+      !hasNativeTranslation &&
+      languageId !== SITE_CONFIG.LANG.DEFAULT_ID
+    ),
+    isHtml: true
+  });
+
   if (!open || !filteredAnnouncements || filteredAnnouncements.length === 0) {
     return null;
   }
-
-  const currentAnnouncement = filteredAnnouncements[currentIndex];
 
   return (
     <Box
@@ -114,10 +130,7 @@ export default function Announcement() {
             minW={0}
             overflowWrap="anywhere"
             dangerouslySetInnerHTML={{
-              __html: getInjectableHTML(
-                currentAnnouncement.translations[languageId] ||
-                  currentAnnouncement.translations[SITE_CONFIG.LANG.DEFAULT_ID]
-              )
+              __html: getInjectableHTML(displayAnnouncementHtml)
             }}
           />
         </Flex>

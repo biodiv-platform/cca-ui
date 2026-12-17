@@ -25,6 +25,8 @@ tsconfig.tsbuildinfo
 .directory
 .env*
 src/configs/site-config.js*
+services/indictrans2/.venv/
+services/indictrans2/.cache/
 
 # vercel
 .vercel

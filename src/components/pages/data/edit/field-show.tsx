@@ -3,6 +3,7 @@ import { NakshaGmapsView } from "@biodiv-platform/naksha-gmaps-view";
 import { AspectRatio, Box, Heading, List, SimpleGrid } from "@chakra-ui/react";
 import { getMediaElementFromPath } from "@components/form/multimedia";
 import SITE_CONFIG from "@configs/site-config";
+import { useOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { FORM_TYPE } from "@static/constants";
 import { formatDate, formatDateRange, formatYear } from "@utils/date";
 import { optionLabelShow } from "@utils/field";
@@ -11,13 +12,21 @@ import useTranslation from "next-translate/useTranslation";
 import React from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
-const RenderText = ({ value }) => (
-  <Box
-    dangerouslySetInnerHTML={{ __html: getInjectableHTML(value) }}
-    className="no-br-print"
-    whiteSpace="pre-line"
-  />
-);
+const RenderText = ({ value, isHtml = false, translateOnTheFly = false }) => {
+  const displayValue = useOnTheFlyTranslate({
+    text: typeof value === "string" ? value : "",
+    enabled: translateOnTheFly,
+    isHtml
+  });
+
+  return (
+    <Box
+      dangerouslySetInnerHTML={{ __html: getInjectableHTML(displayValue) }}
+      className="no-br-print"
+      whiteSpace="pre-line"
+    />
+  );
+};
 
 const RenderOption = ({ value }) => <div>{optionLabelShow(value?.label)}</div>;
 
@@ -86,7 +95,7 @@ const RenderGeometry = ({ value }) => (
   </Box>
 );
 
-export default function FieldShow({ field, response }) {
+export default function FieldShow({ field, response, translateOnTheFly = false }) {
   const value = response?.ccaFieldValues?.[field.fieldId]?.value;
 
   switch (field.type) {
@@ -98,9 +107,11 @@ export default function FieldShow({ field, response }) {
       );
 
     case FORM_TYPE.RICHTEXT:
+      return <RenderText value={value} isHtml={true} translateOnTheFly={translateOnTheFly} />;
+
     case FORM_TYPE.TEXT:
     case FORM_TYPE.TEXT_AREA:
-      return <RenderText value={value} />;
+      return <RenderText value={value} isHtml={false} translateOnTheFly={translateOnTheFly} />;
 
     case FORM_TYPE.SINGLE_SELECT_DROPDOWN:
     case FORM_TYPE.SINGLE_SELECT_RADIO:
