@@ -156,8 +156,8 @@ export const ACCEPTED_FILE_TYPES = {
 
 export const mapStyles = [
   {
-    text: "OSM",
+    text: "Base",
     key: "0",
-    style: "https://unpkg.com/maplibre-gl-styles@0.0.1/styles/osm-mapnik/v8/india.json"
+    style: "/map-styles/base.json"
   }
 ];
