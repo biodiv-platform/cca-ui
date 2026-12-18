@@ -3,7 +3,7 @@ import { Container } from "@components/@core/container";
 import Sidebar from "@components/pages/common/layout/sidebar";
 import { FORM_TYPE } from "@static/constants";
 import { flattenFields, splitIntoGroups } from "@utils/field";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import {
   AccordionItem,

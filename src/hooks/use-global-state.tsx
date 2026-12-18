@@ -6,7 +6,7 @@ import { getParsedUser, removeCookies } from "@utils/auth";
 import { useRouter } from "next/router";
 import { DefaultSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useListener } from "react-gbus";
 import { useDeepCompareMemo } from "use-deep-compare";
 

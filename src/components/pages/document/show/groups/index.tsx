@@ -2,7 +2,6 @@ import { Box, Tabs } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import { Featured, ObservationUserPermission, UserGroupIbp } from "@interfaces/document";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import GroupPost from "./group-post";
 

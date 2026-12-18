@@ -1,6 +1,5 @@
 import { Box, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
-import React from "react";
 
 import PagesSidebar from "../common/sidebar";
 import { UsePagesSidebarProvider } from "../common/sidebar/use-pages-sidebar";

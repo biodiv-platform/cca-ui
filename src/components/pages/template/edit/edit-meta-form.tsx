@@ -11,7 +11,7 @@ import CheckIcon from "@icons/check";
 import { Role } from "@interfaces/custom";
 import { translateOptions } from "@utils/translation";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as Yup from "yup";
 

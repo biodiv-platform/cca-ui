@@ -1,6 +1,5 @@
 import { Box, Flex } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
-import React from "react";
 
 import { TableOfContents } from "./toc";
 

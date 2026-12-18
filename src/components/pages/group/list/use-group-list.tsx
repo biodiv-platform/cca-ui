@@ -1,6 +1,6 @@
 import useGlobalState from "@hooks/use-global-state";
 import { axMemberGroupList, axMemberGroupListByUserId } from "@services/usergroup.service";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useImmer } from "use-immer";
 
 interface GroupListFilterContextProps {

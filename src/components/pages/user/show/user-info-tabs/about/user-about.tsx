@@ -3,7 +3,6 @@ import BlueLink from "@components/@core/blue-link";
 import ExternalBlueLinkList from "@components/@core/blue-link/external-list";
 import useGlobalState from "@hooks/use-global-state";
 import { timeAgoUTC } from "@utils/date";
-import React from "react";
 
 import { UserProfileProps } from "../../";
 import { ResponsiveInfo } from "./responsive-info";

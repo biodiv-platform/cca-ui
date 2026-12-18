@@ -5,7 +5,6 @@ import { TextAreaField } from "@components/form/textarea";
 import { axDownloadRequest } from "@services/cca.service";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 export default function DownloadForm({ onClose, shortName }) {

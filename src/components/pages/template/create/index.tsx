@@ -1,7 +1,6 @@
 import { Container } from "@components/@core/container";
 import PageHeading from "@components/@core/page-heading";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import { CreateTemplateForm } from "./form";
 

@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 import { Alert } from "@/components/ui/alert";
 

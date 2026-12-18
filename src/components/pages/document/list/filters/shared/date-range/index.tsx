@@ -5,7 +5,7 @@ import useDocumentFilter from "@components/pages/document/common/use-document-fi
 import useDidUpdateEffect from "@hooks/use-did-update-effect";
 import dayjs from "@utils/date";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import DatePicker from "react-datepicker";
 
 interface MinMaxKey {

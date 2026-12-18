@@ -1,7 +1,6 @@
 import { Flex, Image, Text } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import JoinUserGroup from "../../common/join-group";
 import useGroupListFilter from "../use-group-list";

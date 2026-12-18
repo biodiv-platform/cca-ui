@@ -1,6 +1,6 @@
 import { Badge, Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
 import { axGetIUCNAggregation, GBIFSearchBuffers } from "@services/cca.service";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 
 import { Tooltip } from "@/components/ui/tooltip";

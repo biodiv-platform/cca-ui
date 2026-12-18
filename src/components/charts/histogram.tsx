@@ -2,7 +2,7 @@ import { bin } from "d3-array";
 import { axisBottom, axisLeft } from "d3-axis";
 import { scaleLinear } from "d3-scale";
 import { select } from "d3-selection";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const MARGIN = { top: 30, right: 30, bottom: 40, left: 50 };
 const BUCKET_PADDING = 1;

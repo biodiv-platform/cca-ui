@@ -5,7 +5,7 @@ import TranslateIcon from "@icons/translate";
 import { getClientCookies, setClientCookie } from "@utils/auth";
 import setLanguage from "next-translate/setLanguage";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
 

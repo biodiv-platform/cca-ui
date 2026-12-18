@@ -3,7 +3,7 @@ import SITE_CONFIG from "@configs/site-config";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import notification from "@utils/notification";
 import jwtDecode from "jwt-decode";
-import React, { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 interface IGoogleClaims {
   email: string;

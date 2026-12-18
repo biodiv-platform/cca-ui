@@ -15,7 +15,7 @@ import { YearPickerField } from "@components/form/yearpicker";
 import { axUploadEditorPageResource } from "@services/pages.service";
 import { FORM_TYPE } from "@static/constants";
 import dynamic from "next/dynamic";
-import React, { useRef } from "react";
+import { useRef } from "react";
 
 const WYSIWYGField = dynamic(() => import("@components/form/wysiwyg"), { ssr: false });
 

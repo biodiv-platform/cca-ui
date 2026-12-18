@@ -1,5 +1,5 @@
 import { Link, LinkProps } from "@chakra-ui/react";
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 
 const BlueLink = forwardRef(({ color = "blue.700", ...rest }: LinkProps, ref: any) => (
   <Link color={color} ref={ref} {...rest} />

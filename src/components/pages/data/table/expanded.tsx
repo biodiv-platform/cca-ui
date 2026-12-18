@@ -2,7 +2,7 @@ import { Container, SimpleGrid, Table } from "@chakra-ui/react";
 import { axGetCCAData } from "@services/cca.service";
 import { formatDate } from "@utils/date";
 import { getInjectableHTML } from "@utils/text";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Prose } from "@/components/ui/prose";
 

@@ -3,7 +3,6 @@ import AddIcon from "@icons/add";
 import DeleteIcon from "@icons/delete";
 import { nanoid } from "nanoid";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 
 import { Field } from "../ui/field";

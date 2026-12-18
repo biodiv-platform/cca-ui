@@ -5,7 +5,6 @@ import { axDeleteTemplate } from "@services/cca.service";
 import { TEMPLATE } from "@static/events";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { emit } from "react-gbus";
 import { LuEye, LuPencil } from "react-icons/lu";
 

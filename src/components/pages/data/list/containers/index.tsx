@@ -1,5 +1,4 @@
 import { Flex } from "@chakra-ui/react";
-import React from "react";
 
 import Cards from "../cards";
 import CardHeader from "../cards/header";

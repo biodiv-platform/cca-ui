@@ -1,5 +1,5 @@
 import { axGetTemplateResponseTableByShortName } from "@services/cca.service";
-import React, { createContext, useContext, useEffect } from "react";
+import { createContext, useContext, useEffect } from "react";
 import { useImmer } from "use-immer";
 
 interface TemplateResponseContextProps {

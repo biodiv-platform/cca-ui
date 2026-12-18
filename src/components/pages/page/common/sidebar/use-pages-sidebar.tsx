@@ -3,7 +3,7 @@ import { axUpdateTree } from "@services/pages.service";
 import { axCheckUserGroupFounderOrAdmin } from "@services/usergroup.service";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 interface GlobalStateContextProps {
   pages;

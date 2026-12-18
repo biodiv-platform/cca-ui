@@ -4,7 +4,7 @@ import { axEsUserAutoComplete } from "@services/auth.service";
 import { ACTIVITY_UPDATED } from "@static/events";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { useCallback } from "react";
+import { useCallback } from "react";
 import { emit } from "react-gbus";
 
 import { Field } from "@/components/ui/field";

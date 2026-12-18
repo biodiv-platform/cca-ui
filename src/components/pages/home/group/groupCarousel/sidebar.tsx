@@ -3,7 +3,7 @@ import BlurBox from "@components/@core/blur-box";
 import { RESOURCE_SIZE } from "@static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 import NoSSR from "@/components/@core/no-ssr";

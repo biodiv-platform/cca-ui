@@ -4,7 +4,6 @@ import LocalLink from "@components/@core/local-link";
 import useGlobalState from "@hooks/use-global-state";
 import { getInjectableHTML } from "@utils/text";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 export default function GroupHome({ info }) {

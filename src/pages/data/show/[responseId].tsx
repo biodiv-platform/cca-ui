@@ -11,7 +11,6 @@ import { getUserIBPsByIds } from "@services/user.service";
 import { FORM_TYPE } from "@static/constants";
 import { canEditData } from "@utils/auth";
 import { absoluteUrl, capitalize } from "@utils/basic";
-import React from "react";
 
 const ResponseShowPage = (props) =>
   props.success ? (

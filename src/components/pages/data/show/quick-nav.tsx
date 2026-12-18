@@ -1,7 +1,7 @@
 import { Box, Flex, Text } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LuList } from "react-icons/lu";
 
 interface QuickNavSection {

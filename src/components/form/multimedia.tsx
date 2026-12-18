@@ -4,7 +4,6 @@ import CrossIcon from "@icons/cross";
 import VideoIcon from "@icons/video";
 import { ResourceType } from "@interfaces/custom";
 import { getSupportedTypeByPath } from "@utils/media";
-import React from "react";
 
 const commonBoxProps = {
   display: "flex",

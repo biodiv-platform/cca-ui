@@ -8,7 +8,6 @@ import {
 } from "@services/usergroup.service";
 import { absoluteUrl } from "@utils/basic";
 import dynamic from "next/dynamic";
-import React from "react";
 
 import { axGetLangList } from "@/services/utility.service";
 import { getLanguageId } from "@/utils/i18n";

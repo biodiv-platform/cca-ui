@@ -4,7 +4,6 @@ import { axGroupList } from "@services/app.service";
 import { axGetChartDataListAggregation, axGetTemplateResponseList } from "@services/cca.service";
 import { axGetGroupHompageDetails } from "@services/usergroup.service";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
 
 import { axGetHomeInfo } from "@/services/utility.service";
 import { getLanguageId } from "@/utils/i18n";

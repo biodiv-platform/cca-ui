@@ -1,6 +1,5 @@
 import { Box, Flex, HStack, IconButton, Link, Stack, useDisclosure } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
-import React from "react";
 import { LuMenu, LuX } from "react-icons/lu";
 
 import NavbarAuthOption from "./auth-option";

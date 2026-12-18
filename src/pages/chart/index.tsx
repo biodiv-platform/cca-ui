@@ -5,7 +5,6 @@ import {
   axGetChartFiltersListByShortName
 } from "@services/cca.service";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
 
 export default function ChartShowPage({ chartData }) {
   return <ChartComponent chartData={chartData} />;

@@ -7,7 +7,6 @@ import MailIcon from "@icons/mail";
 import YouTubeIcon from "@icons/youtube";
 import { containerMaxW } from "@static/navmenu";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import { APP_VERSION } from "@/static/constants";
 

@@ -4,7 +4,7 @@ import LocalLink from "@components/@core/local-link";
 import { axGetUserParticipations } from "@services/cca.service";
 import { timeAgoUTC } from "@utils/date";
 import { findTitleFromHeader } from "@utils/field";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DataTable from "react-data-table-component";
 import { LuMoveRight } from "react-icons/lu";
 

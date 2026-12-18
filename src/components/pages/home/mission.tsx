@@ -1,7 +1,6 @@
 import { Box, Button, Carousel, chakra, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
-import React from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 import { stripTags } from "@/utils/text";

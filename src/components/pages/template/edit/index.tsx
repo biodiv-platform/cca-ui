@@ -6,7 +6,6 @@ import { axAddTemplateAcitivityComment } from "@services/cca.service";
 import { RESOURCE_TYPE } from "@static/constants";
 import { NextSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { useBeforeunload } from "react-beforeunload";
 
 import EditFieldsForm from "./edit-fields-form";

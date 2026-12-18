@@ -2,7 +2,6 @@ import { Box, Button, Heading, Stack, useBreakpointValue, useDisclosure } from "
 import BoxHeading from "@components/@core/activity/box-heading";
 import styled from "@emotion/styled";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import {
   DrawerBackdrop,

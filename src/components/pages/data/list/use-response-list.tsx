@@ -3,7 +3,7 @@ import { isBrowser, LIST_PAGINATION_LIMIT } from "@static/constants";
 import { stringify } from "@utils/query-string";
 import useTranslation from "next-translate/useTranslation";
 import NProgress from "nprogress";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useImmer } from "use-immer";
 
 interface ResponseListContextProps {

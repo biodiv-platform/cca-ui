@@ -3,7 +3,6 @@ import Activity from "@components/@core/activity";
 import { Container } from "@components/@core/container";
 import { axAddPageComment } from "@services/pages.service";
 import { RESOURCE_TYPE } from "@static/constants";
-import React from "react";
 
 import PagesSidebar from "../common/sidebar";
 import { UsePagesSidebarProvider } from "../common/sidebar/use-pages-sidebar";

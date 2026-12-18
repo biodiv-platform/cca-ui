@@ -1,6 +1,6 @@
 import { Box, HStack } from "@chakra-ui/react";
 import { useDebounce } from "@hooks/use-debounce";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { NumberInputField, NumberInputRoot } from "@/components/ui/number-input";
 import { Slider } from "@/components/ui/slider";

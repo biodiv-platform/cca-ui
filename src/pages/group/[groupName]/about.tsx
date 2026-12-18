@@ -3,7 +3,6 @@ import AboutGroupComponent from "@components/pages/group/about";
 import { axGroupList } from "@services/app.service";
 import { axGetGroupAdministratorsByGroupId, axGetUserGroupById } from "@services/usergroup.service";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
 
 const GroupAboutPage = (props) => <AboutGroupComponent {...props} />;
 

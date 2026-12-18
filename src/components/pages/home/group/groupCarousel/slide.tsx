@@ -1,7 +1,6 @@
 import { AspectRatio, Image } from "@chakra-ui/react";
 import { RESOURCE_SIZE } from "@static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
-import React from "react";
 
 export default function Slide({ resource, priority = false }) {
   const resourceType = RESOURCE_CTX.USERGROUPS;

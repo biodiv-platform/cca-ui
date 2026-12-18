@@ -1,7 +1,7 @@
 import { CheckboxGroup, Stack } from "@chakra-ui/react";
 import { addOrRemoveArray } from "@utils/basic";
 import { filterLabelShow, transformGroupedOption } from "@utils/field";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Checkbox } from "@/components/ui/checkbox";
 

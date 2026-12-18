@@ -1,6 +1,6 @@
 import { Box } from "@chakra-ui/react";
 import { toHumanString } from "human-readable-numbers";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import useResponseList from "../use-response-list";
 

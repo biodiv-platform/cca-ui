@@ -1,5 +1,4 @@
 import { Container } from "@components/@core/container";
-import React from "react";
 
 import ResponseList from "./list";
 import { TemplateResponseProvider } from "./use-template-response";

@@ -1,5 +1,3 @@
-import React from "react";
-
 import GroupCarousel from "./group/groupCarousel";
 import MiniCarousel from "./group/groupCarousel/mini-carousel";
 

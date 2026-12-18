@@ -1,5 +1,5 @@
 import { Box, Carousel, SimpleGrid } from "@chakra-ui/react";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import Sidebar from "./sidebar";
 import Slide from "./slide";

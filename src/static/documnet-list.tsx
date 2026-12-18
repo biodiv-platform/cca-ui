@@ -1,6 +1,5 @@
 import SITE_CONFIG from "@configs/site-config";
 import ListIcon from "@icons/list";
-import React from "react";
 
 export const LIST_PAGINATION_LIMIT = 12;
 

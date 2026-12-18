@@ -4,7 +4,6 @@ import useGlobalState from "@hooks/use-global-state";
 import { ENDPOINT } from "@static/constants";
 import dynamic from "next/dynamic";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 const NakshaLayerUpload: any = dynamic(
   () => import("./naksha-upload").then((mod: any) => mod.NakshaLayerUpload),

@@ -8,7 +8,7 @@ import { preProcessContent } from "@utils/pages.util";
 import isMobile from "is-mobile";
 import { NextSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useLocalRouter } from "@/components/@core/local-link";
 import EditIcon from "@/icons/edit";

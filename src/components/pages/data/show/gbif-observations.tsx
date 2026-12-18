@@ -11,7 +11,7 @@ import {
   Text
 } from "@chakra-ui/react";
 import { axGetGBIFObservations, GBIFSearchBuffers } from "@services/cca.service";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { LuExternalLink } from "react-icons/lu";
 
 interface SpeciesAggregation {

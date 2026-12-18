@@ -3,7 +3,6 @@ import { axGetDataListAggregation, axGetFiltersListByShortName } from "@services
 import { LIST_PAGINATION_LIMIT } from "@static/constants";
 import { absoluteUrl } from "@utils/basic";
 import dynamic from "next/dynamic";
-import React from "react";
 
 const TemplateResponseListComponent = dynamic(() => import("@components/pages/data/list"), {
   ssr: false

@@ -3,7 +3,7 @@ import userUserListFilter from "@components/pages/user/common/use-user-filter";
 import { mapStyles } from "@static/constants";
 import { getMapCenter, stringToFeature } from "@utils/location";
 import dynamic from "next/dynamic";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 const FILTER_NAME = "location";
 

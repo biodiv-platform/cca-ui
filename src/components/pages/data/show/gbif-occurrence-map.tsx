@@ -3,7 +3,7 @@ import { Box, Heading, HStack, Spinner, Stack, Text } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import { GoogleMap, InfoWindow, LoadScriptNext } from "@react-google-maps/api";
 import { axGetGBIFOccurrenceLocations, GBIFSearchBuffers } from "@services/cca.service";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { getCcaGeometry, getGeometryKinds } from "./cca-geometry";
 import GBIFSearchDistance from "./gbif-search-distance";

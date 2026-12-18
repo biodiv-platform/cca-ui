@@ -1,6 +1,5 @@
 import { Button, ButtonGroup } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { LuRepeat, LuSettings } from "react-icons/lu";
 
 export default function BulkMapperHeader({ bulkIds, handleBulkCheckbox, openBulkMappingModal }) {

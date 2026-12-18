@@ -1,5 +1,5 @@
 import { Image, type ImageProps } from "@chakra-ui/react";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface FallbackImageProps extends ImageProps {
   fallbackSrc: string;

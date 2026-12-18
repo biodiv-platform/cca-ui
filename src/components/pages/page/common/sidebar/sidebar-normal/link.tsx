@@ -1,6 +1,5 @@
 import { Box, chakra, IconButton, Stack, useDisclosure } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
-import React from "react";
 import { LuChevronDown, LuChevronUp } from "react-icons/lu";
 
 function LinkLayout({ isActive, children }) {

@@ -1,6 +1,5 @@
 import { useLocalRouter } from "@components/@core/local-link";
 import SortableTree from "@components/@core/sortable-tree";
-import React from "react";
 
 import usePagesSidebar from "./use-pages-sidebar";
 

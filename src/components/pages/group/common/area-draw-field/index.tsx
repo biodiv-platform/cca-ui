@@ -3,7 +3,8 @@ import { mapStyles } from "@static/constants";
 import bbox from "@turf/bbox";
 import { getMapCenter, stringToFeature } from "@utils/location";
 import dynamic from "next/dynamic";
-import React, { useEffect, useMemo, useState } from "react";
+import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useController } from "react-hook-form";
 
 import { Field } from "@/components/ui/field";

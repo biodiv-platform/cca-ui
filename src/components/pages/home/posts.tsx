@@ -2,7 +2,6 @@ import { Box, chakra, Heading, Image, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
-import React from "react";
 
 import { RESOURCE_SIZE } from "@/static/constants";
 import { getInjectableHTML } from "@/utils/text";

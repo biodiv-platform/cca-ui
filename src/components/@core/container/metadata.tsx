@@ -4,7 +4,6 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { DefaultSeo } from "next-seo";
-import React from "react";
 
 export default function Metadata() {
   const router = useRouter();

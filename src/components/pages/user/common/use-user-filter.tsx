@@ -5,7 +5,7 @@ import { isBrowser } from "@static/constants";
 import { LIST_PAGINATION_LIMIT } from "@static/user";
 import NProgress from "nprogress";
 import { stringify } from "querystring";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { useImmer } from "use-immer";
 
 export interface UserListData {

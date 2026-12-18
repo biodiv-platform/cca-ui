@@ -2,7 +2,7 @@ import { Button, Popover, Portal } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import MenuIcon from "@icons/menu";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 
 const ToCContainer = styled.div`
   ul {

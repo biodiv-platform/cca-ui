@@ -15,7 +15,7 @@ import App, { AppContext } from "next/app";
 import dynamic from "next/dynamic";
 import Router, { useRouter } from "next/router";
 import NProgress from "nprogress";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import Announcement from "@/components/@core/announcements";
 import { Toaster } from "@/components/ui/toaster";

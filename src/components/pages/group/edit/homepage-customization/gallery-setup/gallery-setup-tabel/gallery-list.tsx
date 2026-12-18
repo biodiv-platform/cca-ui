@@ -7,7 +7,6 @@ import {
   useSensors
 } from "@dnd-kit/core";
 import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable";
-import React from "react";
 
 import GalleryItemRow from "./gallery-items-row";
 

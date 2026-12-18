@@ -1,6 +1,6 @@
 import { Box, Table } from "@chakra-ui/react";
 import { renderSimpleValue } from "@utils/field";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import useTemplateResponseShow from "../use-template-response-show";
 

@@ -4,7 +4,6 @@ import LocalLink from "@components/@core/local-link";
 import Badge from "@components/@core/user/badge";
 import { UserIbp } from "@interfaces/userGroup";
 import { getUserImage } from "@utils/media";
-import React from "react";
 
 import { Avatar } from "@/components/ui/avatar";
 

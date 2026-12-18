@@ -1,7 +1,6 @@
 import { authorizedPageSSR } from "@components/auth/auth-redirect";
 import CreateGroupPage from "@components/pages/group/create";
 import { Role } from "@interfaces/custom";
-import React from "react";
 
 import { axGetLangList } from "@/services/document.service";
 

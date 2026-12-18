@@ -10,7 +10,7 @@ import { getGroupImageThumb, getGroupImageThumbForDatatable } from "@utils/media
 import notification, { NotificationType } from "@utils/notification";
 import debounce from "debounce-promise";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import GroupBox from "./group-box";
 

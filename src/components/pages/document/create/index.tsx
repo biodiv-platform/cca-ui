@@ -13,7 +13,7 @@ import notification, { NotificationType } from "@utils/notification";
 import { cleanTags } from "@utils/tags";
 import { getInjectableHTML } from "@utils/text";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as Yup from "yup";
 

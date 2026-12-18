@@ -11,7 +11,7 @@ import { axForgotPassword, axRegenerateOTP, axResetPassword } from "@services/au
 import notification, { NotificationType } from "@utils/notification";
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuForward } from "react-icons/lu";
 import { isPossiblePhoneNumber } from "react-phone-number-input";

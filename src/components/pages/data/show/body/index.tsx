@@ -6,7 +6,7 @@ import { axAddAcitivityComment, GBIFSearchBuffers } from "@services/cca.service"
 import { axMemberGroupListByUserId } from "@services/usergroup.service";
 import { RESOURCE_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import GBIFAbout from "../gbif-about";
 import GBIFObservations from "../gbif-observations";

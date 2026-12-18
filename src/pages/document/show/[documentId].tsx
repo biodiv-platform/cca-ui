@@ -1,7 +1,6 @@
 import DocumentShowComponent from "@components/pages/document/show";
 import { axGetDocumentById } from "@services/document.service";
 import { getDocumentURL, isLinkPDF } from "@utils/document";
-import React from "react";
 
 const DocumentShowPage = (props) => <DocumentShowComponent {...props} />;
 

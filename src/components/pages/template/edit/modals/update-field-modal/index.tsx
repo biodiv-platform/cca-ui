@@ -1,5 +1,5 @@
 import { Dialog, Portal } from "@chakra-ui/react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import useTemplate from "../../use-template";
 import UpdateFieldForm from "./form";

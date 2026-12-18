@@ -2,7 +2,6 @@ import { authorizedPageSSR } from "@components/auth/auth-redirect";
 import TemplateResponseTableComponent from "@components/pages/data/table";
 import { Role } from "@interfaces/custom";
 import { axGetTemplateByShortName } from "@services/cca.service";
-import React from "react";
 
 const TemplateResponseTablePage = (props) => <TemplateResponseTableComponent {...props} />;
 

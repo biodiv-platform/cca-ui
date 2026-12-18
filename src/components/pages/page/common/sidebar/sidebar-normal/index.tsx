@@ -1,5 +1,3 @@
-import React from "react";
-
 import usePagesSidebar from "../use-pages-sidebar";
 import { LinkParent } from "./link";
 

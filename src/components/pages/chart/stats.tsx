@@ -5,7 +5,7 @@ import HorizontalBarChart from "@components/charts/horizontal-bar-chart";
 import StackedBarChart from "@components/charts/stacked-bar-chart";
 import { ChartMeta, TooltipRenderer } from "@utils/chart";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo, useRef } from "react";
+import { useMemo, useRef } from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 const colours = [

@@ -3,7 +3,7 @@ import Loading from "@components/@core/loading";
 import LocalLink from "@components/@core/local-link";
 import { renderSimpleValue } from "@utils/field";
 import { getResourceThumbnail } from "@utils/media";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import useResponseList from "../use-response-list";

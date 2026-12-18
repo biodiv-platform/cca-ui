@@ -17,7 +17,6 @@ import TextIcon from "@icons/text";
 import TitleIcon from "@icons/title";
 import { FORM_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import { Tooltip } from "@/components/ui/tooltip";
 

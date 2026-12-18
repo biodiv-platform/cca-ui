@@ -1,6 +1,6 @@
 import { Box, Button, CloseButton, Flex } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LuBell, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 import useGlobalState from "@/hooks/use-global-state";

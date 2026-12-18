@@ -3,7 +3,6 @@ import HomeComponent from "@components/pages/admin/homegallery";
 import SITE_CONFIG from "@configs/site-config";
 import { Role } from "@interfaces/custom";
 import { axGetAdminHomeInfo, axGetLangList } from "@services/utility.service";
-import React from "react";
 
 import { getLanguageId } from "@/utils/i18n";
 

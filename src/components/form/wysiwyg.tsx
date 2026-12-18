@@ -1,7 +1,7 @@
 import { Field } from "@chakra-ui/react";
 import WYSIWYGEditor from "@components/@core/wysiwyg-editor";
 import { namedFormErrorMessage } from "@utils/field";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useController } from "react-hook-form";
 
 import { FormLabel } from "./common";

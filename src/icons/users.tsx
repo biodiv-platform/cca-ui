@@ -1,5 +1,4 @@
 import { createIcon } from "@chakra-ui/react";
-import React from "react";
 
 const UsersIcon = createIcon({
   displayName: "Users",

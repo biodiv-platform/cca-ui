@@ -15,7 +15,7 @@ import { waitForAuth } from "@utils/auth";
 import notification, { NotificationType } from "@utils/notification";
 import debounce from "debounce-promise";
 import useTranslation from "next-translate/useTranslation";
-import React, { useRef, useState } from "react";
+import { useRef, useState } from "react";
 
 import CheckBoxItems from "../../user-groups/checkbox";
 import GroupBox from "./group-box";

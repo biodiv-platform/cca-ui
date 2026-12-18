@@ -2,7 +2,6 @@ import { Box, Button, chakra, GridItem, Image, SimpleGrid } from "@chakra-ui/rea
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 import { getInjectableHTML } from "@/utils/text";

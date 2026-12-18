@@ -4,7 +4,7 @@ import { axPullTemplateTranslations, axUpdateTemplate } from "@services/cca.serv
 import { addOrUpdateObjectById, deleteObjectById } from "@utils/json";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import uuid from "uuid-random";
 
 interface TemplateContextProps {
