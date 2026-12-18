@@ -3,7 +3,7 @@ import LocalLink from "@components/@core/local-link";
 import useGlobalState from "@hooks/use-global-state";
 import { axCheckUserGroupFounderOrAdmin } from "@services/usergroup.service";
 import { useRouter } from "next/router";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { LuPlus } from "react-icons/lu";
 
 export default function CreatePagesButton({ label }) {

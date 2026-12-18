@@ -455,16 +455,22 @@ export const axGetGBIFObservations = async (
     if (iucnCategory) {
       params.iucnCategory = iucnCategory;
     }
-    const { data } = await plainHttp.get(
-      `${ENDPOINT.CCA}/v1/data/${ccaId}/gbif-observations`,
-      { params }
-    );
+    const { data } = await plainHttp.get(`${ENDPOINT.CCA}/v1/data/${ccaId}/gbif-observations`, {
+      params
+    });
     return { success: true, data };
   } catch (e) {
     console.error(e);
     return {
       success: false,
-      data: { totalCount: 0, totalOccurrenceRecords: 0, offset: 0, limit: 10, aggregations: [], observations: [] }
+      data: {
+        totalCount: 0,
+        totalOccurrenceRecords: 0,
+        offset: 0,
+        limit: 10,
+        aggregations: [],
+        observations: []
+      }
     };
   }
 };
@@ -508,7 +514,10 @@ export const axGetGBIFOccurrenceLocations = async (
   }
 };
 
-export const axGetSpeciesGroupAggregation = async (ccaId, buffers: GBIFSearchBuffers | null = null) => {
+export const axGetSpeciesGroupAggregation = async (
+  ccaId,
+  buffers: GBIFSearchBuffers | null = null
+) => {
   try {
     const { data } = await plainHttp.get(
       `${ENDPOINT.CCA}/v1/data/${ccaId}/species-group-aggregation`,
@@ -526,10 +535,9 @@ export const axGetSpeciesGroupAggregation = async (ccaId, buffers: GBIFSearchBuf
 
 export const axGetIUCNAggregation = async (ccaId, buffers: GBIFSearchBuffers | null = null) => {
   try {
-    const { data } = await plainHttp.get(
-      `${ENDPOINT.CCA}/v1/data/${ccaId}/iucn-aggregation`,
-      { params: { ...buffers } }
-    );
+    const { data } = await plainHttp.get(`${ENDPOINT.CCA}/v1/data/${ccaId}/iucn-aggregation`, {
+      params: { ...buffers }
+    });
     return { success: true, data };
   } catch (e) {
     console.error(e);

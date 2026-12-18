@@ -9,7 +9,7 @@ import {
 } from "@chakra-ui/react";
 import FilterIcon from "@icons/filter";
 import ListIcon from "@icons/list";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { LuChevronDown, LuChevronLeft, LuChevronRight, LuChevronUp } from "react-icons/lu";
 
 const ToggleButton = ({ onToggle, top, title, isMobile, mobileTop, isOpen }) => {

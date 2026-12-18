@@ -1,6 +1,6 @@
 import { Box, Heading, Image, Stack } from "@chakra-ui/react";
 import { getLocalIcon } from "@utils/media";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import { Tooltip } from "@/components/ui/tooltip";
 
@@ -24,11 +24,7 @@ export default function FilterIconList({ filterIds, filterList, title, type }) {
               positioning={{ placement: "top" }}
               showArrow={true}
             >
-              <Image
-                boxSize="3rem"
-                src={getLocalIcon(name, type)}
-                alt={name}
-              />
+              <Image boxSize="3rem" src={getLocalIcon(name, type)} alt={name} />
             </Tooltip>
           </Box>
         ))}

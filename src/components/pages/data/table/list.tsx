@@ -4,7 +4,7 @@ import PageHeading from "@components/@core/page-heading";
 import { simplifyDTPayload } from "@utils/field";
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import DataTable from "react-data-table-component";
 import { LuDownload } from "react-icons/lu";
 

@@ -1,6 +1,6 @@
 import { Box, Table } from "@chakra-ui/react";
 import { renderSimpleValue } from "@utils/field";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import useTemplateResponseShow from "../use-template-response-show";
 
@@ -42,7 +42,7 @@ export default function ShowTable({ data, title }) {
       >
         {title}
       </Box>
-      <Table.Root variant="line" striped >
+      <Table.Root variant="line" striped>
         <Table.Body>
           {tableData.map(({ label, value }) => (
             <Table.Row key={label}>

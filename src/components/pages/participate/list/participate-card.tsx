@@ -1,7 +1,6 @@
 import { Badge, Box, Button, Flex } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { LuMoveRight } from "react-icons/lu";
 
 export default function ParticipateCard({ template }) {

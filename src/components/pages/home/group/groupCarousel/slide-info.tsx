@@ -1,5 +1,4 @@
 import { Box, Flex, useBreakpointValue } from "@chakra-ui/react";
-import React from "react";
 
 import Indicators from "./indicators";
 

@@ -1,5 +1,5 @@
 import { Box, Carousel, Flex, IconButton } from "@chakra-ui/react";
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { LuMoveLeft, LuMoveRight } from "react-icons/lu";
 
 import useTemplateResponseShow from "../use-template-response-show";

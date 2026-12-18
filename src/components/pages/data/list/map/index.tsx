@@ -1,29 +1,27 @@
-import "mapbox-gl/dist/mapbox-gl.css";
-
 import { Box } from "@chakra-ui/react";
 import ExternalBlueLink from "@components/@core/blue-link/external";
 import SITE_CONFIG from "@configs/site-config";
 import useGlobalState from "@hooks/use-global-state";
 import { Role } from "@interfaces/custom";
 import { axGetDataSummaryById } from "@services/cca.service";
-import { ENDPOINT, isBrowser } from "@static/constants";
+import { ENDPOINT, isBrowser, mapStyles } from "@static/constants";
 import { hasAccess } from "@utils/auth";
 import { getMapDataProps } from "@utils/location";
 import dynamic from "next/dynamic";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
+import { toaster } from "@/components/ui/toaster";
 
 import useResponseList from "../use-response-list";
 
-const NakshaMapboxList: any = dynamic(
-  () => import("naksha-components-react").then((mod: any) => mod.NakshaMapboxList),
+const NakshaMaplibreLayers: any = dynamic(
+  () => import("naksha-components-react").then((mod: any) => mod.NakshaMaplibreLayers),
   {
     ssr: false,
     loading: () => <p>Loading...</p>
   }
 );
-
-import { toaster } from "@/components/ui/toaster";
 
 export default function Map() {
   const { t, lang } = useTranslation();
@@ -47,10 +45,9 @@ export default function Map() {
           </ExternalBlueLink>
         </div>
       ),
-      // variant: "left-accent",
       type: "success",
-      duration: 9000
-      // closable: true
+      duration: 9000,
+      closable: true
     });
   };
 
@@ -82,20 +79,26 @@ export default function Map() {
   };
 
   return (
-    <Box boxSize="full" width="full" height="calc(100vh - var(--heading-height))">
+    <Box
+      boxSize="full"
+      width="full"
+      height="calc(100vh - var(--heading-height))"
+      position="relative"
+    >
       {mapData.length > 0 ? (
-        <NakshaMapboxList
+        <NakshaMaplibreLayers
           lang={lang}
           clusterMarkers={geoJSON}
           hoverFunction={fetchMarkerInfo}
           defaultViewState={defaultViewState}
+          minZoom={3}
           loadToC={true}
           showToC={false}
           showLayerHoverPopup={false}
           selectedLayers={selectedLayers}
           onSelectedLayersChange={setSelectedLayers}
-          nakshaEndpointToken={`Bearer ${user.accessToken}`}
-          mapboxAccessToken={SITE_CONFIG.TOKENS.MAPBOX}
+          nakshaEndpointToken={user?.accessToken ? `Bearer ${user.accessToken}` : ""}
+          mapStyles={mapStyles}
           nakshaApiEndpoint={ENDPOINT.NAKSHA}
           onLayerDownload={handleOnDownload}
           canLayerShare={true}

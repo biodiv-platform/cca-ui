@@ -4,7 +4,6 @@ import LockIcon from "@icons/lock";
 import MenuIcon from "@icons/menu";
 import UnlockIcon from "@icons/unlock";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import SidebarEditing from "./sidebar-editing";
 import SidebarNormal from "./sidebar-normal";

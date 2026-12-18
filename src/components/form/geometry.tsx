@@ -8,7 +8,7 @@ import LocationIcon from "@icons/location";
 import { namedFormErrorMessage } from "@utils/field";
 import { getMapCenter } from "@utils/location";
 import useTranslation from "next-translate/useTranslation";
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { useController } from "react-hook-form";
 import { LuCircleCheck, LuSearch, LuX } from "react-icons/lu";
 

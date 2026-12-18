@@ -1,6 +1,5 @@
 import UserShowPageComponent from "@components/pages/user/show";
 import { axGetUserById } from "@services/user.service";
-import React from "react";
 
 import Error from "../../_error";
 

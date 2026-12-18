@@ -4,12 +4,13 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { axUpdateGroupHomePageDetails } from "@services/usergroup.service";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import * as Yup from "yup";
 
-import GallerySetup from "./gallery-setup";
 import MiniGallery from "@/components/pages/admin/homegallery/mini-gallery";
+
+import GallerySetup from "./gallery-setup";
 
 export default function GroupHomePageCustomization({
   userGroupId,

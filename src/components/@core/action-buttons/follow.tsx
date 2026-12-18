@@ -1,6 +1,6 @@
 import NotificationsActiveIcon from "@icons/notifications-active";
 import NotificationsNoneIcon from "@icons/notifications-none";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import SimpleActionButton from "./simple";
 
@@ -9,7 +9,7 @@ export default function FollowActionButton({
   resourceId,
   toggleFollowFunc,
   followTitle,
-  unFollowTitle,
+  unFollowTitle
 }) {
   const [isFollowing, setIsFollowing] = useState(following);
 

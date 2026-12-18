@@ -1,6 +1,6 @@
 import { Box, Button, HStack, Stack, Text } from "@chakra-ui/react";
 import { GBIFSearchBuffers } from "@services/cca.service";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 
 import { NumberInputField, NumberInputRoot } from "@/components/ui/number-input";

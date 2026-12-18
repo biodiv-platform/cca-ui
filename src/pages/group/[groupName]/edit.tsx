@@ -1,5 +1,3 @@
-import { axGetLangList } from "@/services/utility.service";
-import { getLanguageId } from "@/utils/i18n";
 import { authorizedPageSSP, throwUnauthorized } from "@components/auth/auth-redirect";
 import { Role } from "@interfaces/custom";
 import { axGroupList } from "@services/app.service";
@@ -10,7 +8,9 @@ import {
 } from "@services/usergroup.service";
 import { absoluteUrl } from "@utils/basic";
 import dynamic from "next/dynamic";
-import React from "react";
+
+import { axGetLangList } from "@/services/utility.service";
+import { getLanguageId } from "@/utils/i18n";
 
 const GroupEditPageComponent: any = dynamic(() => import("@components/pages/group/edit"), {
   ssr: false

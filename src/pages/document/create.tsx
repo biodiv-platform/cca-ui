@@ -3,7 +3,6 @@ import DocumentCreatePageComponent from "@components/pages/document/create";
 import { Role } from "@interfaces/custom";
 import { axGetDocumentTypes } from "@services/document.service";
 import { axGetLicenseList } from "@services/resources.service";
-import React from "react";
 
 const DocumentCreatePage = ({ documentTypes, licensesList }) => (
   <DocumentCreatePageComponent documentTypes={documentTypes} licensesList={licensesList} />

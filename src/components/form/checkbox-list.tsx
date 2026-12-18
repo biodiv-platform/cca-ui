@@ -1,6 +1,5 @@
 import { Box, CheckboxGroup, Stack } from "@chakra-ui/react";
 import { namedFormErrorMessage, optionLabelShow } from "@utils/field";
-import React from "react";
 import { useController } from "react-hook-form";
 
 import { Checkbox } from "../ui/checkbox";

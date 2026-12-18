@@ -5,7 +5,6 @@ import DeleteIcon from "@icons/delete";
 import { DEFAULT_FILTER } from "@static/user";
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 const FILTERS_BLACKLIST = [...Object.keys(DEFAULT_FILTER), "lang", "userGroupList", "groupName"];
 

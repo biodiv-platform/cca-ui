@@ -1,5 +1,5 @@
 import useGlobalState from "@hooks/use-global-state";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 
 const logout = () => {
   const { logOut } = useGlobalState();

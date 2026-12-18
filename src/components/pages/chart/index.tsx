@@ -2,7 +2,7 @@ import { Box } from "@chakra-ui/react";
 import { generateChartData } from "@utils/chart";
 import { cleanAggregationData } from "@utils/field";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import { ChartHeader } from "./header";
 import Stats from "./stats";

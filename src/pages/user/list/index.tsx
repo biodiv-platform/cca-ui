@@ -7,7 +7,6 @@ import { LIST_PAGINATION_LIMIT } from "@static/user";
 import { DEFAULT_FILTER } from "@static/user";
 import { hasAccess } from "@utils/auth";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
 
 function UserListPage({ userListData, initialFilterParams, isAdmin }) {
   return (

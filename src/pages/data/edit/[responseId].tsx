@@ -2,7 +2,6 @@ import ResponseEditPageComponent from "@components/pages/data/edit";
 import { TemplateResponseEditProvider } from "@components/pages/data/edit/use-template-response-edit";
 import { axGetTemplateResponseById, getTemplateByShortOrParentName } from "@services/cca.service";
 import { adminOrAuthor, canEditData } from "@utils/auth";
-import React from "react";
 
 const ResponseEditPage = (props) => (
   <TemplateResponseEditProvider {...props}>

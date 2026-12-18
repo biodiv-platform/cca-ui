@@ -4,7 +4,6 @@ import { axGroupList } from "@services/app.service";
 import { axGetListData } from "@services/document.service";
 import { DEFAULT_FILTER, LIST_PAGINATION_LIMIT } from "@static/documnet-list";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
 
 function DocumentListPage({ documentData, initialFilterParams, nextOffset }) {
   return (

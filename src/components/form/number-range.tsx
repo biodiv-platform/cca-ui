@@ -1,7 +1,6 @@
 import { Flex } from "@chakra-ui/react";
 import { RangeInput } from "@components/@core/range-input";
 import { namedFormErrorMessage } from "@utils/field";
-import React from "react";
 import { useController } from "react-hook-form";
 
 import { Field } from "../ui/field";

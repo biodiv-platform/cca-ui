@@ -7,27 +7,31 @@
 
 # testing
 /coverage
+/reports
 
 # next.js
 /.next/
 /out/
 
+# typescript
+tsconfig.tsbuildinfo
+
 # production
 /build
 
 # misc
+.eslintcache
 .DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
+.directory
 .env*
+src/configs/site-config.js*
 
 # vercel
 .vercel
 
-src/configs/site-config.js
+# debug
+npm-debug.log*
+pnpm-debug.log*
+pnpm-error.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,11 +1,10 @@
 import { Box } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import {
   AccordionItem,
   AccordionItemContent,
-  AccordionItemTrigger,
+  AccordionItemTrigger
 } from "@/components/ui/accordion";
 
 import FilterMultiSelectInput, { FilterMultiSelectProps } from "./input";
@@ -15,7 +14,7 @@ export default function FilterMultiSelectPanel({
   translateKey = "",
   filterKeyList,
   useIndexFilter,
-  options = null,
+  options = null
 }: FilterMultiSelectProps) {
   const { t } = useTranslation();
   const label = t(translateKey);

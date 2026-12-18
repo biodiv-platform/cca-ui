@@ -1,6 +1,6 @@
 import { IconButton } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { LuArrowUp } from "react-icons/lu";
 
 export default function ScrollToTop() {

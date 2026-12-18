@@ -1,7 +1,6 @@
 import { Box, Input, InputGroup } from "@chakra-ui/react";
 import { parseToDateObject } from "@utils/date";
 import { namedFormErrorMessage } from "@utils/field";
-import React from "react";
 import DatePicker from "react-datepicker";
 import { useController } from "react-hook-form";
 import { LuCalendar } from "react-icons/lu";

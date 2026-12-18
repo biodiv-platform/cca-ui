@@ -1,7 +1,6 @@
 import { Box, Flex, Image, Link } from "@chakra-ui/react";
 import { ResourceType } from "@interfaces/custom";
 import { getResourceThumbnail, getSupportedTypeByPath } from "@utils/media";
-import React from "react";
 
 export const NoSlide = () => (
   <Flex color="gray.500" w="full" justifyContent="center">

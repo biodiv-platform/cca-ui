@@ -6,7 +6,6 @@ import { isBrowser } from "@static/constants";
 import { waitForAuth } from "@utils/auth";
 import { sendFileFromResponse } from "@utils/download";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 export default function DownloadButtons({ documentPath, documentId, title }) {
   const { t } = useTranslation();
@@ -32,12 +31,7 @@ export default function DownloadButtons({ documentPath, documentId, title }) {
 
   return (
     <SimpleGrid columns={{ base: 1, md: 2 }} mb={4} gap={4}>
-      <Button
-        variant="outline"
-        onClick={downloadPDF}
-        disabled={!documentPath}
-        colorPalette="red"
-      >
+      <Button variant="outline" onClick={downloadPDF} disabled={!documentPath} colorPalette="red">
         <DownloadIcon />
         {t("document:download.title")}
       </Button>

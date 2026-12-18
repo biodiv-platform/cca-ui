@@ -1,6 +1,6 @@
 import { Box, IconButton, useDisclosure } from "@chakra-ui/react";
 import EditIcon from "@icons/edit";
-import React, { useState } from "react";
+import { useState } from "react";
 
 import LinkTag from "../../common/link-tag";
 import TagsEditor from "../../common/tags-editor";
@@ -45,7 +45,13 @@ export default function TagsShow({
           {tags?.map((tag) => (
             <LinkTag href={href} label={tag.label} key={tag?.label} />
           ))}
-          <IconButton variant="plain" colorPalette="blue" onClick={onToggle} aria-label="Edit" size={"xs"}>
+          <IconButton
+            variant="plain"
+            colorPalette="blue"
+            onClick={onToggle}
+            aria-label="Edit"
+            size={"xs"}
+          >
             <EditIcon />
           </IconButton>
         </Box>

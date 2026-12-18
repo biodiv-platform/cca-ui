@@ -1,7 +1,6 @@
 import { authorizedPageSSP } from "@components/auth/auth-redirect";
 import AdminComponent from "@components/pages/admin";
 import { Role } from "@interfaces/custom";
-import React from "react";
 
 const AdminPage = () => <AdminComponent />;
 

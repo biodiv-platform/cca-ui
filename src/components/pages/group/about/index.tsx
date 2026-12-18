@@ -2,7 +2,6 @@ import { Badge, Flex } from "@chakra-ui/react";
 import { PageHeading } from "@components/@core/layout";
 import HomeDescription from "@components/pages/home/description";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import UserAvatarList from "../common/user-image-list";
 

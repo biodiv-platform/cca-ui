@@ -1,6 +1,5 @@
 import { Box, Button, Input, InputGroup } from "@chakra-ui/react";
 import { axSearchMapCCAData } from "@services/cca.service";
-import React from "react";
 
 import useResponseList from "../use-response-list";
 

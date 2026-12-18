@@ -1,12 +1,11 @@
 import { Box } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import {
   AccordionItem,
   AccordionItemContent,
   AccordionItemTrigger,
-  AccordionRoot,
+  AccordionRoot
 } from "@/components/ui/accordion";
 
 import MapDrawContainer from "./map-draw-container";

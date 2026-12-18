@@ -1,6 +1,6 @@
 import { Button, Flex, Heading } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import useResponseList from "../use-response-list";
 import Search from "./search";

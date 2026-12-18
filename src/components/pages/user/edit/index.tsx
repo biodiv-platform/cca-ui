@@ -1,7 +1,6 @@
 import { SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import { User } from "@interfaces/user";
-import React from "react";
 
 import SideBar from "./sidebar";
 import UserEditTabs from "./tabs";

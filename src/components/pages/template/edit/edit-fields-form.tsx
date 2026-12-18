@@ -4,7 +4,6 @@ import SITE_CONFIG from "@configs/site-config";
 import AddIcon from "@icons/add";
 import CheckIcon from "@icons/check";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import DownloadIcon from "@/icons/download";
 

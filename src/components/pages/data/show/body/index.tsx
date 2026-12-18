@@ -6,11 +6,11 @@ import { axAddAcitivityComment, GBIFSearchBuffers } from "@services/cca.service"
 import { axMemberGroupListByUserId } from "@services/usergroup.service";
 import { RESOURCE_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import GBIFAbout from "../gbif-about";
-import GBIFOccurrenceMap from "../gbif-occurrence-map";
 import GBIFObservations from "../gbif-observations";
+import GBIFOccurrenceMap from "../gbif-occurrence-map";
 import { DEFAULT_GBIF_SEARCH_BUFFERS } from "../gbif-search-distance";
 import Group from "../groups";
 import IUCNAggregation from "../iucn-aggregation";

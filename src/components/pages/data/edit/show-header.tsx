@@ -6,7 +6,6 @@ import { axDeleteTemplateResponseById } from "@services/cca.service";
 import notification, { NotificationType } from "@utils/notification";
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import useTemplateResponseEdit from "./use-template-response-edit";
 

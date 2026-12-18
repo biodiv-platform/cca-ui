@@ -2,7 +2,6 @@ import { Box, Flex, SimpleGrid, Tabs, Text } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { Mq } from "mq-styled-components";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { useDropzone } from "react-dropzone";
 
 import { Tooltip } from "@/components/ui/tooltip";

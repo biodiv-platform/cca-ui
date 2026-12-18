@@ -1,5 +1,4 @@
 import { ShowDocument } from "@interfaces/document";
-import React from "react";
 
 import DownloadButtons from "./download-buttons";
 import User from "./user";

@@ -5,7 +5,7 @@ import { axJoinUserGroup, axLeaveUserGroup } from "@services/usergroup.service";
 import { waitForAuth } from "@utils/auth";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { LuMinus } from "react-icons/lu";
 
 interface JoinUserGroupProps {
@@ -30,7 +30,8 @@ export default function JoinUserGroup({
   const addUserGroupMember = async () => {
     waitForAuth();
     setLoading(true);
-    const canAddMember = currentGroup.isParticipatory || confirm(t("group:confirm_closed_microsite"));
+    const canAddMember =
+      currentGroup.isParticipatory || confirm(t("group:confirm_closed_microsite"));
     if (canAddMember) {
       const { success } = await axJoinUserGroup(currentGroup.id);
       if (success) {

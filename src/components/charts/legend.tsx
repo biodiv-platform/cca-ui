@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function Legend({ keys, colors }) {
   const getColor = (index) => colors[index % colors.length];
   return (

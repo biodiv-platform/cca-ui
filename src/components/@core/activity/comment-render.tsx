@@ -1,6 +1,6 @@
 import HTMLContainer from "@components/@core/html-container";
 import { getInjectableHTML } from "@utils/text";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const userMatch = /@\[([^\]]+?)\]\((\d+)\)/gm;
 

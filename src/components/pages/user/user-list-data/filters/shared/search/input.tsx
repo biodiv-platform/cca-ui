@@ -3,7 +3,6 @@ import { TextBoxField } from "@components/form/text";
 import useUserListFilter from "@components/pages/user/common/use-user-filter";
 import styled from "@emotion/styled";
 import { yupResolver } from "@hookform/resolvers/yup";
-import React from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuSearch } from "react-icons/lu";
 import * as Yup from "yup";
@@ -26,10 +25,10 @@ export default function TextFilterInput({ filterKey, label, mb = 0 }) {
   const hForm = useForm<any>({
     resolver: yupResolver(
       Yup.object().shape({
-        query: Yup.string(),
+        query: Yup.string()
       })
     ),
-    defaultValues: { query: defaultValue },
+    defaultValues: { query: defaultValue }
   });
 
   const handleOnChange = (v) => {
@@ -39,7 +38,7 @@ export default function TextFilterInput({ filterKey, label, mb = 0 }) {
   return (
     <FormProvider {...hForm}>
       <TextFilterForm onSubmit={hForm.handleSubmit(handleOnChange)}>
-        <TextBoxField name="query"  label={label} mb={mb} />
+        <TextBoxField name="query" label={label} mb={mb} />
         <IconButton variant="solid" colorPalette="blue" type="submit" aria-label={`Find ${label}`}>
           <LuSearch />
         </IconButton>

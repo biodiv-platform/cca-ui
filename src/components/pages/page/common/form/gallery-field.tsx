@@ -15,7 +15,7 @@ import { resizeImage } from "@utils/image";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
 import notification from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { LuArrowLeft, LuArrowRight } from "react-icons/lu";

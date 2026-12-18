@@ -1,5 +1,3 @@
-import React from "react";
-
 import { AccordionRoot } from "@/components/ui/accordion";
 
 import useResponseList from "../use-response-list";

@@ -3,11 +3,12 @@ import { SubmitButton } from "@components/form/submit-button";
 import SITE_CONFIG from "@configs/site-config";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuArrowLeft } from "react-icons/lu";
 import * as Yup from "yup";
 
+import { NumberInputField } from "@/components/form/number";
 import { RadioInputField } from "@/components/form/radio";
 import { SwitchField } from "@/components/form/switch";
 import { TextBoxField } from "@/components/form/text";
@@ -21,7 +22,6 @@ import notification, { NotificationType } from "@/utils/notification";
 
 import GalleryEditForm from "../gallery-setup/gallery-setup-form/editform";
 import GallerySetupTable from "../gallery-setup/gallery-setup-tabel";
-import { NumberInputField } from "@/components/form/number";
 
 export default function EditMiniGalleryForm({
   setIsEdit,

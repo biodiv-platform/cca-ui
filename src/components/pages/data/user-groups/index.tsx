@@ -3,7 +3,7 @@ import SITE_CONFIG from "@configs/site-config";
 import { axGetUserGroupList } from "@services/usergroup.service";
 import debounce from "debounce-promise";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useController } from "react-hook-form";
 import { LuChevronDown, LuChevronUp } from "react-icons/lu";
 
@@ -42,7 +42,7 @@ export default function UserGroups({ name, label }: IUserGroupsProps) {
       </Button>
       <Collapsible.Root open={open} unmountOnExit={true}>
         <Collapsible.Content>
-          <Input  onChange={onQuery} placeholder={t("header:search")} />
+          <Input onChange={onQuery} placeholder={t("header:search")} />
           <CheckBoxItems
             options={filterGroups}
             defaultValue={field.value}

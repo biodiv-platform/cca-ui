@@ -5,7 +5,7 @@ import useDocumentFilter from "@components/pages/document/common/use-document-fi
 import useDidUpdateEffect from "@hooks/use-did-update-effect";
 import dayjs from "@utils/date";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import DatePicker from "react-datepicker";
 
 interface MinMaxKey {
@@ -21,7 +21,7 @@ interface DateRangeFilterProp {
 import {
   AccordionItem,
   AccordionItemContent,
-  AccordionItemTrigger,
+  AccordionItemTrigger
 } from "@/components/ui/accordion";
 
 export default function DateRangeFilter({ filterKey, translateKey }: DateRangeFilterProp) {
@@ -32,7 +32,7 @@ export default function DateRangeFilter({ filterKey, translateKey }: DateRangeFi
       filter[filterKey.min]
         ? [
             dayjs(filter[filterKey.min]).toDate(),
-            filter[filterKey.max] ? dayjs(filter[filterKey.max]).toDate() : null,
+            filter[filterKey.max] ? dayjs(filter[filterKey.max]).toDate() : null
           ]
         : [null, null],
     []

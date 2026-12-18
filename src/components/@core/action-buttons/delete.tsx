@@ -3,7 +3,7 @@ import DeleteIcon from "@icons/delete";
 import notification, { NotificationType } from "@utils/notification";
 import { useRouter } from "next/router";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
+import { useRef } from "react";
 
 import {
   DialogBackdrop,
@@ -11,7 +11,7 @@ import {
   DialogContent,
   DialogFooter,
   DialogHeader,
-  DialogRoot,
+  DialogRoot
 } from "@/components/ui/dialog";
 
 import SimpleActionButton from "./simple";
@@ -25,12 +25,12 @@ export default function DeleteActionButton({
   deleted,
   refreshFunc = () => {
     return null;
-  },
+  }
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const { open, onClose, onOpen } = useDisclosure();
-  const cancelRef = React.useRef(null);
+  const cancelRef = useRef(null);
 
   const handleOnDelete = async () => {
     const { success } = await deleteFunc(observationId);

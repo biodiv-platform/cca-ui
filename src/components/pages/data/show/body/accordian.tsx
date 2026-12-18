@@ -1,7 +1,7 @@
 import { Box } from "@chakra-ui/react";
 import { FORM_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 import {
   AccordionItem,

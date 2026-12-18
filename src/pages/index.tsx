@@ -1,12 +1,12 @@
-import { axGetHomeInfo } from "@/services/utility.service";
-import { getLanguageId } from "@/utils/i18n";
 import HomePageComponent from "@components/pages/home";
 import SITE_CONFIG from "@configs/site-config";
 import { axGroupList } from "@services/app.service";
 import { axGetChartDataListAggregation, axGetTemplateResponseList } from "@services/cca.service";
 import { axGetGroupHompageDetails } from "@services/usergroup.service";
 import { absoluteUrl } from "@utils/basic";
-import React from "react";
+
+import { axGetHomeInfo } from "@/services/utility.service";
+import { getLanguageId } from "@/utils/i18n";
 
 function index({ homeInfo }) {
   return <HomePageComponent homeInfo={homeInfo} />;
@@ -50,13 +50,21 @@ export const getServerSideProps = async (ctx) => {
 
   return {
     props: {
-      homeInfo: {
-        ...homeInfo,
-        gallerySlider: homeInfo.gallerySlider?.sort((a, b) => a.displayOrder - b.displayOrder),
-        miniGallery: homeInfo?.miniGallery,
-        featured: featured,
-        aggregationData: aggregationData
-      }
+      homeInfo: homeInfo
+        ? {
+            ...homeInfo,
+            gallerySlider:
+              homeInfo.gallerySlider?.sort((a, b) => a.displayOrder - b.displayOrder) || [],
+            miniGallery: homeInfo?.miniGallery || [],
+            featured: featured || [],
+            aggregationData: aggregationData || {}
+          }
+        : {
+            gallerySlider: [],
+            miniGallery: [],
+            featured: featured || [],
+            aggregationData: aggregationData || {}
+          }
     }
   };
 };

@@ -8,7 +8,6 @@ import { formatDate, formatDateRange, formatYear } from "@utils/date";
 import { optionLabelShow } from "@utils/field";
 import { getInjectableHTML } from "@utils/text";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { ErrorBoundary } from "react-error-boundary";
 
 const RenderText = ({ value }) => (

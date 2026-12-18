@@ -2,7 +2,7 @@ import { Button, Heading, Text } from "@chakra-ui/react";
 import styled from "@emotion/styled";
 import { axUploadUserGroupResource } from "@services/files.service";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { LuClock } from "react-icons/lu";
 

@@ -1,6 +1,6 @@
 import { CloseButton, Flex, Image } from "@chakra-ui/react";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@utils/media";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 
 export default function ResourceCard({ resource, setValue, imageSize, simpleUpload, disabled }) {
   const imageURL = useMemo(
@@ -24,13 +24,7 @@ export default function ResourceCard({ resource, setValue, imageSize, simpleUplo
       position="relative"
       p={simpleUpload ? 0 : 2}
     >
-      <Image
-        objectFit="contain"
-        h="full"
-        w="full"
-        borderRadius="md"
-        src={imageURL}
-      />
+      <Image objectFit="contain" h="full" w="full" borderRadius="md" src={imageURL} />
       {!disabled && (
         <CloseButton position="absolute" top={0} right={0} size="lg" onClick={handleRemovePhoto} />
       )}

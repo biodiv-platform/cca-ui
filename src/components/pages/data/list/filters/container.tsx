@@ -1,6 +1,5 @@
 import { Box } from "@chakra-ui/react";
 import { MINMAX_FORM_TYPES, OPTION_FORM_TYPES } from "@static/constants";
-import React from "react";
 
 import {
   AccordionItem,

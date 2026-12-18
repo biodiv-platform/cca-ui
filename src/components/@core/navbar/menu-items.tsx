@@ -6,12 +6,12 @@ import { header } from "@static/navmenu";
 import { hasAccess } from "@utils/auth";
 import { convertToMenuFormat } from "@utils/pages";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import LocalLink from "../local-link";
 import MenuItems from "../navigation-menu/common/menu-items";
-import Search from "./search";
 import NoSSR from "../no-ssr";
+import Search from "./search";
 
 interface NavLinkProps {
   children;
@@ -50,7 +50,9 @@ export default function PagesItems() {
     <>
       <NoSSR>
         <Search />
-        {pagesMenu?.map((item) => <MenuItems key={item.name} {...item} prefixGroup={false} />)}
+        {pagesMenu?.map((item) => (
+          <MenuItems key={item.name} {...item} prefixGroup={false} />
+        ))}
         {header.map((i) => (
           <NavLink
             href={i.url}

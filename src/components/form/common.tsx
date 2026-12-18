@@ -1,7 +1,7 @@
 import { Box, chakra, Flex, IconButton, Input, useDisclosure } from "@chakra-ui/react";
 import { Field } from "@chakra-ui/react";
 import { isOthersField } from "@utils/field";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { useController } from "react-hook-form";
 import { LuInfo } from "react-icons/lu";
 

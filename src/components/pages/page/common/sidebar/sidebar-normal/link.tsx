@@ -1,6 +1,5 @@
 import { Box, chakra, IconButton, Stack, useDisclosure } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
-import React from "react";
 import { LuChevronDown, LuChevronUp } from "react-icons/lu";
 
 function LinkLayout({ isActive, children }) {
@@ -63,7 +62,12 @@ export const LinkParent = ({ page, currentPageId, linkType }) => {
           </chakra.a>
         </LocalLink>
         {page.children.length > 0 && (
-          <IconButton flexShrink={0} aria-label="Toggle Sub Pages" onClick={onToggle} variant={"plain"}>
+          <IconButton
+            flexShrink={0}
+            aria-label="Toggle Sub Pages"
+            onClick={onToggle}
+            variant={"plain"}
+          >
             {open ? <LuChevronUp /> : <LuChevronDown />}
           </IconButton>
         )}

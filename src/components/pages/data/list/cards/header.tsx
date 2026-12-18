@@ -1,6 +1,5 @@
 import { Flex, Heading } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import useResponseList from "../use-response-list";
 

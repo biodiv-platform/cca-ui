@@ -3,11 +3,12 @@ import { SubmitButton } from "@components/form/submit-button";
 import SITE_CONFIG from "@configs/site-config";
 import { yupResolver } from "@hookform/resolvers/yup";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { LuArrowLeft } from "react-icons/lu";
 import * as Yup from "yup";
 
+import { NumberField } from "@/components/form/number-input";
 import { RadioInputField } from "@/components/form/radio";
 import { TextBoxField } from "@/components/form/text";
 import TranslationTab from "@/components/pages/common/translation-tab";
@@ -15,7 +16,6 @@ import useGlobalState from "@/hooks/use-global-state";
 import { axCreateMiniGroupGallery } from "@/services/usergroup.service";
 import { axCreateMiniGallery } from "@/services/utility.service";
 import notification, { NotificationType } from "@/utils/notification";
-import { NumberField } from "@/components/form/number-input";
 
 export default function CreateMiniGalleryForm({
   setIsCreate,

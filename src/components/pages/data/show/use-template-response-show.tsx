@@ -1,6 +1,6 @@
 import { ACCORDIAN_TYPES } from "@static/constants";
 import { flattenFields, splitIntoGroups } from "@utils/field";
-import React, { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";
 
 interface TemplateResponseShowContextProps {
   permissions;

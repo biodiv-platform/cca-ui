@@ -3,7 +3,6 @@ import BlueLink from "@components/@core/blue-link";
 import LinkTag from "@components/pages/document/common/link-tag";
 import { ShowActivityIbp } from "@interfaces/activity";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import ACTIVITY_TYPE from "./activity-types";
 import CommentRender from "./comment-render";

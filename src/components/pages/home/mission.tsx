@@ -1,8 +1,8 @@
-import { Box, Button, chakra, SimpleGrid, Carousel } from "@chakra-ui/react";
+import { Box, Button, Carousel, chakra, SimpleGrid } from "@chakra-ui/react";
 import { Container } from "@components/@core/container";
 import LocalLink from "@components/@core/local-link";
 import { LuMoveRight } from "react-icons/lu";
-import React from "react";
+
 import { stripTags } from "@/utils/text";
 
 export default function Mission({ featured }) {

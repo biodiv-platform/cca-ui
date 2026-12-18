@@ -1,7 +1,7 @@
 import { axisBottom, axisLeft } from "d3-axis";
 import { scaleBand, scaleLinear } from "d3-scale";
 import { select } from "d3-selection";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import useResizeObserver from "./hooks/use-resize-observer";
 import { tooltipHelpers, useTooltip } from "./hooks/use-tooltip";

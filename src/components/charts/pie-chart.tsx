@@ -2,7 +2,7 @@ import { scaleOrdinal } from "d3-scale";
 import { schemeCategory10 } from "d3-scale-chromatic";
 import { select } from "d3-selection";
 import { arc, pie } from "d3-shape";
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 const PieChart = (props) => {
   const svgRef = useRef(null);

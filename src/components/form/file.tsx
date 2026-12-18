@@ -14,7 +14,7 @@ import { timeOut } from "@utils/basic";
 import { namedFormErrorMessage } from "@utils/field";
 import { resizeImage } from "@utils/media";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { LuMoveLeft, LuMoveRight } from "react-icons/lu";

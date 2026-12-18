@@ -1,7 +1,6 @@
 import { authorizedPageSSR } from "@components/auth/auth-redirect";
 import TemplateParticipateListPageComponent from "@components/pages/participate/list";
 import { Role } from "@interfaces/custom";
-import React from "react";
 
 const TemplateParticipateListPage = () => <TemplateParticipateListPageComponent />;
 

@@ -1,5 +1,4 @@
 import { GridItem, SimpleGrid } from "@chakra-ui/react";
-import React from "react";
 
 import ShowBody from "./body";
 import Carousel from "./carousel";

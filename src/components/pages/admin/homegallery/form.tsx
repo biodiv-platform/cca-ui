@@ -3,7 +3,7 @@ import { SwitchField } from "@components/form/switch";
 import { axInsertHomePageGallery } from "@services/utility.service";
 import notification, { NotificationType } from "@utils/notification";
 import useTranslation from "next-translate/useTranslation";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import GallerySetup from "./gallery-setup";

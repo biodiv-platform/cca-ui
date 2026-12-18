@@ -2,7 +2,6 @@ import { Box, IconButton, useDisclosure } from "@chakra-ui/react";
 import EditIcon from "@icons/edit";
 import { FORM_TYPE } from "@static/constants";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import FieldEditor from "./field-editor";
 import FieldShow from "./field-show";

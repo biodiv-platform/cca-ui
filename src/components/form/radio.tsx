@@ -1,7 +1,6 @@
 import { Button, Stack } from "@chakra-ui/react";
 import { namedFormErrorMessage, optionLabelShow } from "@utils/field";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { useController } from "react-hook-form";
 
 import { Field } from "../ui/field";

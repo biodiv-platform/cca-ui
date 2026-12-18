@@ -1,6 +1,5 @@
 import { Box, Grid, IconButton } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 import { LuInfo } from "react-icons/lu";
 
 import {

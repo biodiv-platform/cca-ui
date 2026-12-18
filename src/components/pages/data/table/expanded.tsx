@@ -2,7 +2,7 @@ import { Container, SimpleGrid, Table } from "@chakra-ui/react";
 import { axGetCCAData } from "@services/cca.service";
 import { formatDate } from "@utils/date";
 import { getInjectableHTML } from "@utils/text";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { Prose } from "@/components/ui/prose";
 
@@ -35,8 +35,8 @@ export default function ExpandedComponent(props) {
           key === keyToFind
             ? acc.concat(object)
             : typeof value === "object" && value
-            ? acc.concat(findCCAFieldValuesByKey(value, keyToFind))
-            : acc,
+              ? acc.concat(findCCAFieldValuesByKey(value, keyToFind))
+              : acc,
         []
       ) || []
     );

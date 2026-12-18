@@ -1,5 +1,4 @@
 import { Box, GridItem, Heading, SimpleGrid } from "@chakra-ui/react";
-import React from "react";
 
 import ShowAccordian from "./accordian";
 import ShowTable from "./table";

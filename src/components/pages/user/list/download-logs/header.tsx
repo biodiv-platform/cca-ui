@@ -1,12 +1,11 @@
+import { Box, Stack } from "@chakra-ui/react";
 import { PageHeading } from "@components/@core/layout";
 import { format } from "indian-number-format";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import { NativeSelectField, NativeSelectRoot } from "@/components/ui/native-select";
 
 import useDownloadLogsList from "../../common/use-download-log";
-import { Box, Stack } from "@chakra-ui/react";
 
 export default function Header() {
   const {
@@ -40,7 +39,9 @@ export default function Header() {
                   onChange={handleOnSort}
                 >
                   <option>All</option>
-                  {aggregate?.map((item) => <option>{`${Object.keys(item)[0]}`}</option>)}
+                  {aggregate?.map((item) => (
+                    <option>{`${Object.keys(item)[0]}`}</option>
+                  ))}
                 </NativeSelectField>
               </NativeSelectRoot>
             </Box>

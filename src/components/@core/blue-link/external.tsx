@@ -1,5 +1,5 @@
 import { LinkProps } from "@chakra-ui/react";
-import React, { forwardRef } from "react";
+import { forwardRef } from "react";
 import { LuExternalLink } from "react-icons/lu";
 
 import BlueLink from ".";

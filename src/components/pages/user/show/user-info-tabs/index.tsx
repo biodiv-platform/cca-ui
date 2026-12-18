@@ -1,6 +1,5 @@
 import { Box, Tabs } from "@chakra-ui/react";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import UserAbout from "./about/user-about";
 import UserLocationMap from "./about/user-location-map";

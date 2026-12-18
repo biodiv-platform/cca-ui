@@ -22,8 +22,10 @@ import { getUserImage } from "@utils/media";
 import notification, { NotificationType } from "@utils/notification";
 import { NextSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { LuPencil } from "react-icons/lu";
 
+import NoSSR from "@/components/@core/no-ssr";
 import { Avatar } from "@/components/ui/avatar";
 import {
   DialogBackdrop,
@@ -36,8 +38,6 @@ import {
 
 import useTemplateResponseShow from "../use-template-response-show";
 import NewRequestForm from "./requestorForm";
-import NoSSR from "@/components/@core/no-ssr";
-import { LuPencil } from "react-icons/lu";
 
 const UserAvatar = ({ u, ...rest }) => (
   <Tooltip showArrow={true} title={u.name}>

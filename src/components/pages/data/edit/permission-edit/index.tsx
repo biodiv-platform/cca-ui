@@ -1,5 +1,5 @@
 import { getUserIBPsByIds } from "@services/user.service";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import useTemplateResponseEdit from "../use-template-response-edit";
 import UserPermissionEditor from "./user-permission-edit";

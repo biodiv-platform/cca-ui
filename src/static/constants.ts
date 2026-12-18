@@ -153,3 +153,11 @@ export const ACCEPTED_FILE_TYPES = {
   "video/*": VIDEO_TYPES,
   "audio/*": AUDIO_TYPES
 };
+
+export const mapStyles = [
+  {
+    text: "Base",
+    key: "0",
+    style: "/map-styles/base.json"
+  }
+];

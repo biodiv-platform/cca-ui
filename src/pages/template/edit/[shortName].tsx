@@ -5,7 +5,6 @@ import SITE_CONFIG from "@configs/site-config";
 import { Role } from "@interfaces/custom";
 import { axGetAllTemplates, axGetTemplateByShortName } from "@services/cca.service";
 import { addIsMasterFieldKey } from "@utils/json";
-import React from "react";
 
 const TemplateEditFieldsPage = (props) => (
   <TemplateProvider

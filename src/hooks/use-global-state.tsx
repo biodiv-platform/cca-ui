@@ -6,7 +6,7 @@ import { getParsedUser, removeCookies } from "@utils/auth";
 import { useRouter } from "next/router";
 import { DefaultSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { useListener } from "react-gbus";
 import { useDeepCompareMemo } from "use-deep-compare";
 
@@ -85,6 +85,11 @@ export const GlobalStateProvider = ({ initialState, children }: GlobalStateProvi
   useEffect(() => {
     getPageTree();
   }, [initialState.currentGroup?.id, initialState.languageId]);
+
+  useEffect(() => {
+    // Reconcile client state with actual browser auth cookies (restores accessToken client-side)
+    setUser(getParsedUser());
+  }, [initialState.user?.id]);
 
   useListener(() => {
     setUser(getParsedUser());

@@ -10,7 +10,6 @@ import { getUserImage } from "@utils/media";
 import { getInjectableHTML, stripTags } from "@utils/text";
 import NextLink from "next/link";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 import { Avatar } from "@/components/ui/avatar";
 

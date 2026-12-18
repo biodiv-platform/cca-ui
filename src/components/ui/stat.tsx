@@ -1,4 +1,4 @@
-import { type BadgeProps, Badge, FormatNumber, Stat as ChakraStat } from "@chakra-ui/react";
+import { Badge, type BadgeProps, FormatNumber, Stat as ChakraStat } from "@chakra-ui/react";
 import * as React from "react";
 
 import { InfoTip } from "./toggle-tip";
@@ -7,18 +7,17 @@ interface StatLabelProps extends ChakraStat.LabelProps {
   info?: React.ReactNode;
 }
 
-export const StatLabel = React.forwardRef<HTMLDivElement, StatLabelProps>(function StatLabel(
-  props,
-  ref
-) {
-  const { info, children, ...rest } = props;
-  return (
-    <ChakraStat.Label {...rest} ref={ref}>
-      {children}
-      {info && <InfoTip>{info}</InfoTip>}
-    </ChakraStat.Label>
-  );
-});
+export const StatLabel = React.forwardRef<HTMLDivElement, StatLabelProps>(
+  function StatLabel(props, ref) {
+    const { info, children, ...rest } = props;
+    return (
+      <ChakraStat.Label {...rest} ref={ref}>
+        {children}
+        {info && <InfoTip>{info}</InfoTip>}
+      </ChakraStat.Label>
+    );
+  }
+);
 
 interface StatValueTextProps extends ChakraStat.ValueTextProps {
   value?: number;
@@ -36,29 +35,27 @@ export const StatValueText = React.forwardRef<HTMLDivElement, StatValueTextProps
   }
 );
 
-export const StatUpTrend = React.forwardRef<HTMLDivElement, BadgeProps>(function StatUpTrend(
-  props,
-  ref
-) {
-  return (
-    <Badge colorPalette="green" gap="0" {...props} ref={ref}>
-      <ChakraStat.UpIndicator />
-      {props.children}
-    </Badge>
-  );
-});
+export const StatUpTrend = React.forwardRef<HTMLDivElement, BadgeProps>(
+  function StatUpTrend(props, ref) {
+    return (
+      <Badge colorPalette="green" gap="0" {...props} ref={ref}>
+        <ChakraStat.UpIndicator />
+        {props.children}
+      </Badge>
+    );
+  }
+);
 
-export const StatDownTrend = React.forwardRef<HTMLDivElement, BadgeProps>(function StatDownTrend(
-  props,
-  ref
-) {
-  return (
-    <Badge colorPalette="red" gap="0" {...props} ref={ref}>
-      <ChakraStat.DownIndicator />
-      {props.children}
-    </Badge>
-  );
-});
+export const StatDownTrend = React.forwardRef<HTMLDivElement, BadgeProps>(
+  function StatDownTrend(props, ref) {
+    return (
+      <Badge colorPalette="red" gap="0" {...props} ref={ref}>
+        <ChakraStat.DownIndicator />
+        {props.children}
+      </Badge>
+    );
+  }
+);
 
 export const StatRoot = ChakraStat.Root;
 export const StatHelpText = ChakraStat.HelpText;

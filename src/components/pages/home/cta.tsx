@@ -5,7 +5,6 @@ import SITE_CONFIG from "@configs/site-config";
 import AddIcon from "@icons/add";
 import HeartIcon from "@icons/heart";
 import useTranslation from "next-translate/useTranslation";
-import React from "react";
 
 const Feature = (props) => (
   <Box>
