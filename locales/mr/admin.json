@@ -1,0 +1,35 @@
+{
+  "announcement": {
+    "create": "घोषणा तयार करा",
+    "create_failure": "घोषणा तयार करण्यात अक्षम",
+    "create_success": "जाहीरनामा यशस्वीरीत्या तयार करण्यात आला",
+    "delete_failure": "घोषणा हटवण्यात अक्षम",
+    "delete_success": "घोषणा यशस्वीरित्या हटवली",
+    "edit_failure": "घोषणा संपादित करणे सक्षम करा",
+    "edit_success": "घोषणा यशस्वीरित्या संपादित केली"
+  },
+  "links": {
+    "add_species_page": "प्रजाती पृष्ठ जोडा",
+    "add_taxon": "एक वर्गीकरण जोडा",
+    "announcements_configure": "सूचना व्यवस्थापित करा",
+    "clear_cache": "कॅशे साफ करा",
+    "name-macthing": "नाव जुळणी",
+    "notification": "पुश-अधिसूचना पाठवा",
+    "species_fields": "प्रजातींची क्षेत्रे"
+  },
+  "pages": {
+    "notification": {
+      "form": {
+        "body": "शरीर",
+        "error": "अधिसूचना पाठवणे शक्य झाले नाही",
+        "icon": "चिन्ह",
+        "link": "लिंक",
+        "success": "अधिसूचना पाठवली",
+        "title": "शीर्षक"
+      },
+      "heading": "पुश-सूचना पाठवा"
+    }
+  },
+  "title": "प्रशासक डॅशबोर्ड",
+  "utils": "युटील्स"
+}

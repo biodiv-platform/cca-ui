@@ -38,6 +38,13 @@ For end to end typesafe models this grately reduces chances of typos and amazing
 
 Code quality checks are done with `prettier` and `eslint`.
 
+For optional on-the-fly translation of missing CMS/CCA content via the standalone `biodiv-translate` service, configure `.env.local`:
+
+```sh
+INDICTRANS_URL=http://127.0.0.1:8000
+INDICTRANS_TIMEOUT_MS=25000
+```
+
 ### 📄 License
 
 Apache-2.0 &copy; [Strand Life Sciences](https://github.com/strandls)

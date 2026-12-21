@@ -27,16 +27,21 @@ export default function TemplateParticipateListPageComponent() {
 
   useEffect(() => {
     const platform = isMobile() ? "MOBILE" : "DESKTOP";
+    const participateId =
+      SITE_CONFIG.PAGES.PARTICIPATE_ID[lang] ??
+      SITE_CONFIG.PAGES.PARTICIPATE_ID[SITE_CONFIG.LANG.DEFAULT];
     axGetAllTemplates(null, { platform, language: lang }).then(({ data }) =>
       setTemplates(data.map((d) => ({ ...d, templateId: d.shortName })))
     );
-    axGetPageByID(SITE_CONFIG.PAGES.PARTICIPATE_ID[lang], "full").then((r) =>
-      setInfo(r.data.content)
-    );
+    axGetPageByID(participateId, "full").then((r) => setInfo(r.data.content));
   }, [lang]);
 
-  const handleOnEdit = () =>
-    router.push(`/page/edit/${SITE_CONFIG.PAGES.PARTICIPATE_ID[lang]}`, true);
+  const handleOnEdit = () => {
+    const participateId =
+      SITE_CONFIG.PAGES.PARTICIPATE_ID[lang] ??
+      SITE_CONFIG.PAGES.PARTICIPATE_ID[SITE_CONFIG.LANG.DEFAULT];
+    router.push(`/page/edit/${participateId}`, true);
+  };
 
   return (
     <Container>

@@ -1,0 +1,74 @@
+{
+  "clear": "{{filterCount}} ફિલ્ટર (ઓ) સાફ કરો",
+  "data_quality": {
+    "flag": {
+      "flagged": "ધ્વજવંદન કરવામાં આવ્યું",
+      "title": "ધ્વજ",
+      "unflagged": "અનફ્લેગ્ડ"
+    },
+    "title": "માહિતીની ગુણવત્તા"
+  },
+  "document_title": "શીર્ષક",
+  "item_type": {
+    "title": "વસ્તુ પ્રકાર"
+  },
+  "location": {
+    "district": "જિલ્લો",
+    "map": {
+      "title": "નકશો"
+    },
+    "protected_area": {
+      "title": "સંરક્ષિત વિસ્તારો"
+    },
+    "state": {
+      "title": "રાજ્ય"
+    },
+    "tehsil": "તાલુકા",
+    "title": "સ્થાન"
+  },
+  "time": {
+    "created_on": "તારીખ બનાવવામાં આવી",
+    "last_logged": "છેલ્લે પ્રવેશ કર્યો",
+    "last_updated": "છેલ્લું અપડેટ કરેલું",
+    "max_date": "મહત્તમ તારીખ",
+    "min_date": "લઘુતમ તારીખ",
+    "month": {
+      "apr": "એપ્રિલ",
+      "aug": "ઓગસ્ટ",
+      "dec": "ડિસેમ્બર",
+      "feb": "ફેબ્રુઆરી",
+      "jan": "જાન્યુઆરી",
+      "jul": "જુલાઈ",
+      "jun": "જૂન",
+      "mar": "માર્ચ",
+      "may": "મે.",
+      "nov": "નવેમ્બર",
+      "oct": "ઓક્ટોબર",
+      "sep": "સપ્ટેમ્બર",
+      "title": "અવલોકન કરાયેલો મહિનો"
+    },
+    "title": "સમય"
+  },
+  "title": "ફિલ્ટર",
+  "toggle": "ફિલ્ટરને ફેરવો",
+  "user": {
+    "contributor": "ફાળો આપનાર",
+    "email": "ઇમેઇલ કરો",
+    "group_role_title": "માઇક્રોસાઈટ ભૂમિકાઓ",
+    "institution_title": "સંસ્થા",
+    "name_of_user": "વપરાશકર્તાનું નામ",
+    "phone": "ફોન નંબર",
+    "profession_title": "વ્યવસાય",
+    "role_title": "ભૂમિકાઓ",
+    "search": "વપરાશકર્તા શોધો",
+    "sex_title": "જાતિ",
+    "taxon_browser": "ટેક્સોન સીચ",
+    "taxon_role_title": "વર્ગીકરણ ભૂમિકાઓ",
+    "title": "વપરાશકર્તા",
+    "username": "વપરાશકર્તાનું નામ"
+  },
+  "usergroup": {
+    "title": "માઇક્રોસાઈટ"
+  },
+  "search_cca": "સી. સી. એ. શોધો"
+}

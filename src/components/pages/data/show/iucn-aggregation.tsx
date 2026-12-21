@@ -1,5 +1,6 @@
 import { Badge, Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
 import { axGetIUCNAggregation, GBIFSearchBuffers } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 
@@ -35,6 +36,7 @@ export default function IUCNAggregation({
   onSelectIucnCategory,
   selectedIucnCategory
 }: IUCNAggregationProps) {
+  const { t } = useTranslation();
   const [aggregations, setAggregations] = useState<IUCNAggregation[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -78,9 +80,9 @@ export default function IUCNAggregation({
       >
         <HStack gap={2}>
           <Heading size="md" color="white">
-            IUCN Red List Categories (Click to filter)
+            {t("template:gbif.iucn_title")}
           </Heading>
-          <Tooltip content="Click on any IUCN category row to filter GBIF observations by that conservation status">
+          <Tooltip content={t("template:gbif.iucn_tooltip")}>
             <Box color="white" cursor="help" display="flex" alignItems="center">
               <IoInformationCircleOutline size={20} />
             </Box>
@@ -93,7 +95,7 @@ export default function IUCNAggregation({
             variant="outline"
             onClick={() => onSelectIucnCategory(null)}
           >
-            Clear Filter
+            {t("template:gbif.clear_filter")}
           </Button>
         )}
       </Box>
@@ -104,7 +106,7 @@ export default function IUCNAggregation({
           <Box textAlign="center" py={8}>
             <Spinner size="lg" />
             <Text mt={4} color="gray.500">
-              Loading IUCN categories...
+              {t("template:gbif.loading_iucn")}
             </Text>
           </Box>
         ) : (
@@ -112,9 +114,15 @@ export default function IUCNAggregation({
             <Table.Root size="sm">
               <Table.Header>
                 <Table.Row>
-                  <Table.ColumnHeader fontWeight="bold">IUCN Status</Table.ColumnHeader>
-                  <Table.ColumnHeader fontWeight="bold">Total Observations</Table.ColumnHeader>
-                  <Table.ColumnHeader fontWeight="bold">Unique Species</Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.iucn_status")}
+                  </Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.total_observations")}
+                  </Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.unique_species")}
+                  </Table.ColumnHeader>
                 </Table.Row>
               </Table.Header>
               <Table.Body>

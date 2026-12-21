@@ -1,0 +1,74 @@
+{
+  "clear": "{{filterCount}} ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ",
+  "data_quality": {
+    "flag": {
+      "flagged": "ਝੰਡਾ ਲਗਾਇਆ ਗਿਆ",
+      "title": "ਝੰਡਾ",
+      "unflagged": "ਬੇ-ਫ਼ਡ਼ੇ ਹੋਏ"
+    },
+    "title": "ਡਾਟਾ ਗੁਣਵੱਤਾ"
+  },
+  "document_title": "ਸਿਰਲੇਖ",
+  "item_type": {
+    "title": "ਆਈਟਮ ਕਿਸਮ"
+  },
+  "location": {
+    "district": "ਜ਼ਿਲ੍ਹਾ",
+    "map": {
+      "title": "ਨਕਸ਼ਾ"
+    },
+    "protected_area": {
+      "title": "ਸੁਰੱਖਿਅਤ ਖੇਤਰ"
+    },
+    "state": {
+      "title": "ਰਾਜ"
+    },
+    "tehsil": "ਤਹਿਸੀਲ",
+    "title": "ਸਥਾਨ"
+  },
+  "time": {
+    "created_on": "ਮਿਤੀ ਬਣਾਈ ਗਈ",
+    "last_logged": "ਆਖਰੀ ਵਾਰ ਲਾਗਇਨ ਕੀਤਾ",
+    "last_updated": "ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ",
+    "max_date": "ਵੱਧ ਤੋਂ ਵੱਧ ਮਿਤੀ",
+    "min_date": "ਘੱਟੋ-ਘੱਟ ਮਿਤੀ",
+    "month": {
+      "apr": "ਅਪ੍ਰੈਲ",
+      "aug": "ਅਗਸਤ",
+      "dec": "ਦਸੰਬਰ",
+      "feb": "ਫਰਵਰੀ",
+      "jan": "ਜਨਵਰੀ",
+      "jul": "ਜੁਲਾਈ",
+      "jun": "ਜੂਨ",
+      "mar": "ਮਾਰਚ",
+      "may": "ਮਈ",
+      "nov": "ਨਵੰਬਰ",
+      "oct": "ਅਕਤੂਬਰ",
+      "sep": "ਸਤੰਬਰ",
+      "title": "ਮਹੀਨਾ ਨਿਰੀਖਣ ਕੀਤਾ ਗਿਆ"
+    },
+    "title": "ਸਮਾਂ"
+  },
+  "title": "ਫਿਲਟਰ",
+  "toggle": "ਫਿਲਟਰ ਟੌਲ ਕਰਨ ਲਈ",
+  "user": {
+    "contributor": "ਯੋਗਦਾਨ ਪਾਉਣ ਵਾਲਾ",
+    "email": "ਈਮੇਲ",
+    "group_role_title": "ਮਾਈਕਰੋਸਾਈਟ ਭੂਮਿਕਾਵਾਂ",
+    "institution_title": "ਸੰਸਥਾ",
+    "name_of_user": "ਉਪਭੋਗਤਾ ਦਾ ਨਾਮ",
+    "phone": "ਫੋਨ ਨੰਬਰ",
+    "profession_title": "ਪੇਸ਼ਾ",
+    "role_title": "ਭੂਮਿਕਾਵਾਂ",
+    "search": "ਖੋਜ ਉਪਭੋਗਤਾ",
+    "sex_title": "ਲਿੰਗ",
+    "taxon_browser": "ਟੈਕਸਨ ਸੀਚ",
+    "taxon_role_title": "ਵਰਗੀਕਰਣ ਭੂਮਿਕਾਵਾਂ",
+    "title": "ਉਪਭੋਗਤਾ",
+    "username": "ਉਪਭੋਗਤਾ ਨਾਮ"
+  },
+  "usergroup": {
+    "title": "ਮਾਈਕਰੋਸਾਈਟ"
+  },
+  "search_cca": "ਸੀ. ਸੀ. ਏ. ਦੀ ਖੋਜ ਕਰੋ"
+}

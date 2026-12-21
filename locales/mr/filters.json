@@ -1,0 +1,74 @@
+{
+  "clear": "{{filterCount}} फिल्टर साफ करा",
+  "data_quality": {
+    "flag": {
+      "flagged": "झेंडा दाखवला",
+      "title": "ध्वज",
+      "unflagged": "झळाळलेला नाही"
+    },
+    "title": "माहितीची गुणवत्ता"
+  },
+  "document_title": "शीर्षक",
+  "item_type": {
+    "title": "वस्तूचा प्रकार"
+  },
+  "location": {
+    "district": "जिल्हा",
+    "map": {
+      "title": "नकाशा"
+    },
+    "protected_area": {
+      "title": "संरक्षित क्षेत्रे"
+    },
+    "state": {
+      "title": "राज्य"
+    },
+    "tehsil": "तहसील",
+    "title": "ठिकाण"
+  },
+  "time": {
+    "created_on": "तारीख तयार केली",
+    "last_logged": "शेवटचे प्रवेश",
+    "last_updated": "शेवटचे अद्ययावत केले",
+    "max_date": "कमाल तारीख",
+    "min_date": "किमान तारीख",
+    "month": {
+      "apr": "एप्रिल",
+      "aug": "ऑगस्ट",
+      "dec": "डिसेंबर",
+      "feb": "फेब्रुवारी",
+      "jan": "जानेवारी",
+      "jul": "जुलै",
+      "jun": "जून",
+      "mar": "मार्च",
+      "may": "मे.",
+      "nov": "नोव्हेंबर",
+      "oct": "ऑक्टोबर",
+      "sep": "सप्टेंबर",
+      "title": "महिना पाळला"
+    },
+    "title": "वेळ."
+  },
+  "title": "गाळके",
+  "toggle": "फिल्टर बदलू",
+  "user": {
+    "contributor": "योगदानकर्ता",
+    "email": "ईमेल",
+    "group_role_title": "मायक्रोसाइट भूमिका",
+    "institution_title": "संस्था",
+    "name_of_user": "वापरकर्त्याचे नाव",
+    "phone": "दूरध्वनी क्रमांक",
+    "profession_title": "व्यवसाय",
+    "role_title": "भूमिका",
+    "search": "वापरकर्ता शोधा",
+    "sex_title": "लिंगभेद",
+    "taxon_browser": "टॅक्सन सीच",
+    "taxon_role_title": "वर्गीकरण भूमिका",
+    "title": "वापरकर्ता",
+    "username": "वापरकर्त्याचे नाव"
+  },
+  "usergroup": {
+    "title": "मायक्रोसाइट"
+  },
+  "search_cca": "सी. सी. ए. शोधा"
+}
