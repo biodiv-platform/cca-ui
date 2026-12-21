@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "apply": "अर्ज करा",
+    "flag": {
+      "category": "श्रेणी",
+      "flags": {
+        "date_inappropriate": "अयोग्य तारीख",
+        "details_inappropriate": "अयोग्य तपशील",
+        "location_inappropriate": "अयोग्य स्थान"
+      },
+      "notes": "नोंदी",
+      "others_flagged": "इतर ज्यांनी झेंडा दाखवला",
+      "title": "ध्वज"
+    },
+    "select_actions": "कृती निवडा",
+    "select_all": "सर्व निवडा",
+    "title": "कृती",
+    "unselect_all": "सर्व निवडा",
+    "users_selected": "निवडलेले वापरकर्ते"
+  },
+  "activity": "उपक्रम",
+  "add": "जोडा",
+  "all_ccas": "सर्व सी. सी. ए.",
+  "bulk_action": {
+    "failure": "मोठ्या प्रमाणात कृती सुरू करण्यात अक्षम",
+    "success": "मोठ्या प्रमाणावर यशस्वीपणे सुरू केलेली कृती, बदल लवकरच प्रतिबिंबित होतील",
+    "title": "मायक्रोसाइटमधून वापरकर्त्यांना काढून टाका -"
+  },
+  "cancel": "रद्द करा",
+  "case_studies": "प्रकरण अभ्यास",
+  "clear": "साफ करा",
+  "close": "बंद करा",
+  "confirm_delete": "तुम्हाला नक्की हटवायचे आहे का?",
+  "contributors": "योगदान देणारे",
+  "create_form": {
+    "add_translation_button": "अनुवाद जोडा",
+    "cancel": "रद्द करा",
+    "create": "तयार करा",
+    "language": "भाषा",
+    "language_placeholder": "भाषा निवडा"
+  },
+  "delete": "हटवा",
+  "download": "डाउनलोड करा",
+  "edit": "संपादन करा",
+  "home": "घर",
+  "information": "माहिती",
+  "import": "आयात करा",
+  "learn_more": "अधिक जाणून घ्या",
+  "license": "अन्यथा निर्दिष्ट केल्याशिवाय या पोर्टलवरील सर्व सामग्री सी. सी.-बी. वाय. परवान्याखाली आहे.",
+  "list": {
+    "sort_by": "त्यानुसार क्रमवारी लावा",
+    "sort_options": {
+      "last_logged_in": "शेवटचे प्रवेश",
+      "last_updated": "शेवटचे अद्ययावत केले",
+      "latest": "शेवटचे तयार केले",
+      "most_viewed": "सर्वाधिक पाहिले"
+    },
+    "title": "यादी"
+  },
+  "load_more": "अधिक भारित करा",
+  "loading": "भारित होत आहे...",
+  "microsites": "मायक्रोसाइट्स",
+  "navigation": "नेव्हिगेशन",
+  "next": "पुढील",
+  "no_data": "डेटा नाही",
+  "no_microsites_joined": "तुम्ही कोणत्याही मायक्रोसाइटमध्ये सामील झालेले नाही.",
+  "no_results": "परिणाम नाही",
+  "notifications": {
+    "invalid_credentials": "तुम्ही प्रविष्ट केलेले वापरकर्तानाव किंवा संकेतशब्द चुकीचे आहे.",
+    "token_error": "टोकन आणताना त्रुटी",
+    "token_not_saved": "टोकन जतन करणे अशक्य",
+    "token_saved": "टोकन जतन केले"
+  },
+  "or": "किंवा",
+  "owner": "मालक",
+  "post_to_microsites": "मायक्रोसाइट्सवर पोस्ट करा",
+  "powered_by": "द्वारे चालवले",
+  "prev": "पूर्वी",
+  "read_more": "अधिक वाचा",
+  "save": "जतन करा",
+  "scroll_to_top": "वर स्क्रोल करा",
+  "search": "शोधा.",
+  "site": {
+    "title": "सामुदायिक संरक्षित क्षेत्रे"
+  },
+  "view": "दृश्य",
+  "unknown": "अज्ञात",
+  "update": "अद्ययावत करा"
+}

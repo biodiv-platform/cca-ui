@@ -1,4 +1,5 @@
 import { Box, Flex, Image, List } from "@chakra-ui/react";
+import AiGeneratedTag from "@components/@core/ai-generated-tag";
 import Loading from "@components/@core/loading";
 import LocalLink from "@components/@core/local-link";
 import { renderSimpleValue } from "@utils/field";
@@ -39,6 +40,7 @@ export const Card = ({ response, isTruncated }) => {
                         __html: renderSimpleValue(field.value, field.type)
                       }}
                     />
+                    {field._aiTranslated?.value && <AiGeneratedTag />}
                   </Box>
                 </List.Item>
               ))}

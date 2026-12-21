@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "apply": "ਅਰਜ਼ੀ ਦਿਓ",
+    "flag": {
+      "category": "ਸ਼੍ਰੇਣੀ",
+      "flags": {
+        "date_inappropriate": "ਅਣਉਚਿਤ ਮਿਤੀ",
+        "details_inappropriate": "ਅਣਉਚਿਤ ਵੇਰਵੇ",
+        "location_inappropriate": "ਅਣਉਚਿਤ ਸਥਾਨ"
+      },
+      "notes": "ਨੋਟਸ",
+      "others_flagged": "ਹੋਰ ਜਿਨ੍ਹਾਂ ਨੇ ਝੰਡਾ ਲਹਿਰਾਇਆ",
+      "title": "ਝੰਡਾ"
+    },
+    "select_actions": "ਕਾਰਵਾਈਆਂ ਚੁਣੋ",
+    "select_all": "ਸਭ ਚੁਣੋ",
+    "title": "ਕਾਰਵਾਈਆਂ",
+    "unselect_all": "ਸਭ ਦੀ ਚੋਣ ਨਾ ਕਰੋ",
+    "users_selected": "ਚੁਣੇ ਗਏ ਉਪਭੋਗੀ"
+  },
+  "activity": "ਗਤੀਵਿਧੀ",
+  "add": "ਸ਼ਾਮਲ ਕਰੋ",
+  "all_ccas": "ਸਾਰੇ ਸੀ. ਸੀ. ਏ.",
+  "bulk_action": {
+    "failure": "ਥੋਕ ਕਾਰਵਾਈ ਨੂੰ ਚਾਲੂ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ",
+    "success": "ਸਫਲਤਾਪੂਰਵਕ ਸ਼ੁਰੂ ਕੀਤੀ ਗਈ ਥੋਕ ਕਾਰਵਾਈ, ਤਬਦੀਲੀਆਂ ਜਲਦੀ ਹੀ ਪ੍ਰਤੀਬਿੰਬਤ ਹੋਣਗੀਆਂ",
+    "title": "ਮਾਈਕਰੋਸਾਈਟ ਤੋਂ ਉਪਭੋਗੀ ਹਟਾਓ -"
+  },
+  "cancel": "ਰੱਦ ਕਰੋ",
+  "case_studies": "ਕੇਸ ਸਟੱਡੀਜ਼",
+  "clear": "ਸਾਫ਼ ਕਰੋ",
+  "close": "ਬੰਦ ਕਰੋ",
+  "confirm_delete": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ'ਤੇ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+  "contributors": "ਯੋਗਦਾਨ ਪਾਉਣ ਵਾਲੇ",
+  "create_form": {
+    "add_translation_button": "ਅਨੁਵਾਦ ਸ਼ਾਮਲ ਕਰੋ",
+    "cancel": "ਰੱਦ ਕਰੋ",
+    "create": "ਬਣਾਓ",
+    "language": "ਭਾਸ਼ਾ",
+    "language_placeholder": "ਭਾਸ਼ਾ ਚੁਣੋ"
+  },
+  "delete": "ਹਟਾਓ",
+  "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
+  "edit": "ਸੋਧ ਕਰੋ",
+  "home": "ਘਰ",
+  "information": "ਜਾਣਕਾਰੀ",
+  "import": "ਇੰਪੋਰਟ ਕਰੋ",
+  "learn_more": "ਹੋਰ ਜਾਣੋ",
+  "license": "ਇਸ ਪੋਰਟਲ ਉੱਤੇ ਸਾਰੀ ਸਮੱਗਰੀ ਸੀ. ਸੀ.-ਬੀ. ਵਾਈ. ਲਾਇਸੈਂਸ ਦੇ ਤਹਿਤ ਹੈ ਜਦੋਂ ਤੱਕ ਕਿ ਹੋਰ ਨਿਰਧਾਰਤ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ।",
+  "list": {
+    "sort_by": "ਕ੍ਰਮਬੱਧ ਕਰੋ",
+    "sort_options": {
+      "last_logged_in": "ਆਖਰੀ ਵਾਰ ਲਾਗਇਨ ਕੀਤਾ",
+      "last_updated": "ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ",
+      "latest": "ਆਖਰੀ ਵਾਰ ਬਣਾਇਆ ਗਿਆ",
+      "most_viewed": "ਸਭ ਤੋਂ ਵੱਧ ਵੇਖੀ ਗਈ"
+    },
+    "title": "ਸੂਚੀ"
+  },
+  "load_more": "ਹੋਰ ਲੋਡ ਕਰੋ",
+  "loading": "ਲੋਡ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
+  "microsites": "ਮਾਈਕਰੋਸਾਈਟਾਂ",
+  "navigation": "ਨੇਵੀਗੇਸ਼ਨ",
+  "next": "ਅਗਲਾ",
+  "no_data": "ਕੋਈ ਡਾਟਾ ਨਹੀਂ",
+  "no_microsites_joined": "ਤੁਸੀਂ ਕਿਸੇ ਮਾਈਕ੍ਰੋਸਾਈਟ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋਏ ਹੋ।",
+  "no_results": "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ",
+  "notifications": {
+    "invalid_credentials": "ਤੁਹਾਡੇ ਦੁਆਰਾ ਦਿੱਤਾ ਗਿਆ ਉਪਭੋਗਤਾ ਨਾਮ ਜਾਂ ਪਾਸਵਰਡ ਗਲਤ ਹੈ।",
+    "token_error": "ਟੋਕਨ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਗਲਤੀ",
+    "token_not_saved": "ਟੋਕਨ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
+    "token_saved": "ਟੋਕਨ ਸੰਭਾਲਿਆ ਗਿਆ"
+  },
+  "or": "ਜਾਂ",
+  "owner": "ਮਾਲਕ",
+  "post_to_microsites": "ਮਾਈਕਰੋਸਾਈਟਾਂ ਉੱਤੇ ਪੋਸਟ ਕਰੋ",
+  "powered_by": "ਦੁਆਰਾ ਸੰਚਾਲਿਤ",
+  "prev": "ਪਿਛਲਾ",
+  "read_more": "ਹੋਰ ਪਡ਼੍ਹੋ",
+  "save": "ਸੰਭਾਲੋ",
+  "scroll_to_top": "ਸਿਖਰ ਉੱਤੇ ਜਾਓ",
+  "search": "ਖੋਜ ਕਰੋ",
+  "site": {
+    "title": "ਕਮਿਊਨਿਟੀ ਸੁਰੱਖਿਅਤ ਖੇਤਰ"
+  },
+  "view": "ਦ੍ਰਿਸ਼",
+  "unknown": "ਅਣਜਾਣ",
+  "update": "ਅੱਪਡੇਟ ਕਰੋ"
+}

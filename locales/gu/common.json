@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "apply": "અરજી કરો",
+    "flag": {
+      "category": "શ્રેણી",
+      "flags": {
+        "date_inappropriate": "અયોગ્ય તારીખ",
+        "details_inappropriate": "અયોગ્ય વિગતો",
+        "location_inappropriate": "અયોગ્ય સ્થાન"
+      },
+      "notes": "નોંધો",
+      "others_flagged": "અન્ય જેમણે ધ્વજવંદન કર્યું",
+      "title": "ધ્વજ"
+    },
+    "select_actions": "ક્રિયાઓ પસંદ કરો",
+    "select_all": "બધા પસંદ કરો",
+    "title": "ક્રિયાઓ",
+    "unselect_all": "બધાને પસંદ ન કરો",
+    "users_selected": "પસંદ કરેલ વપરાશકર્તાઓ"
+  },
+  "activity": "પ્રવૃત્તિ",
+  "add": "ઉમેરો",
+  "all_ccas": "તમામ સી. સી. એ.",
+  "bulk_action": {
+    "failure": "જથ્થાબંધ ક્રિયા શરૂ કરવામાં અસમર્થ",
+    "success": "સફળતાપૂર્વક શરૂ કરાયેલી મોટા પાયે કાર્યવાહી, ફેરફારો ટૂંક સમયમાં પ્રતિબિંબિત થશે",
+    "title": "માઈક્રોસાઈટમાંથી વપરાશકર્તાઓને દૂર કરો -"
+  },
+  "cancel": "રદ કરો",
+  "case_studies": "કેસ સ્ટડીઝ",
+  "clear": "સાફ કરો",
+  "close": "બંધ કરો",
+  "confirm_delete": "શું તમે ચોક્કસપણે કાઢી નાખવા માંગો છો?",
+  "contributors": "ફાળો આપનારાઓ",
+  "create_form": {
+    "add_translation_button": "અનુવાદ ઉમેરો",
+    "cancel": "રદ કરો",
+    "create": "બનાવો",
+    "language": "ભાષા",
+    "language_placeholder": "ભાષા પસંદ કરો"
+  },
+  "delete": "કાઢી નાંખો",
+  "download": "ડાઉનલોડ કરો",
+  "edit": "ફેરફાર કરો",
+  "home": "ઘર",
+  "information": "માહિતી",
+  "import": "આયાત કરો",
+  "learn_more": "વધુ જાણો",
+  "license": "આ પોર્ટલ પરની તમામ સામગ્રી CC-BY લાઇસન્સ હેઠળ છે સિવાય કે અન્યથા નિર્દિષ્ટ કરવામાં આવે.",
+  "list": {
+    "sort_by": "દ્વારા ક્રમબદ્ધ કરો",
+    "sort_options": {
+      "last_logged_in": "છેલ્લે પ્રવેશ કર્યો",
+      "last_updated": "છેલ્લું અપડેટ કરેલું",
+      "latest": "છેલ્લે બનાવેલ",
+      "most_viewed": "સૌથી વધુ જોવાયેલ"
+    },
+    "title": "યાદી"
+  },
+  "load_more": "વધુ લોડ કરો",
+  "loading": "લોડ કરી રહ્યા છે...",
+  "microsites": "માઇક્રોસાઇટ્સ",
+  "navigation": "નેવિગેશન",
+  "next": "આગળ",
+  "no_data": "કોઈ માહિતી નથી",
+  "no_microsites_joined": "તમે કોઈ માઈક્રોસાઈટમાં જોડાયાં નથી.",
+  "no_results": "કોઈ પરિણામ નથી",
+  "notifications": {
+    "invalid_credentials": "તમે દાખલ કરેલું વપરાશકર્તાનામ અથવા પાસવર્ડ ખોટો છે.",
+    "token_error": "ટોકન મેળવવામાં ભૂલ",
+    "token_not_saved": "ટોકન સાચવી શકાયું નથી",
+    "token_saved": "ટોકન સાચવેલ છે"
+  },
+  "or": "અથવા",
+  "owner": "માલિક",
+  "post_to_microsites": "માઈક્રોસાઇટ્સ પર પોસ્ટ કરો",
+  "powered_by": "દ્વારા સંચાલિત",
+  "prev": "અગાઉના",
+  "read_more": "વધુ વાંચો",
+  "save": "સાચવો",
+  "scroll_to_top": "ટોચ પર સ્ક્રોલ કરો",
+  "search": "શોધો",
+  "site": {
+    "title": "સામુદાયિક સંરક્ષિત વિસ્તારો"
+  },
+  "view": "જુઓ",
+  "unknown": "અજાણ્યો",
+  "update": "અપડેટ કરો"
+}

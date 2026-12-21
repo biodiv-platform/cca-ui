@@ -3,6 +3,7 @@ import { Box, Heading, HStack, Spinner, Stack, Text } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import { GoogleMap, InfoWindow, LoadScriptNext } from "@react-google-maps/api";
 import { axGetGBIFOccurrenceLocations, GBIFSearchBuffers } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useMemo, useState } from "react";
 
 import { getCcaGeometry, getGeometryKinds } from "./cca-geometry";
@@ -115,6 +116,7 @@ export default function GBIFOccurrenceMap({
   selectedIucnCategory
 }: GBIFOccurrenceMapProps) {
   const { response } = useTemplateResponseShow();
+  const { t } = useTranslation();
   const [map, setMap] = useState<google.maps.Map | null>(null);
   const [data, setData] = useState<OccurrenceLocationResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -229,14 +231,14 @@ export default function GBIFOccurrenceMap({
       fillColor: COLORS.CCA_STROKE,
       fillOpacity: 0.12,
       zIndex: 3,
-      title: "CCA location"
+      title: t("template:gbif.cca_location")
     });
 
     return () => {
       halo.setMap(null);
       boundary.setMap(null);
     };
-  }, [map, ccaGeometry]);
+  }, [map, ccaGeometry, t]);
 
   // Occurrence locations, sized by record count; CCA above buffer in draw order
   useEffect(() => {
@@ -267,7 +269,7 @@ export default function GBIFOccurrenceMap({
           strokeWeight: 1
         },
         zIndex: TIER_Z_INDEX[location.tier],
-        title: `${location.recordCount.toLocaleString()} records`
+        title: t("template:gbif.map_marker_records", { count: location.recordCount.toLocaleString() })
       };
     });
 
@@ -279,27 +281,27 @@ export default function GBIFOccurrenceMap({
       listener.remove();
       layer.setMap(null);
     };
-  }, [map, locations]);
+  }, [map, locations, t]);
 
   if (!ccaGeometry) {
     return null;
   }
 
   // Exact totals from the server, independent of how many locations were returned
-  const bufferKm = data?.bufferKm;
-  const pointBufferKm = data?.pointBufferKm;
+  const bufferKm = data?.bufferKm ?? buffers.bufferKm;
+  const pointBufferKm = data?.pointBufferKm ?? buffers.pointBufferKm;
   const nearCca =
     hasPoint && hasShape
-      ? `within ${bufferKm} km of the CCA or ${pointBufferKm} km of its point location`
+      ? t("template:gbif.near_both", { bufferKm, pointBufferKm })
       : hasPoint
-        ? `within ${pointBufferKm} km of the CCA location`
-        : `within ${bufferKm} km of the CCA`;
+        ? t("template:gbif.near_point", { pointBufferKm })
+        : t("template:gbif.near_shape", { bufferKm });
   const insideRecords = data?.insideRecords ?? 0;
   const ccaRecords = data?.polygonRecords ?? 0;
   const bufferRecords = insideRecords - ccaRecords;
 
   const TIER_LABELS: Record<Tier, string> = {
-    cca: "Inside CCA boundary",
+    cca: t("template:gbif.inside_cca_boundary"),
     buffer: nearCca.charAt(0).toUpperCase() + nearCca.slice(1)
   };
 
@@ -312,14 +314,22 @@ export default function GBIFOccurrenceMap({
     >
       <Box bg="white" px={6} py={4} borderBottom="1px solid var(--chakra-colors-gray-300)">
         <Heading size="md" color="gray.800">
-          GBIF Occurrences Map
+          {t("template:gbif.map_title")}
         </Heading>
         {insideRecords > 0 && (
           <Text fontSize="sm" color="gray.600" mt={1}>
             {hasPolygon
-              ? `${ccaRecords.toLocaleString()} records inside the CCA boundary, ${bufferRecords.toLocaleString()} more ${nearCca}`
-              : `${insideRecords.toLocaleString()} records ${nearCca}`}
-            {!data?.truncated && ` (${locations.length.toLocaleString()} locations)`}
+              ? t("template:gbif.map_summary_polygon", {
+                  ccaRecords: ccaRecords.toLocaleString(),
+                  bufferRecords: bufferRecords.toLocaleString(),
+                  nearCca
+                })
+              : t("template:gbif.map_summary_simple", {
+                  insideRecords: insideRecords.toLocaleString(),
+                  nearCca
+                })}
+            {!data?.truncated &&
+              ` ${t("template:gbif.map_summary_locations", { count: locations.length.toLocaleString() })}`}
           </Text>
         )}
       </Box>
@@ -348,9 +358,15 @@ export default function GBIFOccurrenceMap({
               >
                 <Box color="gray.800" fontSize="sm">
                   <Text fontWeight="bold">
-                    {selected.recordCount.toLocaleString()} occurrence records
+                    {t("template:gbif.map_info_records", {
+                      count: selected.recordCount.toLocaleString()
+                    })}
                   </Text>
-                  <Text>{selected.speciesCount.toLocaleString()} species</Text>
+                  <Text>
+                    {t("template:gbif.map_info_species", {
+                      count: selected.speciesCount.toLocaleString()
+                    })}
+                  </Text>
                   <Text>{TIER_LABELS[selected.tier]}</Text>
                   <Text color="gray.500">
                     {selected.latitude}, {selected.longitude}
@@ -396,7 +412,7 @@ export default function GBIFOccurrenceMap({
                 </Box>
               )
             }
-            label={hasPolygon ? "CCA boundary" : "CCA location"}
+            label={hasPolygon ? t("template:gbif.cca_boundary") : t("template:gbif.cca_location")}
           />
           {hasPolygon && (
             <LegendItem swatch={<Dot color={COLORS.TIER.cca} />} label={TIER_LABELS.cca} />
@@ -404,13 +420,13 @@ export default function GBIFOccurrenceMap({
           <LegendItem swatch={<Dot color={COLORS.TIER.buffer} />} label={TIER_LABELS.buffer} />
           <LegendItem
             swatch={<Box w="18px" borderTop="2px dashed" borderColor="gray.500" flexShrink={0} />}
-            label="Buffered area"
+            label={t("template:gbif.buffered_area")}
           />
         </HStack>
         <Text fontSize="xs" color="gray.500">
-          Circle size reflects the number of records at a location. Click a circle for details.
+          {t("template:gbif.map_footer")}
           {data?.truncated &&
-            ` Showing the ${locations.length.toLocaleString()} busiest locations, those inside the CCA first. Record counts above include all locations.`}
+            ` ${t("template:gbif.map_truncated", { count: locations.length.toLocaleString() })}`}
         </Text>
       </Stack>
 

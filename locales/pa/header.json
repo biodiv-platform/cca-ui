@@ -1,0 +1,32 @@
+{
+  "about": "ਬਾਰੇ",
+  "browse": "ਸੀ. ਸੀ. ਏ. ਵੇਖਣਾ",
+  "create_pages": "ਸਫ਼ੇ ਬਣਾਓ",
+  "documents": "ਦਸਤਾਵੇਜ਼",
+  "logged_user_only": "ਮਾਈਕ੍ਰੋਸਾਈਟ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਕ੍ਰਿਪਾ ਕਰਕੇ ਲੌਗਇਨ ਕਰੋ",
+  "login_register": "ਲੌਗ ਇਨ/ਰਜਿਸਟਰ ਕਰੋ",
+  "member_only": "ਕ੍ਰਿਪਾ ਕਰਕੇ ਸੀ. ਸੀ. ਏ. ਅੱਪਲੋਡ ਕਰਨ ਲਈ ਮਾਈਕਰੋਸਾਈਟ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ।",
+  "pages": {
+    "empty": "ਕੋਈ ਸਫ਼ਾ ਨਹੀਂ",
+    "title": "ਪੰਨੇ"
+  },
+  "menu_primary": {
+    "groups": {
+      "see_all": "ਸਭ ਦੇਖੋ",
+      "title": "ਮਾਈਕਰੋਸਾਈਟਾਂ"
+    }
+  },
+  "menu_secondary": {
+    "pages": {
+      "empty": "ਕੋਈ ਸਫ਼ਾ ਨਹੀਂ",
+      "title": "ਪੰਨੇ"
+    }
+  },
+  "microsite_edit": "ਮਾਈਕਰੋਸਾਈਟ ਸੋਧ",
+  "participate": "ਹਿੱਸਾ ਲਓ",
+  "search": "ਖੋਜ ਕਰੋ",
+  "stats": "ਅੰਕਡ਼ੇ",
+  "toggle_menu": "ਮੇਨੂ ਬਦਲਣਾ",
+  "templates": "ਟੈਂਪਲੇਟਸ",
+  "users": "ਉਪਭੋਗਤਾ"
+}

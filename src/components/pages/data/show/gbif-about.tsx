@@ -1,4 +1,5 @@
 import { Box, Link, Text } from "@chakra-ui/react";
+import useTranslation from "next-translate/useTranslation";
 
 import {
   AccordionItem,
@@ -9,6 +10,8 @@ import {
 
 /** Where the GBIF data comes from and how occurrences are matched to the CCA */
 export default function GBIFAbout() {
+  const { t } = useTranslation();
+
   return (
     <AccordionRoot collapsible defaultValue={["info"]}>
       <AccordionItem
@@ -26,16 +29,13 @@ export default function GBIFAbout() {
             _expanded={{ bg: "gray.100" }}
           >
             <Box flex="1" textAlign="left">
-              About GBIF Data
+              {t("template:gbif.about_title")}
             </Box>
           </AccordionItemTrigger>
         </h3>
         <AccordionItemContent bg="white" p={4}>
           <Text>
-            This species occurrence data is sourced from the Global Biodiversity Information
-            Facility (GBIF), an open-access global biodiversity database. Unlike the rest of the
-            information on this page, this data is not user-submitted on this portal. It is
-            downloaded from GBIF.org (20 October 2026) GBIF Occurrence{" "}
+            {t("template:gbif.about_p1_before_link")}{" "}
             <Link
               href="https://doi.org/10.15468/dl.48c69g"
               target="_blank"
@@ -43,15 +43,11 @@ export default function GBIFAbout() {
               color="blue.600"
               textDecoration="underline"
             >
-              Download
+              {t("template:gbif.about_download_link")}
             </Link>
-            . The dataset has 64,752,522 occurrences records.
+            {t("template:gbif.about_p1_after_link")}
           </Text>
-          <Text mt={3}>
-            Occurrences are fetched from a buffered area around the CCA: a circle around a point
-            location, or the CCA polygon extended outward on all sides. The buffered area is shown
-            on the GBIF Occurrences Map below, where you can change the buffered distance.
-          </Text>
+          <Text mt={3}>{t("template:gbif.about_p2")}</Text>
         </AccordionItemContent>
       </AccordionItem>
     </AccordionRoot>

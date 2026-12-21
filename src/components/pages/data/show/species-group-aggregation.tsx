@@ -1,5 +1,6 @@
 import { Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
 import { axGetSpeciesGroupAggregation, GBIFSearchBuffers } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 
@@ -25,6 +26,7 @@ export default function SpeciesGroupAggregation({
   onSelectSpeciesGroup,
   selectedSpeciesGroup
 }: SpeciesGroupAggregationProps) {
+  const { t } = useTranslation();
   const [aggregations, setAggregations] = useState<SpeciesGroupAggregation[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -64,9 +66,9 @@ export default function SpeciesGroupAggregation({
       >
         <HStack gap={2}>
           <Heading size="md" color="white">
-            Species Groups (Click to filter)
+            {t("template:gbif.species_groups_title")}
           </Heading>
-          <Tooltip content="Click on any species group row to filter GBIF observations by that group">
+          <Tooltip content={t("template:gbif.species_groups_tooltip")}>
             <Box color="white" cursor="help" display="flex" alignItems="center">
               <IoInformationCircleOutline size={20} />
             </Box>
@@ -79,7 +81,7 @@ export default function SpeciesGroupAggregation({
             variant="outline"
             onClick={() => onSelectSpeciesGroup(null)}
           >
-            Clear Filter
+            {t("template:gbif.clear_filter")}
           </Button>
         )}
       </Box>
@@ -90,7 +92,7 @@ export default function SpeciesGroupAggregation({
           <Box textAlign="center" py={8}>
             <Spinner size="lg" />
             <Text mt={4} color="gray.500">
-              Loading species groups...
+              {t("template:gbif.loading_species_groups")}
             </Text>
           </Box>
         ) : (
@@ -98,9 +100,15 @@ export default function SpeciesGroupAggregation({
             <Table.Root size="sm">
               <Table.Header>
                 <Table.Row>
-                  <Table.ColumnHeader fontWeight="bold">Species Group</Table.ColumnHeader>
-                  <Table.ColumnHeader fontWeight="bold">Total Observations</Table.ColumnHeader>
-                  <Table.ColumnHeader fontWeight="bold">Unique Species</Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.species_group")}
+                  </Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.total_observations")}
+                  </Table.ColumnHeader>
+                  <Table.ColumnHeader fontWeight="bold">
+                    {t("template:gbif.unique_species")}
+                  </Table.ColumnHeader>
                 </Table.Row>
               </Table.Header>
               <Table.Body>

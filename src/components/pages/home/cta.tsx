@@ -39,7 +39,7 @@ export default function CTA() {
           icon={AddIcon}
         />
         <Feature
-          href={SITE_CONFIG.PAGES.DONATE[lang]}
+          href={SITE_CONFIG.PAGES.DONATE[lang] || SITE_CONFIG.PAGES.DONATE[SITE_CONFIG.LANG.DEFAULT]}
           actionText={t("home:cta.donate.action")}
           children={t("home:cta.donate.description")}
           icon={HeartIcon}

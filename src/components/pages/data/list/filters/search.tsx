@@ -1,9 +1,11 @@
 import { Box, Button, Input, InputGroup } from "@chakra-ui/react";
 import { axSearchMapCCAData } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 
 import useResponseList from "../use-response-list";
 
 function Search() {
+  const { t } = useTranslation();
   const { query, setQuery } = useResponseList();
   const { setMapResults } = useResponseList();
   const { setIsSearching } = useResponseList();
@@ -41,7 +43,7 @@ function Search() {
           value={query}
           onChange={handleInputChange}
           onKeyDown={handleKeyDown}
-          placeholder="Search CCA"
+          placeholder={t("filters:search_cca")}
           variant="outline"
         />
       </InputGroup>
@@ -54,7 +56,7 @@ function Search() {
         variant={"subtle"}
         fontWeight={"bold"}
       >
-        Search
+        {t("common:search")}
       </Button>
     </Box>
   );

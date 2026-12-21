@@ -1,0 +1,21 @@
+{
+  "added_a_comment": "মন্তব্য করেছেন",
+  "data_comment": "মন্তব্য করেছেন",
+  "data_created": "তৈরি করা তথ্য",
+  "data_updated": "আপডেট করা তথ্য",
+  "document_created": "নথি তৈরি করা হয়েছে",
+  "document_tag_updated": "হালনাগাদ ট্যাগ",
+  "document_updated": "নথি হালনাগাদ করা হয়েছে",
+  "field_created": "ক্ষেত্র তৈরি করা হয়েছে",
+  "field_deleted": "ক্ষেত্রটি মুছে ফেলা হয়েছে",
+  "field_updated": "ক্ষেত্রটি হালনাগাদ করা হয়েছে",
+  "follower_added": "অনুসারী যোগ করা হয়েছে",
+  "follower_removed": "অপসারিত অনুসারী",
+  "load_more_activity": "আরও ক্রিয়াকলাপ লোড করুন",
+  "page_created": "পাতা তৈরি করা হয়েছে",
+  "page_updated": "পাতা হালনাগাদ করা হয়েছে",
+  "permission_added": "অনুমতি যোগ করা হয়েছে",
+  "permission_removed": "অনুমতি সরিয়ে দেওয়া হয়েছে।",
+  "posted_resource": "মাইক্রোসাইট-এ পোস্ট করা হয়েছে",
+  "removed_resource": "অপসারিত সম্পদ"
+}

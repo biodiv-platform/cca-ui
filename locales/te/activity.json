@@ -1,0 +1,21 @@
+{
+  "added_a_comment": "వ్యాఖ్యానించింది.",
+  "data_comment": "వ్యాఖ్యానించింది.",
+  "data_created": "డేటా సృష్టించబడింది",
+  "data_updated": "డేటా నవీకరించబడింది",
+  "document_created": "పత్రం సృష్టించబడింది",
+  "document_tag_updated": "నవీకరించబడిన ట్యాగ్లు",
+  "document_updated": "పత్రం నవీకరించబడింది",
+  "field_created": "ఫీల్డ్ సృష్టించబడింది",
+  "field_deleted": "ఫీల్డ్ తొలగించబడింది",
+  "field_updated": "ఫీల్డ్ నవీకరించబడింది",
+  "follower_added": "అనుచరుడిని జోడించారు",
+  "follower_removed": "తొలగించిన అనుచరుడు",
+  "load_more_activity": "మరింత కార్యాచరణను లోడ్ చేయండి",
+  "page_created": "పేజీ సృష్టించబడింది",
+  "page_updated": "పేజీ నవీకరించబడింది",
+  "permission_added": "అనుమతి జోడించబడింది",
+  "permission_removed": "అనుమతి తొలగించబడింది",
+  "posted_resource": "మైక్రోసైట్కు పోస్ట్ చేయబడింది",
+  "removed_resource": "తొలగించిన వనరులు"
+}

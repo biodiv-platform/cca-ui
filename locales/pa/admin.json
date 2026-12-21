@@ -1,0 +1,35 @@
+{
+  "announcement": {
+    "create": "ਐਲਾਨ ਬਣਾਓ",
+    "create_failure": "ਐਲਾਨ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ",
+    "create_success": "ਸਫਲਤਾਪੂਰਵਕ ਕੀਤਾ ਗਿਆ ਐਲਾਨ",
+    "delete_failure": "ਐਲਾਨ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਅਸਮਰੱਥ",
+    "delete_success": "ਐਲਾਨ ਸਫਲਤਾਪੂਰਵਕ ਹਟਾਇਆ ਗਿਆ",
+    "edit_failure": "ਘੋਸ਼ਣਾ ਨੂੰ ਸੋਧਣ ਲਈ ਯੋਗ ਕਰੋ",
+    "edit_success": "ਐਲਾਨ ਸਫ਼ਲਤਾਪੂਰਵਕ ਸੰਪਾਦਿਤ ਕੀਤਾ ਗਿਆ"
+  },
+  "links": {
+    "add_species_page": "ਇੱਕ ਪ੍ਰਜਾਤੀ ਸਫ਼ਾ ਸ਼ਾਮਲ ਕਰੋ",
+    "add_taxon": "ਇੱਕ ਟੈਕਸਨ ਸ਼ਾਮਲ ਕਰੋ",
+    "announcements_configure": "ਸੂਚਨਾਵਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ",
+    "clear_cache": "ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ",
+    "name-macthing": "ਨਾਮ ਮੇਲ",
+    "notification": "ਪੁਸ਼-ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜੋ",
+    "species_fields": "ਪ੍ਰਜਾਤੀ ਖੇਤਰ"
+  },
+  "pages": {
+    "notification": {
+      "form": {
+        "body": "ਸਰੀਰ",
+        "error": "ਸੂਚਨਾ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕੀ",
+        "icon": "ਆਈਕਾਨ",
+        "link": "ਲਿੰਕ",
+        "success": "ਨੋਟੀਫਿਕੇਸ਼ਨ ਭੇਜਿਆ ਗਿਆ ਹੈ।",
+        "title": "ਸਿਰਲੇਖ"
+      },
+      "heading": "ਪੁਸ਼-ਸੂਚਨਾਵਾਂ ਭੇਜੋ"
+    }
+  },
+  "title": "ਪ੍ਰਬੰਧਕ ਡੈਸ਼ਬੋਰਡ",
+  "utils": "ਉਪਯੋਗਤਾ"
+}

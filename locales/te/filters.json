@@ -1,0 +1,74 @@
+{
+  "clear": "{{filterCount}} వడపోత (లు) ను తొలగించండి",
+  "data_quality": {
+    "flag": {
+      "flagged": "జెండా ఊపింది.",
+      "title": "జెండా",
+      "unflagged": "ఫ్లాగ్ చేయబడలేదు"
+    },
+    "title": "డేటా నాణ్యత"
+  },
+  "document_title": "శీర్షిక",
+  "item_type": {
+    "title": "వస్తువు రకం"
+  },
+  "location": {
+    "district": "జిల్లా",
+    "map": {
+      "title": "మ్యాప్"
+    },
+    "protected_area": {
+      "title": "రక్షిత ప్రాంతాలు"
+    },
+    "state": {
+      "title": "రాష్ట్రం"
+    },
+    "tehsil": "తెహ్సిల్",
+    "title": "స్థానం"
+  },
+  "time": {
+    "created_on": "తేదీ సృష్టించబడింది",
+    "last_logged": "చివరిగా లాగిన్ అయ్యారు",
+    "last_updated": "చివరిగా నవీకరించబడింది",
+    "max_date": "గరిష్ట తేదీ",
+    "min_date": "కనీస తేదీ",
+    "month": {
+      "apr": "ఏప్రిల్",
+      "aug": "ఆగస్టు",
+      "dec": "డిసెంబర్",
+      "feb": "ఫిబ్రవరి",
+      "jan": "జనవరి",
+      "jul": "జూలై",
+      "jun": "జూన్",
+      "mar": "మార్చి",
+      "may": "మే",
+      "nov": "నవంబర్",
+      "oct": "అక్టోబర్",
+      "sep": "సెప్టెంబరు",
+      "title": "గమనించిన నెల"
+    },
+    "title": "సమయం."
+  },
+  "title": "వడపోతలు",
+  "toggle": "వడపోతలు మార్చండి",
+  "user": {
+    "contributor": "తోడ్పడేవారు",
+    "email": "ఇమెయిల్",
+    "group_role_title": "మైక్రోసైట్ పాత్రలు",
+    "institution_title": "సంస్థ",
+    "name_of_user": "వినియోగదారు పేరు",
+    "phone": "ఫోన్ నంబర్",
+    "profession_title": "వృత్తి",
+    "role_title": "పాత్రలు",
+    "search": "వినియోగదారుని వెతకండి",
+    "sex_title": "లింగం",
+    "taxon_browser": "టాక్సన్ సీచ్",
+    "taxon_role_title": "వర్గీకరణ పాత్రలు",
+    "title": "వినియోగదారు",
+    "username": "వినియోగదారు పేరు"
+  },
+  "usergroup": {
+    "title": "మైక్రోసైట్"
+  },
+  "search_cca": "సి. సి. ఎ. ని వెతకండి"
+}

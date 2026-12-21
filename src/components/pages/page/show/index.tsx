@@ -20,7 +20,7 @@ export default function PageShowPageComponent({ page }: PageShowPageComponentPro
       <Container my={8}>
         <SimpleGrid columns={{ md: 7 }} gap={{ base: 0, md: 8 }}>
           <GridItem colSpan={{ md: 5 }}>
-            <Content html={page.content} />
+            <Content html={page.content} isAiTranslated={Boolean(page?._aiTranslated?.content)} />
             {page.allowComments && (
               <Activity
                 resourceId={page?.id}

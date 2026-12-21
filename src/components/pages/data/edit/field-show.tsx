@@ -1,8 +1,10 @@
 import { defaultViewState } from "@biodiv-platform/naksha-commons";
 import { NakshaGmapsView } from "@biodiv-platform/naksha-gmaps-view";
 import { AspectRatio, Box, Heading, List, SimpleGrid } from "@chakra-ui/react";
+import AiGeneratedTag from "@components/@core/ai-generated-tag";
 import { getMediaElementFromPath } from "@components/form/multimedia";
 import SITE_CONFIG from "@configs/site-config";
+import { useOnTheFlyTranslateResult } from "@hooks/use-on-the-fly-translate";
 import { FORM_TYPE } from "@static/constants";
 import { formatDate, formatDateRange, formatYear } from "@utils/date";
 import { optionLabelShow } from "@utils/field";
@@ -10,20 +12,43 @@ import { getInjectableHTML } from "@utils/text";
 import useTranslation from "next-translate/useTranslation";
 import { ErrorBoundary } from "react-error-boundary";
 
-const RenderText = ({ value }) => (
-  <Box
-    dangerouslySetInnerHTML={{ __html: getInjectableHTML(value) }}
-    className="no-br-print"
-    whiteSpace="pre-line"
-  />
+const RenderText = ({
+  value,
+  isHtml = false,
+  translateOnTheFly = false,
+  isSsrAiTranslated = false
+}) => {
+  const { text: displayValue, isAiTranslated } = useOnTheFlyTranslateResult({
+    text: typeof value === "string" ? value : "",
+    enabled: translateOnTheFly,
+    isHtml
+  });
+  const showAiTag = isAiTranslated || isSsrAiTranslated;
+
+  return (
+    <Box className="no-br-print" whiteSpace="pre-line">
+      <Box
+        as={isHtml ? "div" : "span"}
+        css={isHtml ? { "& > p:last-child": { display: "inline" } } : undefined}
+        dangerouslySetInnerHTML={{ __html: getInjectableHTML(displayValue) }}
+      />
+      {showAiTag && <AiGeneratedTag />}
+    </Box>
+  );
+};
+
+const RenderOption = ({ value, isSsrAiTranslated = false }) => (
+  <div>
+    {optionLabelShow(value?.label)}
+    {isSsrAiTranslated && <AiGeneratedTag />}
+  </div>
 );
 
-const RenderOption = ({ value }) => <div>{optionLabelShow(value?.label)}</div>;
-
-const RenderOptionMulti = ({ value }) => (
+const RenderOptionMulti = ({ value, isSsrAiTranslated = false }) => (
   <List.Root pl={1}>
     {Array.isArray(value) &&
       value?.map((o, index) => <List.Item key={index}>{optionLabelShow(o?.label)}</List.Item>)}
+    {isSsrAiTranslated && <AiGeneratedTag ml={0} />}
   </List.Root>
 );
 
@@ -85,8 +110,10 @@ const RenderGeometry = ({ value }) => (
   </Box>
 );
 
-export default function FieldShow({ field, response }) {
-  const value = response?.ccaFieldValues?.[field.fieldId]?.value;
+export default function FieldShow({ field, response, translateOnTheFly = false }) {
+  const fieldEntry = response?.ccaFieldValues?.[field.fieldId];
+  const value = fieldEntry?.value;
+  const isValueAiTranslated = Boolean(fieldEntry?._aiTranslated?.value);
 
   switch (field.type) {
     case FORM_TYPE.HEADING:
@@ -97,17 +124,33 @@ export default function FieldShow({ field, response }) {
       );
 
     case FORM_TYPE.RICHTEXT:
+      return (
+        <RenderText
+          value={value}
+          isHtml={true}
+          translateOnTheFly={translateOnTheFly}
+          isSsrAiTranslated={isValueAiTranslated}
+        />
+      );
+
     case FORM_TYPE.TEXT:
     case FORM_TYPE.TEXT_AREA:
-      return <RenderText value={value} />;
+      return (
+        <RenderText
+          value={value}
+          isHtml={false}
+          translateOnTheFly={translateOnTheFly}
+          isSsrAiTranslated={isValueAiTranslated}
+        />
+      );
 
     case FORM_TYPE.SINGLE_SELECT_DROPDOWN:
     case FORM_TYPE.SINGLE_SELECT_RADIO:
-      return <RenderOption value={value} />;
+      return <RenderOption value={value} isSsrAiTranslated={isValueAiTranslated} />;
 
     case FORM_TYPE.MULTI_SELECT_DROPDOWN:
     case FORM_TYPE.MULTI_SELECT_CHECKBOX:
-      return <RenderOptionMulti value={value} />;
+      return <RenderOptionMulti value={value} isSsrAiTranslated={isValueAiTranslated} />;
 
     case FORM_TYPE.NUMBER_RANGE:
       return <RenderNumber value={value} />;

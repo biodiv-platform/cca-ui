@@ -1,0 +1,21 @@
+{
+  "added_a_comment": "ಕಾಮೆಂಟ್ ಮಾಡಿದ್ದಾರೆ",
+  "data_comment": "ಕಾಮೆಂಟ್ ಮಾಡಿದ್ದಾರೆ",
+  "data_created": "ದತ್ತಾಂಶವನ್ನು ರಚಿಸಲಾಗಿದೆ",
+  "data_updated": "ದತ್ತಾಂಶವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "document_created": "ಡಾಕ್ಯುಮೆಂಟ್ ರಚಿಸಲಾಗಿದೆ",
+  "document_tag_updated": "ನವೀಕರಿಸಿದ ಟ್ಯಾಗ್ಗಳು",
+  "document_updated": "ಡಾಕ್ಯುಮೆಂಟ್ ಅನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "field_created": "ಕ್ಷೇತ್ರವನ್ನು ರಚಿಸಲಾಗಿದೆ",
+  "field_deleted": "ಕ್ಷೇತ್ರವನ್ನು ಅಳಿಸಲಾಗಿದೆ",
+  "field_updated": "ಕ್ಷೇತ್ರವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "follower_added": "ಅನುಯಾಯಿಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+  "follower_removed": "ಅನುಯಾಯಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+  "load_more_activity": "ಹೆಚ್ಚಿನ ಚಟುವಟಿಕೆಯನ್ನು ಲೋಡ್ ಮಾಡಿ",
+  "page_created": "ಪುಟವನ್ನು ರಚಿಸಲಾಗಿದೆ",
+  "page_updated": "ಪುಟವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ",
+  "permission_added": "ಅನುಮತಿಯನ್ನು ಸೇರಿಸಲಾಗಿದೆ",
+  "permission_removed": "ಅನುಮತಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
+  "posted_resource": "ಮೈಕ್ರೊಸೈಟ್ಗೆ ಪೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ",
+  "removed_resource": "ತೆಗೆದುಹಾಕಲಾದ ಸಂಪನ್ಮೂಲ"
+}

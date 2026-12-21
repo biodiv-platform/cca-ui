@@ -1,0 +1,21 @@
+{
+  "added_a_comment": "കമന്റ് ചെയ്തു",
+  "data_comment": "കമന്റ് ചെയ്തു",
+  "data_created": "ഡാറ്റ സൃഷ്ടിച്ചു",
+  "data_updated": "ഡാറ്റ അപ്ഡേറ്റ് ചെയ്തു",
+  "document_created": "രേഖ സൃഷ്ടിച്ചു",
+  "document_tag_updated": "അപ്ഡേറ്റ് ചെയ്ത ടാഗുകൾ",
+  "document_updated": "രേഖ അപ്ഡേറ്റുചെയ്തു",
+  "field_created": "ഫീൽഡ് സൃഷ്ടിച്ചു",
+  "field_deleted": "ഫീൽഡ് ഇല്ലാതാക്കി",
+  "field_updated": "ഫീൽഡ് അപ്ഡേറ്റ് ചെയ്തു",
+  "follower_added": "അനുയായി കൂട്ടിച്ചേർത്തു",
+  "follower_removed": "നീക്കം ചെയ്ത അനുയായി",
+  "load_more_activity": "കൂടുതൽ പ്രവർത്തനങ്ങൾ ലോഡ് ചെയ്യുക",
+  "page_created": "പേജ് സൃഷ്ടിച്ചു",
+  "page_updated": "പേജ് അപ്ഡേറ്റ് ചെയ്തു",
+  "permission_added": "അനുമതി ചേർത്തു",
+  "permission_removed": "അനുമതി നീക്കം ചെയ്തു",
+  "posted_resource": "മൈക്രോസൈറ്റിലേക്ക് പോസ്റ്റ് ചെയ്തു",
+  "removed_resource": "നീക്കം ചെയ്ത വിഭവം"
+}

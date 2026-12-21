@@ -7,6 +7,7 @@ import { absoluteUrl } from "@utils/basic";
 
 import { axGetHomeInfo } from "@/services/utility.service";
 import { getLanguageId } from "@/utils/i18n";
+import { translateHomeInfo } from "@/utils/translate.server";
 
 function index({ homeInfo }) {
   return <HomePageComponent homeInfo={homeInfo} />;
@@ -48,23 +49,27 @@ export const getServerSideProps = async (ctx) => {
     language: ctx.locale
   });
 
+  const baseHomeInfo = homeInfo
+    ? {
+        ...homeInfo,
+        gallerySlider:
+          homeInfo.gallerySlider?.sort((a, b) => a.displayOrder - b.displayOrder) || [],
+        miniGallery: homeInfo?.miniGallery || [],
+        featured: featured || [],
+        aggregationData: aggregationData || {}
+      }
+    : {
+        gallerySlider: [],
+        miniGallery: [],
+        featured: featured || [],
+        aggregationData: aggregationData || {}
+      };
+
+  const translatedHomeInfo = await translateHomeInfo(baseHomeInfo, ctx.locale);
+
   return {
     props: {
-      homeInfo: homeInfo
-        ? {
-            ...homeInfo,
-            gallerySlider:
-              homeInfo.gallerySlider?.sort((a, b) => a.displayOrder - b.displayOrder) || [],
-            miniGallery: homeInfo?.miniGallery || [],
-            featured: featured || [],
-            aggregationData: aggregationData || {}
-          }
-        : {
-            gallerySlider: [],
-            miniGallery: [],
-            featured: featured || [],
-            aggregationData: aggregationData || {}
-          }
+      homeInfo: translatedHomeInfo
     }
   };
 };

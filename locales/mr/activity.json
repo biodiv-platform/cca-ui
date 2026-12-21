@@ -1,0 +1,21 @@
+{
+  "added_a_comment": "टिप्पणी केली",
+  "data_comment": "टिप्पणी केली",
+  "data_created": "तयार केलेला डेटा",
+  "data_updated": "डेटा अद्ययावत केला",
+  "document_created": "दस्तऐवज तयार केला",
+  "document_tag_updated": "अद्ययावत टॅग",
+  "document_updated": "दस्तऐवज अद्ययावत केला",
+  "field_created": "क्षेत्र तयार केले",
+  "field_deleted": "क्षेत्र हटवले",
+  "field_updated": "क्षेत्र अद्ययावत केले",
+  "follower_added": "अनुयायी जोडला",
+  "follower_removed": "हटवलेला अनुयायी",
+  "load_more_activity": "अधिक क्रियाकलाप लोड करा",
+  "page_created": "पृष्ठ तयार केले",
+  "page_updated": "पृष्ठ अद्ययावत केले",
+  "permission_added": "परवानगी जोडली",
+  "permission_removed": "परवानगी काढून टाकली",
+  "posted_resource": "मायक्रोसाइटवर पोस्ट केले",
+  "removed_resource": "काढून टाकलेले संसाधन"
+}
