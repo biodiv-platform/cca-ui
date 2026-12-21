@@ -1,7 +1,7 @@
 import { fetch } from "fetch-opengraph";
 
 /** og:image may be relative to the page (IBP gives "/files-api/..."), so make it absolute */
-const toAbsoluteUrl = (value: string, pageUrl: string) => {
+const toAbsoluteUrl = (value: string | null, pageUrl: string) => {
   try {
     return value ? new URL(value, pageUrl).href : undefined;
   } catch {
@@ -23,7 +23,7 @@ const decodeEntities = (value: string) =>
  * Content of the first og:image meta tag. fetch-opengraph keeps the last one when a page
  * has several, but link previews elsewhere (and IBP's own order) use the first.
  */
-const getFirstOgImage = (html?: string) => {
+const getFirstOgImage = (html?: string | null) => {
   for (const tag of html?.match(/<meta[^>]+>/gi) || []) {
     if (/(?:property|name)\s*=\s*["']og:image["']/i.test(tag)) {
       const content = tag.match(/content\s*=\s*["']([^"']*)["']/i)?.[1];
