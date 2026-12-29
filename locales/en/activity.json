@@ -6,9 +6,12 @@
   "document_created": "document created",
   "document_tag_updated": "updated tags",
   "document_updated": "document updated",
+  "featured": "featured",
   "field_created": "field created",
   "field_deleted": "field deleted",
   "field_updated": "field updated",
+  "flag_removed": "flag removed",
+  "flagged": "flagged",
   "follower_added": "added follower",
   "follower_removed": "removed follower",
   "load_more_activity": "Load more activity ↺",
@@ -17,5 +20,6 @@
   "permission_added": "permission added",
   "permission_removed": "permission removed",
   "posted_resource": "posted to microsite",
-  "removed_resource": "removed resource"
+  "removed_resource": "removed resource",
+  "unfeatured": "unfeatured"
 }

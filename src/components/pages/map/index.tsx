@@ -73,6 +73,7 @@ export default function MapPageComponent({ defaultLayers }) {
           workspace: SITE_CONFIG.GEOSERVER.WORKSPACE
         }}
         managePublishing={isAdmin}
+        collapseAttribution={true}
       />
     </Box>
   );
