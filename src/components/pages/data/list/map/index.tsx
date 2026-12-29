@@ -108,6 +108,7 @@ export default function Map() {
             workspace: SITE_CONFIG.GEOSERVER.WORKSPACE
           }}
           managePublishing={isAdmin}
+          collapseAttribution={true}
         />
       ) : (
         <p>No data available</p>
