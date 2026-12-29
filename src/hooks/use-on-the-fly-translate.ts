@@ -1,22 +1,17 @@
 import SITE_CONFIG from "@configs/site-config";
+import {
+  buildClientCacheKey,
+  getCachedClientTranslation,
+  translateTextsClient
+} from "@utils/translate-client";
 import { getAllowedSourceLangs, isTargetLangEnabled } from "@utils/translate-config";
 import {
-  alreadyInTargetScript,
   inferSourceLang,
-  isAllowedSourceLang
+  isAllowedSourceLang,
+  shouldSkipTranslation
 } from "@utils/translate-script";
 import useTranslation from "next-translate/useTranslation";
-import { useEffect, useState } from "react";
-
-const clientTranslationCache = new Map<string, string>();
-
-let translateQueue: Promise<void> = Promise.resolve();
-
-const enqueueTranslate = (task: () => Promise<void>) => {
-  const next = translateQueue.then(task, task);
-  translateQueue = next.catch(() => undefined);
-  return next;
-};
+import { useEffect, useRef, useState } from "react";
 
 interface UseOnTheFlyTranslateOptions {
   text?: string;
@@ -31,9 +26,31 @@ export interface OnTheFlyTranslateResult {
   isTranslating: boolean;
 }
 
+const resolveSourceLang = (
+  text: string,
+  targetLang: string,
+  sourceLang: string | undefined,
+  allowedLocales: string[],
+  allowedSourceLangs: string[]
+): string | null => {
+  if (sourceLang !== undefined) {
+    return isAllowedSourceLang(sourceLang, allowedSourceLangs) && sourceLang !== targetLang
+      ? sourceLang
+      : null;
+  }
+
+  return inferSourceLang(
+    text,
+    targetLang,
+    allowedLocales,
+    SITE_CONFIG.LANG.DEFAULT,
+    allowedSourceLangs
+  );
+};
+
 /**
- * Translates missing dynamic text on the client via `/api/translate`,
- * returning the source text immediately and upgrading in place when ready.
+ * Translates missing dynamic text on the client via the shared cache & dedup queue,
+ * returning a loading state while pending and falling back to source text on errors.
  */
 export function useOnTheFlyTranslateResult({
   text,
@@ -46,110 +63,62 @@ export function useOnTheFlyTranslateResult({
   const targetEnabled = isTargetLangEnabled(targetLang);
   const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
   const allowedSourceLangs = getAllowedSourceLangs();
-  const resolvedSource = !targetEnabled
-    ? null
-    : sourceLang !== undefined
-      ? isAllowedSourceLang(sourceLang, allowedSourceLangs)
-        ? sourceLang
-        : null
-      : typeof text === "string"
-        ? inferSourceLang(
-            text,
-            targetLang,
-            allowedLocales,
-            SITE_CONFIG.LANG.DEFAULT,
-            allowedSourceLangs
-          )
-        : null;
 
-  const shouldTranslate = Boolean(
-    enabled &&
-    resolvedSource &&
-    typeof text === "string" &&
-    text.trim() &&
-    targetLang !== resolvedSource &&
-    !alreadyInTargetScript(text, targetLang)
+  const shouldConsider = Boolean(
+    enabled && targetEnabled && typeof text === "string" && !shouldSkipTranslation(text, targetLang)
   );
-  const cacheKey = `${resolvedSource || "none"}:${targetLang}:${isHtml ? "1" : "0"}:${text || ""}`;
+  const resolvedSource = shouldConsider
+    ? resolveSourceLang(text as string, targetLang, sourceLang, allowedLocales, allowedSourceLangs)
+    : null;
+  const shouldTranslate = Boolean(shouldConsider && resolvedSource);
+  const cacheKey = buildClientCacheKey(resolvedSource || "none", targetLang, isHtml, text || "");
 
-  const [entry, setEntry] = useState<{ key: string; value: string } | null>(null);
+  const [, setVersion] = useState(0);
   const [failedKeys, setFailedKeys] = useState<Record<string, true>>({});
+  const failedSetRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     if (
       !shouldTranslate ||
       !resolvedSource ||
       !text ||
-      clientTranslationCache.has(cacheKey) ||
-      failedKeys[cacheKey]
+      getCachedClientTranslation(resolvedSource, targetLang, isHtml, text) !== undefined ||
+      failedSetRef.current.has(cacheKey)
     ) {
       return;
     }
 
-    const controller = new AbortController();
-    const markFailed = () => {
-      if (!controller.signal.aborted) {
+    let cancelled = false;
+
+    translateTextsClient({
+      texts: [text],
+      sourceLang: resolvedSource,
+      targetLang,
+      isHtml
+    }).then((resultMap) => {
+      if (cancelled) return;
+      if (resultMap.has(text)) {
+        setVersion((v) => v + 1);
+      } else {
+        failedSetRef.current.add(cacheKey);
         setFailedKeys((prev) => (prev[cacheKey] ? prev : { ...prev, [cacheKey]: true }));
-      }
-    };
-
-    enqueueTranslate(async () => {
-      if (controller.signal.aborted || clientTranslationCache.has(cacheKey)) {
-        return;
-      }
-
-      try {
-        const res = await fetch("/api/translate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            texts: [text],
-            sourceLang: resolvedSource,
-            targetLang,
-            isHtml
-          }),
-          signal: controller.signal
-        });
-        if (!res.ok) {
-          markFailed();
-          return;
-        }
-        const data = await res.json();
-        const result = data?.translations?.[0];
-        if (typeof result === "string" && result.trim() && !controller.signal.aborted) {
-          clientTranslationCache.set(cacheKey, result);
-          setEntry({ key: cacheKey, value: result });
-        } else {
-          markFailed();
-        }
-      } catch (error: any) {
-        if (error?.name !== "AbortError") {
-          console.warn("Client on-the-fly translation failed:", error);
-          markFailed();
-        }
       }
     });
 
-    return () => controller.abort();
-  }, [cacheKey, failedKeys, isHtml, resolvedSource, shouldTranslate, targetLang, text]);
+    return () => {
+      cancelled = true;
+    };
+  }, [cacheKey, isHtml, resolvedSource, shouldTranslate, targetLang, text]);
 
-  if (!shouldTranslate) {
+  if (!shouldTranslate || !resolvedSource) {
     return { text: text || "", isAiTranslated: false, isTranslating: false };
   }
 
-  const cached = clientTranslationCache.get(cacheKey);
-  if (cached) {
+  const cached = getCachedClientTranslation(resolvedSource, targetLang, isHtml, text || "");
+  if (cached !== undefined) {
     return {
       text: cached,
       isAiTranslated: cached.trim() !== (text || "").trim(),
-      isTranslating: false
-    };
-  }
-
-  if (entry?.key === cacheKey) {
-    return {
-      text: entry.value,
-      isAiTranslated: entry.value.trim() !== (text || "").trim(),
       isTranslating: false
     };
   }
@@ -165,8 +134,6 @@ export function useOnTheFlyTranslate(options: UseOnTheFlyTranslateOptions): stri
   return useOnTheFlyTranslateResult(options).text;
 }
 
-const MAX_BATCH_CHUNK = 20;
-
 export interface BatchOnTheFlyTranslateResult {
   translateText: (text: string) => string;
   isTextTranslating: (text: string) => boolean;
@@ -174,8 +141,8 @@ export interface BatchOnTheFlyTranslateResult {
 }
 
 /**
- * Batch-translates multiple dynamic strings on the client via `/api/translate`,
- * tracking per-item loading state so callers can render skeletons while pending.
+ * Batch-translates multiple dynamic strings on the client via the shared cache & dedup queue,
+ * tracking per-item loading state so callers can render skeletons only for uncached entries.
  */
 export function useBatchOnTheFlyTranslate(
   texts: (string | null | undefined)[],
@@ -195,31 +162,26 @@ export function useBatchOnTheFlyTranslate(
 
   if (targetEnabled) {
     for (const raw of texts) {
-      if (typeof raw !== "string") continue;
-      const trimmed = raw.trim();
-      if (!trimmed || metaByText.has(raw) || alreadyInTargetScript(trimmed, targetLang)) {
+      if (typeof raw !== "string" || metaByText.has(raw) || shouldSkipTranslation(raw, targetLang)) {
         continue;
       }
 
-      const resolvedSource =
-        sourceLang !== undefined
-          ? isAllowedSourceLang(sourceLang, allowedSourceLangs)
-            ? sourceLang
-            : null
-          : inferSourceLang(
-              trimmed,
-              targetLang,
-              allowedLocales,
-              SITE_CONFIG.LANG.DEFAULT,
-              allowedSourceLangs
-            );
+      const resolvedSource = resolveSourceLang(
+        raw.trim(),
+        targetLang,
+        sourceLang,
+        allowedLocales,
+        allowedSourceLangs
+      );
+      if (!resolvedSource) continue;
 
-      if (!resolvedSource || resolvedSource === targetLang) continue;
-
-      const cacheKey = `${resolvedSource}:${targetLang}:0:${raw}`;
+      const cacheKey = buildClientCacheKey(resolvedSource, targetLang, false, raw);
       metaByText.set(raw, { sourceLang: resolvedSource, cacheKey });
 
-      if (!clientTranslationCache.has(cacheKey) && !failedKeys[cacheKey]) {
+      if (
+        getCachedClientTranslation(resolvedSource, targetLang, false, raw) === undefined &&
+        !failedKeys[cacheKey]
+      ) {
         const list = pendingBySource.get(resolvedSource);
         if (list) {
           list.push({ text: raw, cacheKey });
@@ -230,94 +192,70 @@ export function useBatchOnTheFlyTranslate(
     }
   }
 
+  // Only serialize when there are actually uncached items pending (empty string once cached).
   const pendingPayload =
     pendingBySource.size === 0 ? "" : JSON.stringify(Array.from(pendingBySource.entries()));
 
   useEffect(() => {
     if (!pendingPayload) return;
 
-    const controller = new AbortController();
+    let cancelled = false;
     const groups = JSON.parse(pendingPayload) as [string, { text: string; cacheKey: string }[]][];
 
-    enqueueTranslate(async () => {
+    (async () => {
       let updated = false;
       const newlyFailed: string[] = [];
 
       for (const [src, items] of groups) {
-        if (controller.signal.aborted) return;
+        if (cancelled) return;
+        const resultMap = await translateTextsClient({
+          texts: items.map((item) => item.text),
+          sourceLang: src,
+          targetLang,
+          isHtml: false
+        });
+        if (cancelled) return;
 
-        const uncached = items.filter((item) => !clientTranslationCache.has(item.cacheKey));
-        for (let i = 0; i < uncached.length; i += MAX_BATCH_CHUNK) {
-          if (controller.signal.aborted) return;
-          const chunk = uncached.slice(i, i + MAX_BATCH_CHUNK);
-          try {
-            const res = await fetch("/api/translate", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                texts: chunk.map((item) => item.text),
-                sourceLang: src,
-                targetLang,
-                isHtml: false
-              }),
-              signal: controller.signal
-            });
-            if (!res.ok) {
-              newlyFailed.push(...chunk.map((item) => item.cacheKey));
-              continue;
-            }
-            const data = await res.json();
-            const translations = data?.translations;
-            if (!Array.isArray(translations) || translations.length !== chunk.length) {
-              newlyFailed.push(...chunk.map((item) => item.cacheKey));
-              continue;
-            }
-
-            chunk.forEach((item, idx) => {
-              const result = translations[idx];
-              if (typeof result === "string" && result.trim()) {
-                clientTranslationCache.set(item.cacheKey, result);
-                updated = true;
-              } else {
-                newlyFailed.push(item.cacheKey);
-              }
-            });
-          } catch (error: any) {
-            if (error?.name !== "AbortError") {
-              console.warn("Client batch translation failed:", error);
-              newlyFailed.push(...chunk.map((item) => item.cacheKey));
-            }
+        for (const item of items) {
+          if (resultMap.has(item.text)) {
+            updated = true;
+          } else {
+            newlyFailed.push(item.cacheKey);
           }
         }
       }
 
-      if (!controller.signal.aborted) {
-        if (newlyFailed.length > 0) {
-          setFailedKeys((prev) => {
-            const next = { ...prev };
-            for (const key of newlyFailed) next[key] = true;
-            return next;
-          });
-        }
-        if (updated) {
-          setVersion((v) => v + 1);
-        }
+      if (cancelled) return;
+      if (newlyFailed.length > 0) {
+        setFailedKeys((prev) => {
+          const next = { ...prev };
+          for (const key of newlyFailed) next[key] = true;
+          return next;
+        });
       }
-    });
+      if (updated) {
+        setVersion((v) => v + 1);
+      }
+    })();
 
-    return () => controller.abort();
+    return () => {
+      cancelled = true;
+    };
   }, [pendingPayload, targetLang]);
 
   const translateText = (raw: string) => {
     const meta = metaByText.get(raw);
     if (!meta) return raw;
-    return clientTranslationCache.get(meta.cacheKey) || raw;
+    return getCachedClientTranslation(meta.sourceLang, targetLang, false, raw) || raw;
   };
 
   const isTextTranslating = (raw: string) => {
     const meta = metaByText.get(raw);
     if (!meta) return false;
-    return !clientTranslationCache.has(meta.cacheKey) && !failedKeys[meta.cacheKey];
+    return (
+      getCachedClientTranslation(meta.sourceLang, targetLang, false, raw) === undefined &&
+      !failedKeys[meta.cacheKey]
+    );
   };
 
   return {

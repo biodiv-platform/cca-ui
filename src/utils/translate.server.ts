@@ -9,14 +9,20 @@ import {
   isTargetLangEnabled,
   isTranslationActive
 } from "./translate-config";
-import { alreadyInTargetScript, inferSourceLang, isAllowedSourceLang } from "./translate-script";
+import {
+  inferSourceLang,
+  isAllowedSourceLang,
+  shouldSkipTranslation
+} from "./translate-script";
+
+export { shouldSkipTranslation };
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_NODE_CACHE_ENTRIES = 2000;
 const MAX_PLAIN_ITEMS = 20;
 const MAX_HTML_ITEMS = 10;
 const SSR_LONG_TEXT_LIMIT = 300;
-const URL_OR_NUMERIC_RE = /^(?:https?:\/\/\S+|[\d\s.,:/%+-]+)$/i;
+const CACHE_HASH_THRESHOLD = 128;
 
 const CONTROL_TITLES = new Set(["stats", "cta"]);
 
@@ -54,22 +60,18 @@ export interface TranslateBatchOptions {
   timeoutMs?: number;
 }
 
-export const shouldSkipTranslation = (text: unknown, targetLang: string): boolean => {
-  if (typeof text !== "string") return true;
-  const trimmed = text.trim();
-  if (!trimmed || URL_OR_NUMERIC_RE.test(trimmed)) return true;
-
-  return alreadyInTargetScript(trimmed, targetLang);
-};
-
 const buildCacheKey = (sourceLang: string, targetLang: string, isHtml: boolean, text: string) => {
+  const prefix = `tx:${sourceLang}:${targetLang}:${isHtml ? "1" : "0"}:`;
+  if (text.length < CACHE_HASH_THRESHOLD) {
+    return `${prefix}r:${text}`;
+  }
   const hash = crypto.createHash("sha256").update(text).digest("hex");
-  return `tx:${sourceLang}:${targetLang}:${isHtml ? "1" : "0"}:${hash}`;
+  return `${prefix}h:${hash}`;
 };
 
 /**
  * Translates an array of plain-text or HTML strings via the self-hosted IndicTrans2 service,
- * caching each entry in `memory-cache` and failing open to the original strings on errors/timeouts.
+ * caching each entry in a bounded in-memory LRU cache and failing open to the original strings on errors/timeouts.
  */
 export const translateBatch = async ({
   texts,

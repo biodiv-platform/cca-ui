@@ -17,6 +17,8 @@ export const TARGET_SCRIPT_RE: Record<string, RegExp> = {
 // Only English and Hindi are translated from (e.g. en->ta, hi->ta, en->hi, hi->en; never ta->en/hi).
 export const ALLOWED_SOURCE_LANGS = ["en", "hi"] as const;
 
+export const URL_OR_NUMERIC_RE = /^(?:https?:\/\/\S+|[\d\s.,:/%+-]+)$/i;
+
 const stripHtmlTags = (text: string): string => text.replace(/<[^>]+>/g, " ").trim();
 
 export const isAllowedSourceLang = (
@@ -98,4 +100,15 @@ export const inferSourceLang = (
   return isAllowedSourceLang(defaultSource, allowedSourceLangs) && defaultSource !== targetLang
     ? defaultSource
     : null;
+};
+
+/**
+ * Returns true when a value is non-string, empty, URL/numeric-only, or already in `targetLang`'s script.
+ */
+export const shouldSkipTranslation = (text: unknown, targetLang: string): boolean => {
+  if (typeof text !== "string") return true;
+  const trimmed = text.trim();
+  if (!trimmed || URL_OR_NUMERIC_RE.test(trimmed)) return true;
+
+  return alreadyInTargetScript(trimmed, targetLang);
 };

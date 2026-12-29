@@ -8,65 +8,15 @@ import {
   OPTION_SEPRATOR
 } from "@static/constants";
 import { stringify } from "@utils/query-string";
+import { getCachedClientTranslation, translateTextsClient } from "@utils/translate-client";
 import { getAllowedSourceLangs, isTargetLangEnabled } from "@utils/translate-config";
-import { alreadyInTargetScript, inferSourceLang } from "@utils/translate-script";
+import { inferSourceLang, shouldSkipTranslation } from "@utils/translate-script";
 import useTranslation from "next-translate/useTranslation";
 import NProgress from "nprogress";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useImmer } from "use-immer";
 
-const cardTranslationCache = new Map<string, string>();
-const inFlightCardChunks = new Map<string, Promise<Map<string, string>>>();
 const MAX_TRANSLATE_CHUNK = 20;
-const URL_OR_NUMERIC_RE = /^(?:https?:\/\/\S+|[\d\s.,:/%+-]+)$/i;
-
-const fetchTranslatedChunk = (
-  chunk: string[],
-  sourceLang: string,
-  targetLang: string
-): Promise<Map<string, string>> => {
-  const dedupKey = `${sourceLang}:${targetLang}:${chunk.join("\u0000")}`;
-  const existing = inFlightCardChunks.get(dedupKey);
-  if (existing) {
-    return existing;
-  }
-
-  const promise = (async () => {
-    const resultMap = new Map<string, string>();
-    try {
-      const res = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          texts: chunk,
-          sourceLang,
-          targetLang,
-          isHtml: false
-        })
-      });
-      if (!res.ok) return resultMap;
-      const data = await res.json();
-      const translations = data?.translations;
-      if (!Array.isArray(translations) || translations.length !== chunk.length) return resultMap;
-
-      chunk.forEach((src, idx) => {
-        const dst = translations[idx];
-        if (typeof dst === "string" && dst.trim()) {
-          cardTranslationCache.set(`${sourceLang}:${targetLang}:${src}`, dst);
-          resultMap.set(src, dst);
-        }
-      });
-    } catch (error) {
-      console.warn("List card translation failed:", error);
-    } finally {
-      inFlightCardChunks.delete(dedupKey);
-    }
-    return resultMap;
-  })();
-
-  inFlightCardChunks.set(dedupKey, promise);
-  return promise;
-};
 
 interface CardSlot {
   text: string;
@@ -119,11 +69,10 @@ const translateCardsBatch = async (
   let changed = false;
 
   const enqueue = (text: unknown, apply: (translated: string) => void, mark?: () => void) => {
-    if (typeof text !== "string") return;
-    const trimmed = text.trim();
-    if (!trimmed || URL_OR_NUMERIC_RE.test(trimmed) || alreadyInTargetScript(trimmed, targetLang)) {
+    if (typeof text !== "string" || shouldSkipTranslation(text, targetLang)) {
       return;
     }
+    const trimmed = text.trim();
 
     const sourceLang = inferSourceLang(
       trimmed,
@@ -136,9 +85,8 @@ const translateCardsBatch = async (
       return;
     }
 
-    const cacheKey = `${sourceLang}:${targetLang}:${text}`;
-    const cached = cardTranslationCache.get(cacheKey);
-    if (cached) {
+    const cached = getCachedClientTranslation(sourceLang, targetLang, false, text);
+    if (cached !== undefined) {
       if (cached.trim() !== trimmed) {
         apply(cached);
         mark?.();
@@ -208,7 +156,7 @@ const translateCardsBatch = async (
   });
 
   if (changed && onUpdate) {
-    onUpdate(cloned.map((card) => structuredClone(card)));
+    onUpdate([...cloned]);
   }
 
   for (const group of groups.values()) {
@@ -216,7 +164,12 @@ const translateCardsBatch = async (
 
     for (let offset = 0; offset < uniqueTexts.length; offset += MAX_TRANSLATE_CHUNK) {
       const chunk = uniqueTexts.slice(offset, offset + MAX_TRANSLATE_CHUNK);
-      const resultMap = await fetchTranslatedChunk(chunk, group.sourceLang, targetLang);
+      const resultMap = await translateTextsClient({
+        texts: chunk,
+        sourceLang: group.sourceLang,
+        targetLang,
+        isHtml: false
+      });
       let chunkChanged = false;
 
       group.slots.forEach((slot) => {
@@ -230,7 +183,7 @@ const translateCardsBatch = async (
       });
 
       if (chunkChanged && onUpdate) {
-        onUpdate(cloned.map((card) => structuredClone(card)));
+        onUpdate([...cloned]);
       }
     }
   }

@@ -5,7 +5,13 @@ import { getUserImage } from "@utils/media";
 
 import { Checkbox } from "@/components/ui/checkbox";
 
-export default function GridViewCard({ user: { user }, getItemProps, canEdit }) {
+export default function GridViewCard({
+  user: { user },
+  getItemProps,
+  canEdit,
+  displayName,
+  isNameTranslating
+}) {
   return (
     <Box className="hover-box fade">
       <Box w="full" position="relative" h="16rem">
@@ -27,7 +33,12 @@ export default function GridViewCard({ user: { user }, getItemProps, canEdit }) 
             src={getUserImage(user?.profilePic, user?.name, 400)}
           />
         </LocalLink>
-        <ShadowedUser user={user} avatar={false} />
+        <ShadowedUser
+          user={user}
+          avatar={false}
+          displayName={displayName}
+          isNameTranslating={isNameTranslating}
+        />
       </Box>
     </Box>
   );

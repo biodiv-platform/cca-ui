@@ -1,5 +1,6 @@
-import { CheckboxGroup, Image, Input, InputGroup, Stack } from "@chakra-ui/react";
+import { CheckboxGroup, Image, Input, InputGroup, Skeleton, Stack } from "@chakra-ui/react";
 import useUserListFilter from "@components/pages/user/common/use-user-filter";
+import { useBatchOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { getTraitIcon } from "@utils/media";
 import useTranslation from "next-translate/useTranslation";
 import { useState } from "react";
@@ -35,6 +36,9 @@ export default function FilterCheckboxes({
   const defaultValue = filter?.[filterKey] ? filter?.[filterKey]?.split(",") : [];
   const { t } = useTranslation();
   const [filteredOptions, setFilteredOptions] = useState(options);
+  const { translateText, isTextTranslating } = useBatchOnTheFlyTranslate(
+    skipOptionsTranslation ? options.map(({ label, value }) => label || value) : []
+  );
 
   const handleOnChange = (v) => {
     if (v.length > 0) {
@@ -46,7 +50,15 @@ export default function FilterCheckboxes({
 
   const handleOnSearch = (e) => {
     const searchQuery = e?.target?.value.toLowerCase();
-    setFilteredOptions(options.filter(({ label }) => label.toLowerCase().includes(searchQuery)));
+    setFilteredOptions(
+      options.filter(({ label, value }) => {
+        const raw = label || value || "";
+        const translated = skipOptionsTranslation ? translateText(raw) : "";
+        return (
+          raw.toLowerCase().includes(searchQuery) || translated.toLowerCase().includes(searchQuery)
+        );
+      })
+    );
   };
 
   return (
@@ -75,7 +87,15 @@ export default function FilterCheckboxes({
                   // ignoreFallback={true}
                 />
               )}
-              {skipOptionsTranslation ? label || value : t(translateKey + label)}
+              {skipOptionsTranslation ? (
+                isTextTranslating(label || value) ? (
+                  <Skeleton h="3.5" w="24" display="inline-block" verticalAlign="middle" />
+                ) : (
+                  translateText(label || value)
+                )
+              ) : (
+                t(translateKey + label)
+              )}
               {showStat && <FilterStat statKey={statKey} subStatKey={value || label} />}
             </Checkbox>
           ))}

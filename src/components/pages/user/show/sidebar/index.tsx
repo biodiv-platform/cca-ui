@@ -1,6 +1,7 @@
-import { AspectRatio, Box, Button, Flex, Heading, Text } from "@chakra-ui/react";
+import { AspectRatio, Box, Button, Flex, Heading, Skeleton, Text } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
 import Badge from "@components/@core/user/badge";
+import { useOnTheFlyTranslateResult } from "@hooks/use-on-the-fly-translate";
 import { Role } from "@interfaces/custom";
 import { adminOrAuthor, hasAccess } from "@utils/auth";
 import { getUserImage } from "@utils/media";
@@ -17,6 +18,9 @@ export default function UserInfoSidebar({ user }: UserProfileProps) {
   const { t } = useTranslation();
   const [canEdit, setCanEdit] = useState<boolean>();
   const [canDelete, setCanDelete] = useState<boolean>();
+  const { text: displayName, isTranslating: isNameTranslating } = useOnTheFlyTranslateResult({
+    text: user.name
+  });
 
   useEffect(() => {
     setCanEdit(adminOrAuthor(user.id));
@@ -33,7 +37,12 @@ export default function UserInfoSidebar({ user }: UserProfileProps) {
         </AspectRatio>
         <Box pl={{ base: 4, md: 0 }} wordBreak="break-word">
           <Heading as="h1" fontSize="2xl">
-            {user.name} <Badge isAdmin={user.isAdmin} />
+            {isNameTranslating ? (
+              <Skeleton h="7" w="40" display="inline-block" verticalAlign="middle" />
+            ) : (
+              displayName
+            )}{" "}
+            <Badge isAdmin={user.isAdmin} />
           </Heading>
           <Text fontSize="lg" color="gray.600">
             {user.userName}

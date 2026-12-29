@@ -7,8 +7,9 @@ import { axGetDataSummaryById } from "@services/cca.service";
 import { ENDPOINT, isBrowser, mapStyles, OPTION_SEPRATOR } from "@static/constants";
 import { hasAccess } from "@utils/auth";
 import { getMapDataProps } from "@utils/location";
+import { getCachedClientTranslation, translateTextsClient } from "@utils/translate-client";
 import { getAllowedSourceLangs, isTargetLangEnabled } from "@utils/translate-config";
-import { alreadyInTargetScript, inferSourceLang } from "@utils/translate-script";
+import { inferSourceLang, shouldSkipTranslation } from "@utils/translate-script";
 import dynamic from "next/dynamic";
 import useTranslation from "next-translate/useTranslation";
 import { useCallback, useEffect, useState } from "react";
@@ -16,9 +17,6 @@ import { useCallback, useEffect, useState } from "react";
 import { toaster } from "@/components/ui/toaster";
 
 import useResponseList from "../use-response-list";
-
-const markerTranslationCache = new globalThis.Map<string, string>();
-const URL_OR_NUMERIC_RE = /^(?:https?:\/\/\S+|[\d\s.,:/%+-]+)$/i;
 
 const translateMarkerSummary = async (summary: any, targetLang: string) => {
   if (!summary || typeof summary !== "object" || !isTargetLangEnabled(targetLang)) {
@@ -34,14 +32,10 @@ const translateMarkerSummary = async (summary: any, targetLang: string) => {
   >();
 
   const enqueue = (raw: unknown, apply: (v: string) => void) => {
-    if (typeof raw !== "string") return;
-    const trimmed = raw.trim();
-    if (!trimmed || URL_OR_NUMERIC_RE.test(trimmed) || alreadyInTargetScript(trimmed, targetLang)) {
-      return;
-    }
+    if (typeof raw !== "string" || shouldSkipTranslation(raw, targetLang)) return;
 
     const sourceLang = inferSourceLang(
-      trimmed,
+      raw.trim(),
       targetLang,
       allowedLocales,
       SITE_CONFIG.LANG.DEFAULT,
@@ -49,9 +43,8 @@ const translateMarkerSummary = async (summary: any, targetLang: string) => {
     );
     if (!sourceLang || sourceLang === targetLang) return;
 
-    const cacheKey = `${sourceLang}:${targetLang}:${raw}`;
-    const cached = markerTranslationCache.get(cacheKey);
-    if (cached) {
+    const cached = getCachedClientTranslation(sourceLang, targetLang, false, raw);
+    if (cached !== undefined) {
       apply(cached);
       return;
     }
@@ -113,39 +106,17 @@ const translateMarkerSummary = async (summary: any, targetLang: string) => {
   }
 
   for (const [sourceLang, slots] of pendingBySource.entries()) {
-    const uniqueTexts = Array.from(new Set(slots.map((s) => s.text)));
-    try {
-      const res = await fetch("/api/translate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          texts: uniqueTexts,
-          sourceLang,
-          targetLang,
-          isHtml: false
-        })
-      });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const translations = data?.translations;
-      if (!Array.isArray(translations) || translations.length !== uniqueTexts.length) continue;
+    const map = await translateTextsClient({
+      texts: slots.map((s) => s.text),
+      sourceLang,
+      targetLang,
+      isHtml: false
+    });
 
-      const map = new globalThis.Map<string, string>();
-      uniqueTexts.forEach((src, idx) => {
-        const dst = translations[idx];
-        if (typeof dst === "string" && dst.trim()) {
-          markerTranslationCache.set(`${sourceLang}:${targetLang}:${src}`, dst);
-          map.set(src, dst);
-        }
-      });
-
-      slots.forEach((slot) => {
-        const translated = map.get(slot.text);
-        if (translated) slot.apply(translated);
-      });
-    } catch (error) {
-      console.warn("Map popup translation failed:", error);
-    }
+    slots.forEach((slot) => {
+      const translated = map.get(slot.text);
+      if (translated) slot.apply(translated);
+    });
   }
 
   return cloned;

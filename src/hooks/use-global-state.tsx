@@ -4,21 +4,19 @@ import { axCheckUserGroupMember } from "@services/app.service";
 import { axGetTree } from "@services/pages.service";
 import { AUTHWALL } from "@static/events";
 import { getParsedUser, removeCookies } from "@utils/auth";
+import { getCachedClientTranslation, translateTextsClient } from "@utils/translate-client";
 import {
   getAllowedSourceLangs,
   isTargetLangEnabled,
   isTranslationActive
 } from "@utils/translate-config";
-import { alreadyInTargetScript, inferSourceLang } from "@utils/translate-script";
+import { inferSourceLang, shouldSkipTranslation } from "@utils/translate-script";
 import { useRouter } from "next/router";
 import { DefaultSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useListener } from "react-gbus";
 import { useDeepCompareMemo } from "use-deep-compare";
-
-const pageTitleTranslationCache = new Map<string, string>();
-const MAX_TITLE_CHUNK = 50;
 
 const collectPageNodes = (nodes: any[], acc: any[] = []): any[] => {
   if (!Array.isArray(nodes)) return acc;
@@ -45,9 +43,8 @@ const translatePageTree = async (tree: any[], targetLang: string): Promise<any[]
   let changed = false;
 
   nodes.forEach((node) => {
-    if (typeof node.title !== "string" || !node.title.trim()) return;
+    if (typeof node.title !== "string" || shouldSkipTranslation(node.title, targetLang)) return;
     const title = node.title;
-    if (alreadyInTargetScript(title, targetLang)) return;
 
     const sourceLang = inferSourceLang(
       title,
@@ -58,9 +55,8 @@ const translatePageTree = async (tree: any[], targetLang: string): Promise<any[]
     );
     if (!sourceLang || sourceLang === targetLang) return;
 
-    const cacheKey = `${sourceLang}:${targetLang}:${title}`;
-    const cached = pageTitleTranslationCache.get(cacheKey);
-    if (cached) {
+    const cached = getCachedClientTranslation(sourceLang, targetLang, false, title);
+    if (cached !== undefined) {
       if (cached.trim() !== title.trim()) {
         node.title = cached;
         changed = true;
@@ -77,38 +73,12 @@ const translatePageTree = async (tree: any[], targetLang: string): Promise<any[]
   });
 
   for (const [sourceLang, entries] of pendingBySource.entries()) {
-    const uniqueTitles = Array.from(new Set(entries.map((e) => e.title)));
-    const resultMap = new Map<string, string>();
-
-    for (let offset = 0; offset < uniqueTitles.length; offset += MAX_TITLE_CHUNK) {
-      const chunk = uniqueTitles.slice(offset, offset + MAX_TITLE_CHUNK);
-      try {
-        const res = await fetch("/api/translate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            texts: chunk,
-            sourceLang,
-            targetLang,
-            isHtml: false
-          })
-        });
-        if (!res.ok) continue;
-        const data = await res.json();
-        const translations = data?.translations;
-        if (!Array.isArray(translations) || translations.length !== chunk.length) continue;
-
-        chunk.forEach((src, idx) => {
-          const dst = translations[idx];
-          if (typeof dst === "string" && dst.trim()) {
-            pageTitleTranslationCache.set(`${sourceLang}:${targetLang}:${src}`, dst);
-            resultMap.set(src, dst);
-          }
-        });
-      } catch (error) {
-        console.warn("Page menu translation failed:", error);
-      }
-    }
+    const resultMap = await translateTextsClient({
+      texts: entries.map((e) => e.title),
+      sourceLang,
+      targetLang,
+      isHtml: false
+    });
 
     entries.forEach(({ node, title }) => {
       const translated = resultMap.get(title);
