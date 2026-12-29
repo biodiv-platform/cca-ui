@@ -6,60 +6,15 @@ const SITE_CONFIG_EXAMPLE = {
     DEFAULT: "en",
     DEFAULT_ID: 205,
     LIST: {
-      bn: {
-        I: "bangali",
-        ID: 132,
-        NAME: "বাংলা"
-      },
       en: {
         I: "english",
         ID: 205,
         NAME: "English"
       },
-      gu: {
-        I: "gujarati",
-        ID: 249,
-        NAME: "ગુજરાતી"
-      },
       hi: {
         I: "hindi",
         ID: 259,
         NAME: "हिंदी"
-      },
-      kn: {
-        I: "kannada",
-        ID: 295,
-        NAME: "ಕನ್ನಡ"
-      },
-      ml: {
-        I: "malayalam",
-        ID: 350,
-        NAME: "മലയാളം"
-      },
-      mr: {
-        I: "marathi",
-        ID: 354,
-        NAME: "मराठी"
-      },
-      or: {
-        I: "oriya",
-        ID: 410,
-        NAME: "ଓଡିଆ"
-      },
-      pa: {
-        I: "punjabi",
-        ID: 420,
-        NAME: "ਪੰਜਾਬੀ"
-      },
-      ta: {
-        I: "tamil",
-        ID: 500,
-        NAME: "தமிழ்"
-      },
-      te: {
-        I: "telugu",
-        ID: 502,
-        NAME: "తెలుగు"
       }
     },
     SWITCHER: true
@@ -121,6 +76,13 @@ const SITE_CONFIG_EXAMPLE = {
   },
   USERGROUP: {
     ACTIVE: true
+  },
+  TRANSLATION: {
+    ACTIVE: true,
+    URL: "http://127.0.0.1:8000", // biodiv-translate URL (change host/port as needed)
+    TIMEOUT_MS: 25000,
+    SOURCE_LANGS: ["en", "hi"],
+    TARGET_LANGS: ["en", "hi"]
   }
 };
 

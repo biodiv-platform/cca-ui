@@ -13,7 +13,7 @@ const slugify = (value: string) =>
   value
     .toLowerCase()
     .trim()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
     .replace(/(^-|-$)/g, "");
 
 export default function QuickNav({ sections }: { sections: QuickNavSection[] }) {
@@ -27,9 +27,11 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
     const slugToId: Record<string, string> = {};
 
     sections.forEach((s) => {
-      const slug = slugify(s.label);
+      const slug = slugify(s.label) || s.id;
       idToSlug[s.id] = slug;
-      slugToId[slug] = s.id;
+      if (slug) {
+        slugToId[slug] = s.id;
+      }
     });
 
     return { idToSlug, slugToId };
@@ -68,7 +70,7 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
             window.history.replaceState(
               null,
               "",
-              `#${idToSlug[entry.target.id] ?? entry.target.id}`
+              `#${idToSlug[entry.target.id] || entry.target.id}`
             );
           }
         });
@@ -79,7 +81,7 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
     elements.forEach((el) => observer.observe(el as Element));
 
     return () => observer.disconnect();
-  }, [sections]);
+  }, [sections, idToSlug]);
 
   const hasAppliedInitialHash = useRef(false);
 
@@ -88,7 +90,18 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
       return;
     }
 
-    const hash = window.location.hash.replace("#", "");
+    const rawHash = window.location.hash.replace(/^#/, "");
+    if (!rawHash) {
+      return;
+    }
+
+    let hash = rawHash;
+    try {
+      hash = decodeURIComponent(rawHash);
+    } catch {
+      // keep raw hash if malformed
+    }
+
     const targetId = slugToId[hash] ?? sections.find((s) => s.id === hash)?.id;
 
     if (!targetId) {
@@ -109,7 +122,7 @@ export default function QuickNav({ sections }: { sections: QuickNavSection[] }) 
   const handleTabClick = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ block: "start" });
     setActiveId(id);
-    window.history.replaceState(null, "", `#${idToSlug[id] ?? id}`);
+    window.history.replaceState(null, "", `#${idToSlug[id] || id}`);
   };
 
   if (!sections.length) {

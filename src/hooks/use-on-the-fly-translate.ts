@@ -1,4 +1,5 @@
 import SITE_CONFIG from "@configs/site-config";
+import { getAllowedSourceLangs, isTargetLangEnabled } from "@utils/translate-config";
 import {
   alreadyInTargetScript,
   inferSourceLang,
@@ -41,14 +42,23 @@ export function useOnTheFlyTranslateResult({
 }: UseOnTheFlyTranslateOptions): OnTheFlyTranslateResult {
   const { lang } = useTranslation();
   const targetLang = lang || SITE_CONFIG.LANG.DEFAULT;
+  const targetEnabled = isTargetLangEnabled(targetLang);
   const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
-  const resolvedSource =
-    sourceLang !== undefined
-      ? isAllowedSourceLang(sourceLang)
+  const allowedSourceLangs = getAllowedSourceLangs();
+  const resolvedSource = !targetEnabled
+    ? null
+    : sourceLang !== undefined
+      ? isAllowedSourceLang(sourceLang, allowedSourceLangs)
         ? sourceLang
         : null
       : typeof text === "string"
-        ? inferSourceLang(text, targetLang, allowedLocales, SITE_CONFIG.LANG.DEFAULT)
+        ? inferSourceLang(
+            text,
+            targetLang,
+            allowedLocales,
+            SITE_CONFIG.LANG.DEFAULT,
+            allowedSourceLangs
+          )
         : null;
 
   const shouldTranslate = Boolean(

@@ -21,7 +21,7 @@ export default function AiGeneratedTag({ variant = "subtle", ml = 1.5 }: AiGener
       verticalAlign="middle"
       className="no-print"
     >
-      AI Genarated
+      AI Translated
     </Badge>
   );
 }

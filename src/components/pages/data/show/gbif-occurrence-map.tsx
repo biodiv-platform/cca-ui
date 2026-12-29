@@ -278,7 +278,7 @@ export default function GBIFOccurrenceMap({
     );
 
     return () => {
-      listener.remove();
+      listener?.remove();
       layer.setMap(null);
     };
   }, [map, locations, t]);

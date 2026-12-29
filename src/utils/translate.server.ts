@@ -2,13 +2,19 @@ import SITE_CONFIG from "@configs/site-config";
 import { FORM_TYPE, OPTION_FORM_TYPES, OPTION_SEPRATOR } from "@static/constants";
 import crypto from "crypto";
 
-import { alreadyInTargetScript, inferSourceLang } from "./translate-script";
+import {
+  getAllowedSourceLangs,
+  getTranslationServiceUrl,
+  getTranslationTimeoutMs,
+  isTargetLangEnabled,
+  isTranslationActive
+} from "./translate-config";
+import { alreadyInTargetScript, inferSourceLang, isAllowedSourceLang } from "./translate-script";
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_NODE_CACHE_ENTRIES = 2000;
-const DEFAULT_TIMEOUT_MS = 25000;
 const MAX_PLAIN_ITEMS = 20;
-const MAX_HTML_ITEMS = 3;
+const MAX_HTML_ITEMS = 10;
 const SSR_LONG_TEXT_LIMIT = 300;
 const URL_OR_NUMERIC_RE = /^(?:https?:\/\/\S+|[\d\s.,:/%+-]+)$/i;
 
@@ -48,8 +54,6 @@ export interface TranslateBatchOptions {
   timeoutMs?: number;
 }
 
-const getIndicTransBaseUrl = (): string => (process.env.INDICTRANS_URL || "").replace(/\/+$/, "");
-
 export const shouldSkipTranslation = (text: unknown, targetLang: string): boolean => {
   if (typeof text !== "string") return true;
   const trimmed = text.trim();
@@ -78,8 +82,16 @@ export const translateBatch = async ({
     return texts || [];
   }
 
-  const baseUrl = getIndicTransBaseUrl();
-  if (!baseUrl || !targetLang || targetLang === sourceLang) {
+  const baseUrl = getTranslationServiceUrl();
+  const allowedSourceLangs = getAllowedSourceLangs();
+  if (
+    !isTranslationActive() ||
+    !baseUrl ||
+    !targetLang ||
+    !isTargetLangEnabled(targetLang) ||
+    !isAllowedSourceLang(sourceLang, allowedSourceLangs) ||
+    targetLang === sourceLang
+  ) {
     return texts;
   }
 
@@ -111,8 +123,7 @@ export const translateBatch = async ({
   }
 
   const uniqueMisses = Array.from(missIndicesByText.keys());
-  const timeoutMs =
-    customTimeoutMs || Number(process.env.INDICTRANS_TIMEOUT_MS) || DEFAULT_TIMEOUT_MS;
+  const timeoutMs = getTranslationTimeoutMs(customTimeoutMs);
   const maxItemsPerRequest = isHtml ? MAX_HTML_ITEMS : MAX_PLAIN_ITEMS;
 
   try {
@@ -195,11 +206,12 @@ const markAiTranslated = (obj: any, field: string) => {
 };
 
 const applyTranslatedSlots = async (slots: PendingSlot[], targetLang: string) => {
-  if (!slots.length || !getIndicTransBaseUrl() || !targetLang) {
+  if (!slots.length || !getTranslationServiceUrl() || !isTargetLangEnabled(targetLang)) {
     return;
   }
 
   const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
+  const allowedSourceLangs = getAllowedSourceLangs();
   const groups = new Map<string, { sourceLang: string; isHtml: boolean; slots: PendingSlot[] }>();
 
   slots.forEach((slot) => {
@@ -211,7 +223,8 @@ const applyTranslatedSlots = async (slots: PendingSlot[], targetLang: string) =>
       slot.text,
       targetLang,
       allowedLocales,
-      SITE_CONFIG.LANG.DEFAULT
+      SITE_CONFIG.LANG.DEFAULT,
+      allowedSourceLangs
     );
     if (!sourceLang || sourceLang === targetLang) {
       return;
@@ -371,7 +384,13 @@ const collectOptionLabelSlots = (option: any, slots: PendingSlot[], markOwner?: 
 
 const hasCachedTranslation = (targetLang: string, isHtml: boolean, text: string): boolean => {
   const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
-  const sourceLang = inferSourceLang(text, targetLang, allowedLocales, SITE_CONFIG.LANG.DEFAULT);
+  const sourceLang = inferSourceLang(
+    text,
+    targetLang,
+    allowedLocales,
+    SITE_CONFIG.LANG.DEFAULT,
+    getAllowedSourceLangs()
+  );
   if (!sourceLang || sourceLang === targetLang) return true;
   const key = buildCacheKey(sourceLang, targetLang, isHtml, text);
   return typeof cacheGet(key) === "string";

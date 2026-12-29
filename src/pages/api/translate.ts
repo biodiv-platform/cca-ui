@@ -1,4 +1,9 @@
 import SITE_CONFIG from "@configs/site-config";
+import {
+  getAllowedSourceLangs,
+  getEnabledTargetLangs,
+  isTranslationActive
+} from "@utils/translate-config";
 import { isAllowedSourceLang } from "@utils/translate-script";
 import type { NextApiRequest, NextApiResponse } from "next";
 
@@ -29,16 +34,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ error: `Total character count exceeds ${MAX_TOTAL_CHARS}` });
   }
 
-  const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
-  if (typeof targetLang !== "string" || !allowedLocales.includes(targetLang)) {
-    return res.status(400).json({ error: "Unsupported targetLang" });
+  if (!isTranslationActive()) {
+    return res.status(200).json({ translations: texts });
   }
 
+  const enabledTargetLangs = getEnabledTargetLangs();
+  if (typeof targetLang !== "string" || !enabledTargetLangs.includes(targetLang)) {
+    return res.status(400).json({ error: "Unsupported or disabled targetLang" });
+  }
+
+  const allowedSourceLangs = getAllowedSourceLangs();
   if (
     typeof sourceLang === "string" &&
-    (!allowedLocales.includes(sourceLang) || !isAllowedSourceLang(sourceLang))
+    !isAllowedSourceLang(sourceLang, allowedSourceLangs)
   ) {
-    return res.status(400).json({ error: "Unsupported sourceLang (allowed: en, hi)" });
+    return res
+      .status(400)
+      .json({ error: `Unsupported sourceLang (allowed: ${allowedSourceLangs.join(", ")})` });
   }
 
   const resolvedSource =

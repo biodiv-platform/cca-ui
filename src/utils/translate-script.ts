@@ -19,8 +19,10 @@ export const ALLOWED_SOURCE_LANGS = ["en", "hi"] as const;
 
 const stripHtmlTags = (text: string): string => text.replace(/<[^>]+>/g, " ").trim();
 
-export const isAllowedSourceLang = (lang: string): boolean =>
-  (ALLOWED_SOURCE_LANGS as readonly string[]).includes(lang);
+export const isAllowedSourceLang = (
+  lang: string,
+  allowedSourceLangs: readonly string[] = ALLOWED_SOURCE_LANGS
+): boolean => allowedSourceLangs.includes(lang);
 
 /**
  * Returns the locale code of any Indic script found in `text`, preferring `preferredLocales`.
@@ -65,32 +67,35 @@ export const alreadyInTargetScript = (text: string, targetLang: string): boolean
 };
 
 /**
- * Infers an allowed source locale (`en` or `hi`) for translating `text` into `targetLang`.
+ * Infers an allowed source locale for translating `text` into `targetLang`.
  * Returns `null` if `text` is already in `targetLang`'s script or uses a non-source Indic script (e.g. Tamil).
  */
 export const inferSourceLang = (
   text: string,
   targetLang: string,
   preferredLocales: string[] = [],
-  defaultSource = "en"
+  defaultSource = "en",
+  allowedSourceLangs: readonly string[] = ALLOWED_SOURCE_LANGS
 ): string | null => {
   const visible = stripHtmlTags(text);
   if (!visible || alreadyInTargetScript(visible, targetLang)) {
     return null;
   }
 
-  // Prioritize Hindi (`hi`) over Marathi (`mr`) for Devanagari since `hi` is an allowed source.
+  // Prioritize allowed non-English sources (e.g. `hi`) over other scripts sharing a block (e.g. `mr`).
   const prioritized = [
-    ...ALLOWED_SOURCE_LANGS.filter((l) => l !== "en"),
-    ...preferredLocales.filter((l) => l !== "hi")
+    ...allowedSourceLangs.filter((l) => l !== "en"),
+    ...preferredLocales.filter((l) => !allowedSourceLangs.includes(l))
   ];
   const detectedIndic = detectIndicScriptLocale(visible, prioritized);
 
   if (detectedIndic) {
-    return isAllowedSourceLang(detectedIndic) && detectedIndic !== targetLang
+    return isAllowedSourceLang(detectedIndic, allowedSourceLangs) && detectedIndic !== targetLang
       ? detectedIndic
       : null;
   }
 
-  return isAllowedSourceLang(defaultSource) && defaultSource !== targetLang ? defaultSource : null;
+  return isAllowedSourceLang(defaultSource, allowedSourceLangs) && defaultSource !== targetLang
+    ? defaultSource
+    : null;
 };

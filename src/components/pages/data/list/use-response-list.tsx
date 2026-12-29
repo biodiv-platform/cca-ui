@@ -8,6 +8,7 @@ import {
   OPTION_SEPRATOR
 } from "@static/constants";
 import { stringify } from "@utils/query-string";
+import { getAllowedSourceLangs, isTargetLangEnabled } from "@utils/translate-config";
 import { alreadyInTargetScript, inferSourceLang } from "@utils/translate-script";
 import useTranslation from "next-translate/useTranslation";
 import NProgress from "nprogress";
@@ -107,11 +108,12 @@ const translateCardsBatch = async (
   targetLang: string,
   onUpdate?: (updatedCards: any[]) => void
 ): Promise<any[] | null> => {
-  if (!Array.isArray(cards) || !cards.length || !targetLang) {
+  if (!Array.isArray(cards) || !cards.length || !isTargetLangEnabled(targetLang)) {
     return null;
   }
 
   const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
+  const allowedSourceLangs = getAllowedSourceLangs();
   const cloned = cards.map((card) => structuredClone(card));
   const groups = new Map<string, { sourceLang: string; slots: CardSlot[] }>();
   let changed = false;
@@ -123,7 +125,13 @@ const translateCardsBatch = async (
       return;
     }
 
-    const sourceLang = inferSourceLang(trimmed, targetLang, allowedLocales, SITE_CONFIG.LANG.DEFAULT);
+    const sourceLang = inferSourceLang(
+      trimmed,
+      targetLang,
+      allowedLocales,
+      SITE_CONFIG.LANG.DEFAULT,
+      allowedSourceLangs
+    );
     if (!sourceLang || sourceLang === targetLang) {
       return;
     }
@@ -285,6 +293,7 @@ export const ResponseListProvider = ({
   const [query, setQuery] = useState("");
   const resetSeqRef = useRef(0);
   const queryKeyRef = useRef("");
+  const prevLangRef = useRef(lang);
 
   const fetchListData = async () => {
     const offset = Number(filter.f.offset || 0);
@@ -305,6 +314,12 @@ export const ResponseListProvider = ({
       const dataMapAggregation = await axGetMapAndAggregation(payload);
       setAggregation(dataMapAggregation.aggregation);
       setMap(dataMapAggregation.map);
+    }
+
+    if (currentResetSeq !== resetSeqRef.current) {
+      NProgress.done();
+      setIsLoading(false);
+      return;
     }
 
     if (ccaDataResponse.success) {
@@ -347,8 +362,18 @@ export const ResponseListProvider = ({
   }, [map_results]);
 
   useEffect(() => {
+    if (prevLangRef.current !== lang) {
+      prevLangRef.current = lang;
+      if (Number(filter.f.offset || 0) !== 0 || filter.f.language !== lang) {
+        setFilter((_draft) => {
+          _draft.f.offset = 0;
+          _draft.f.language = lang;
+        });
+        return;
+      }
+    }
     fetchListData();
-  }, [filter, isSearching]);
+  }, [filter, isSearching, lang]);
 
   const addFilter = (key, value) => {
     if (value?.length === 0) {
