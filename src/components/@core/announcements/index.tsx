@@ -1,4 +1,4 @@
-import { Box, Button, CloseButton, Flex } from "@chakra-ui/react";
+import { Box, Button, CloseButton, Flex, Skeleton } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import { useEffect, useRef, useState } from "react";
 import { LuBell, LuChevronLeft, LuChevronRight } from "react-icons/lu";
@@ -83,7 +83,11 @@ export default function Announcement() {
     currentAnnouncement?.translations?.[SITE_CONFIG.LANG.DEFAULT_ID] ||
     firstAvailableTranslation ||
     "";
-  const { text: displayAnnouncementHtml, isAiTranslated } = useOnTheFlyTranslateResult({
+  const {
+    text: displayAnnouncementHtml,
+    isAiTranslated,
+    isTranslating
+  } = useOnTheFlyTranslateResult({
     text: fallbackText,
     enabled: Boolean(open && currentAnnouncement && !hasNativeTranslation),
     isHtml: true
@@ -123,15 +127,28 @@ export default function Announcement() {
           <Box flexShrink={0}>
             <LuBell color={currentAnnouncement.color} size={18} />
           </Box>
-          <Box fontSize="sm" fontWeight="medium" color={currentAnnouncement.color} minW={0} overflowWrap="anywhere">
-            <Box
-              as="span"
-              css={{ "& > p": { display: "inline" } }}
-              dangerouslySetInnerHTML={{
-                __html: getInjectableHTML(displayAnnouncementHtml)
-              }}
-            />
-            {isAiTranslated && <AiGeneratedTag />}
+          <Box
+            fontSize="sm"
+            fontWeight="medium"
+            color={currentAnnouncement.color}
+            flex={isTranslating ? "1" : undefined}
+            minW={0}
+            overflowWrap="anywhere"
+          >
+            {isTranslating ? (
+              <Skeleton h="4" w="full" maxW="360px" borderRadius="sm" />
+            ) : (
+              <>
+                <Box
+                  as="span"
+                  css={{ "& > p": { display: "inline" } }}
+                  dangerouslySetInnerHTML={{
+                    __html: getInjectableHTML(displayAnnouncementHtml)
+                  }}
+                />
+                {isAiTranslated && <AiGeneratedTag />}
+              </>
+            )}
           </Box>
         </Flex>
 

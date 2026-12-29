@@ -1,4 +1,5 @@
-import { Box, Button, Heading, HStack, Spinner, Table, Text } from "@chakra-ui/react";
+import { Box, Button, Heading, HStack, Skeleton, Spinner, Table, Text } from "@chakra-ui/react";
+import { useBatchOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { axGetSpeciesGroupAggregation, GBIFSearchBuffers } from "@services/cca.service";
 import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
@@ -29,6 +30,9 @@ export default function SpeciesGroupAggregation({
   const { t } = useTranslation();
   const [aggregations, setAggregations] = useState<SpeciesGroupAggregation[]>([]);
   const [loading, setLoading] = useState(true);
+  const { translateText, isTextTranslating } = useBatchOnTheFlyTranslate(
+    aggregations.map((agg) => agg.speciesGroup)
+  );
 
   useEffect(() => {
     const fetchAggregations = async () => {
@@ -125,7 +129,11 @@ export default function SpeciesGroupAggregation({
                     <Table.Cell
                       fontWeight={selectedSpeciesGroup === agg.speciesGroup ? "bold" : "normal"}
                     >
-                      {agg.speciesGroup}
+                      {isTextTranslating(agg.speciesGroup) ? (
+                        <Skeleton h="4" w="20" borderRadius="sm" />
+                      ) : (
+                        translateText(agg.speciesGroup)
+                      )}
                     </Table.Cell>
                     <Table.Cell>{agg.totalCount.toLocaleString()}</Table.Cell>
                     <Table.Cell>{agg.uniqueSpeciesCount.toLocaleString()}</Table.Cell>

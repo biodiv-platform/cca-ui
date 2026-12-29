@@ -5,12 +5,14 @@ import {
   Heading,
   HStack,
   Link,
+  Skeleton,
   Spinner,
   Stack,
   Table,
   Text
 } from "@chakra-ui/react";
 import SitePreview from "@components/@core/site-preview";
+import { useBatchOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { axGetGBIFObservations, GBIFSearchBuffers } from "@services/cca.service";
 import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
@@ -62,6 +64,10 @@ export default function GBIFObservations({
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
   const limit = 20;
+  const { translateText, isTextTranslating } = useBatchOnTheFlyTranslate([
+    selectedSpeciesGroup,
+    ...aggregations.flatMap((agg) => [agg.speciesGroup, agg.scientificName])
+  ]);
 
   const fetchObservations = async (currentOffset: number, isInitial = false) => {
     setLoading(true);
@@ -133,7 +139,11 @@ export default function GBIFObservations({
               })}
             {selectedSpeciesGroup && (
               <Badge ml={3} colorPalette="yellow">
-                {t("template:gbif.species_badge", { group: selectedSpeciesGroup })}
+                {isTextTranslating(selectedSpeciesGroup) ? (
+                  <Skeleton h="3" w="16" display="inline-block" verticalAlign="middle" />
+                ) : (
+                  t("template:gbif.species_badge", { group: translateText(selectedSpeciesGroup) })
+                )}
               </Badge>
             )}
             {selectedIucnCategory && (
@@ -209,7 +219,11 @@ export default function GBIFObservations({
                                 _hover={{ textDecoration: "underline" }}
                               >
                                 <HStack gap={1} display="inline-flex" alignItems="center">
-                                  <Text as="span">{agg.scientificName}</Text>
+                                  {isTextTranslating(agg.scientificName) ? (
+                                    <Skeleton h="4" w="44" borderRadius="sm" />
+                                  ) : (
+                                    <Text as="span">{translateText(agg.scientificName)}</Text>
+                                  )}
                                   <LuExternalLink size={16} />
                                 </HStack>
                               </Link>
@@ -217,7 +231,11 @@ export default function GBIFObservations({
                           </Table.Cell>
                           <Table.Cell whiteSpace="nowrap">
                             {agg.speciesGroup ? (
-                              <Text>{agg.speciesGroup}</Text>
+                              isTextTranslating(agg.speciesGroup) ? (
+                                <Skeleton h="4" w="16" borderRadius="sm" />
+                              ) : (
+                                <Text>{translateText(agg.speciesGroup)}</Text>
+                              )
                             ) : (
                               <Text color="gray.400" fontSize="sm">
                                 -

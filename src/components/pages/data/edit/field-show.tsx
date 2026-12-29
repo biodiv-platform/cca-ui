@@ -1,6 +1,6 @@
 import { defaultViewState } from "@biodiv-platform/naksha-commons";
 import { NakshaGmapsView } from "@biodiv-platform/naksha-gmaps-view";
-import { AspectRatio, Box, Heading, List, SimpleGrid } from "@chakra-ui/react";
+import { AspectRatio, Box, Heading, List, SimpleGrid, SkeletonText } from "@chakra-ui/react";
 import AiGeneratedTag from "@components/@core/ai-generated-tag";
 import { getMediaElementFromPath } from "@components/form/multimedia";
 import SITE_CONFIG from "@configs/site-config";
@@ -18,12 +18,20 @@ const RenderText = ({
   translateOnTheFly = false,
   isSsrAiTranslated = false
 }) => {
-  const { text: displayValue, isAiTranslated } = useOnTheFlyTranslateResult({
+  const {
+    text: displayValue,
+    isAiTranslated,
+    isTranslating
+  } = useOnTheFlyTranslateResult({
     text: typeof value === "string" ? value : "",
     enabled: translateOnTheFly,
     isHtml
   });
   const showAiTag = isAiTranslated || isSsrAiTranslated;
+
+  if (isTranslating) {
+    return <SkeletonText noOfLines={isHtml ? 2 : 1} gap="2" maxW="md" />;
+  }
 
   return (
     <Box className="no-br-print" whiteSpace="pre-line">
