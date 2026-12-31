@@ -25,6 +25,7 @@ import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import { LuPencil } from "react-icons/lu";
 
+import AiGeneratedTag from "@/components/@core/ai-generated-tag";
 import NoSSR from "@/components/@core/no-ssr";
 import { Avatar } from "@/components/ui/avatar";
 import {
@@ -183,11 +184,13 @@ export default function ShowHeader() {
           css={{ gap: "1.6rem" }}
         >
           {summaryData.map((i) => (
-            <Box
-              key={i.fieldId}
-              title={i.name}
-              dangerouslySetInnerHTML={{ __html: renderSimpleValue(i.value, i.type, true) }}
-            />
+            <Box key={i.fieldId} title={i.name}>
+              <Box
+                as="span"
+                dangerouslySetInnerHTML={{ __html: renderSimpleValue(i.value, i.type, true) }}
+              />
+              {i._aiTranslated?.value && <AiGeneratedTag />}
+            </Box>
           ))}
         </Flex>
         <Flex alignItems="center" justifyContent="center" mt={6} gap={2} fontWeight="bold">

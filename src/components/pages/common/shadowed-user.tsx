@@ -1,4 +1,5 @@
-import { Flex, Link } from "@chakra-ui/react";
+import { Flex, Link, Skeleton } from "@chakra-ui/react";
+import LocalLink from "@components/@core/local-link";
 import styled from "@emotion/styled";
 import { UserIbp } from "@interfaces/activity";
 import { getUserImage } from "@utils/media";
@@ -18,27 +19,37 @@ const UserBox = styled.div`
 
 export default function ShadowedUser({
   user = {},
-  avatar = true
+  avatar = true,
+  displayName,
+  isNameTranslating = false
 }: {
   user?: UserIbp;
   avatar?: boolean;
+  displayName?: string;
+  isNameTranslating?: boolean;
 }) {
   return (
     <UserBox>
-      <Link color="white" href={`/user/show/${user?.id}`}>
-        <Flex alignItems="center">
-          {avatar && (
-            <Avatar
-              mr={2}
-              flexShrink={0}
-              size="sm"
-              name={user?.name}
-              src={getUserImage(user?.profilePic, user?.name)}
-            />
-          )}
-          <div className="elipsis-2">{user?.name}</div>
-        </Flex>
-      </Link>
+      <LocalLink href={`/user/show/${user?.id}`} prefixGroup={true}>
+        <Link as="span" color="white">
+          <Flex alignItems="center">
+            {avatar && (
+              <Avatar
+                mr={2}
+                flexShrink={0}
+                size="sm"
+                name={user?.name}
+                src={getUserImage(user?.profilePic, user?.name)}
+              />
+            )}
+            {isNameTranslating ? (
+              <Skeleton h="4" w="28" borderRadius="sm" />
+            ) : (
+              <div className="elipsis-2">{displayName || user?.name}</div>
+            )}
+          </Flex>
+        </Link>
+      </LocalLink>
     </UserBox>
   );
 }

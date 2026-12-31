@@ -6,6 +6,7 @@ import useTranslation from "next-translate/useTranslation";
 import { useMemo } from "react";
 import { LuMoveRight } from "react-icons/lu";
 
+import AiGeneratedTag from "@/components/@core/ai-generated-tag";
 import NoSSR from "@/components/@core/no-ssr";
 import { preProcessContent } from "@/utils/pages.util";
 
@@ -57,13 +58,14 @@ export default function Sidebar({ resource }) {
             {resource.title}
           </Heading>
           <NoSSR>
-            <Text
-              fontSize={{ md: "sm", lg: "lg" }}
-              mb={4}
-              maxH="14rem"
-              overflow="auto"
-              dangerouslySetInnerHTML={{ __html: preProcessContent(resource.customDescripition) }}
-            ></Text>
+            <Box fontSize={{ md: "sm", lg: "lg" }} mb={4} maxH="14rem" overflow="auto">
+              <Text
+                as="span"
+                css={{ "& > p:last-child": { display: "inline" } }}
+                dangerouslySetInnerHTML={{ __html: preProcessContent(resource.customDescripition) }}
+              />
+              {resource?._aiTranslated?.customDescripition && <AiGeneratedTag variant="solid" />}
+            </Box>
           </NoSSR>
           {readMoreUIType != "none" && (
             <ReadMore

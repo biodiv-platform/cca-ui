@@ -38,6 +38,20 @@ For end to end typesafe models this grately reduces chances of typos and amazing
 
 Code quality checks are done with `prettier` and `eslint`.
 
+For optional on-the-fly translation of missing CMS/CCA content via the standalone `biodiv-translate` service, configure `TRANSLATION` in `src/configs/site-config.js`:
+
+```js
+TRANSLATION: {
+  ACTIVE: true,
+  URL: "http://127.0.0.1:8000", // biodiv-translate URL (change host/port as needed)
+  TIMEOUT_MS: 25000,
+  SOURCE_LANGS: ["en", "hi"],
+  TARGET_LANGS: ["en", "hi"]
+}
+```
+
+If `URL` or `TIMEOUT_MS` are omitted, `INDICTRANS_URL` and `INDICTRANS_TIMEOUT_MS` from `.env.local` are still used as fallbacks.
+
 ### 📄 License
 
 Apache-2.0 &copy; [Strand Life Sciences](https://github.com/strandls)

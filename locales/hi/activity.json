@@ -6,9 +6,12 @@
   "document_created": "दस्तावेज़ बनाया गया",
   "document_tag_updated": "अद्यतन टैग",
   "document_updated": "दस्तावेज़ अद्यतन",
+  "featured": "प्रदर्शित किया गया",
   "field_created": "फ़ील्ड बनाया गया",
   "field_deleted": "फ़ील्ड हटाया गया",
   "field_updated": "फ़ील्ड अपडेट किया गया",
+  "flag_removed": "फ़्लैग हटाया गया",
+  "flagged": "फ़्लैग किया गया",
   "follower_added": "जोड़ा अनुयायी",
   "follower_removed": "हटाए गए अनुयायी",
   "load_more_activity": "अधिक गतिविधि लोड करें ↺",
@@ -17,5 +20,6 @@
   "permission_added": "अनुमति जोड़ी गई",
   "permission_removed": "अनुमति हटा दी गई",
   "posted_resource": "माइक्रोसाइट में पोस्ट किया गया",
-  "removed_resource": "हटाए गए संसाधन"
+  "removed_resource": "हटाए गए संसाधन",
+  "unfeatured": "प्रदर्शित सूची से हटाया गया"
 }

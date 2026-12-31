@@ -4,6 +4,8 @@ import { LIST_PAGINATION_LIMIT } from "@static/constants";
 import { absoluteUrl } from "@utils/basic";
 import dynamic from "next/dynamic";
 
+import { translateDataListFilters } from "@/utils/translate.server";
+
 const TemplateResponseListComponent = dynamic(() => import("@components/pages/data/list"), {
   ssr: false
 });
@@ -32,11 +34,13 @@ export const getServerSideProps = async (ctx) => {
     language: ctx.locale
   });
 
+  const translatedFiltersList = await translateDataListFilters(filtersList.data, ctx.locale);
+
   return {
     props: {
       initialFilters: payload,
       initialAggregation: aggregationData.data,
-      filtersList: filtersList.data
+      filtersList: translatedFiltersList
     }
   };
 };

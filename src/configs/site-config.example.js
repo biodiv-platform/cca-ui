@@ -6,8 +6,16 @@ const SITE_CONFIG_EXAMPLE = {
     DEFAULT: "en",
     DEFAULT_ID: 205,
     LIST: {
-      en: { NAME: "English", ID: 205 },
-      hi: { NAME: "Hindi", ID: 206 }
+      en: {
+        I: "english",
+        ID: 205,
+        NAME: "English"
+      },
+      hi: {
+        I: "hindi",
+        ID: 259,
+        NAME: "हिंदी"
+      }
     },
     SWITCHER: true
   },
@@ -16,7 +24,8 @@ const SITE_CONFIG_EXAMPLE = {
     API_ENDPOINT_SSR: "http://localhost:8010/proxy/",
     ICON: "/logo.svg",
     TITLE: {
-      en: "Community Conserved Areas"
+      en: "Community Conserved Areas",
+      hi: "समुदाय संरक्षित क्षेत्र"
     },
     URL: "http://localhost:3000"
   },
@@ -68,6 +77,13 @@ const SITE_CONFIG_EXAMPLE = {
   },
   USERGROUP: {
     ACTIVE: true
+  },
+  TRANSLATION: {
+    ACTIVE: true,
+    URL: "http://127.0.0.1:8000", // biodiv-translate URL (change host/port as needed)
+    TIMEOUT_MS: 25000,
+    SOURCE_LANGS: ["en", "hi"],
+    TARGET_LANGS: ["en", "hi"]
   }
 };
 

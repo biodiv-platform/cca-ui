@@ -12,7 +12,7 @@ import ListIcon from "@icons/list";
 import { useEffect } from "react";
 import { LuChevronDown, LuChevronLeft, LuChevronRight, LuChevronUp } from "react-icons/lu";
 
-const ToggleButton = ({ onToggle, top, title, isMobile, mobileTop, isOpen }) => {
+const ToggleButton = ({ onToggle, top, title, iconType, isMobile, mobileTop, isOpen }) => {
   const styles = useBreakpointValue({
     base: {
       top: isOpen ? "100%" : 4,
@@ -20,7 +20,7 @@ const ToggleButton = ({ onToggle, top, title, isMobile, mobileTop, isOpen }) => 
       pr: 24,
       height: "2.5rem",
       width: "2.5rem",
-      icon: title === "Filters" ? <Icon as={FilterIcon} /> : <Icon as={ListIcon} />
+      icon: iconType === "filters" ? <Icon as={FilterIcon} /> : <Icon as={ListIcon} />
     },
     sm: {
       top,
@@ -28,8 +28,8 @@ const ToggleButton = ({ onToggle, top, title, isMobile, mobileTop, isOpen }) => 
       borderLeft: 0,
       borderStartRadius: 0,
       height: "2.4rem",
-      width: "6.2rem",
-      icon: title === "Filters" ? <Icon as={FilterIcon} /> : <Icon as={ListIcon} />
+      minWidth: "6.2rem",
+      icon: iconType === "filters" ? <Icon as={FilterIcon} /> : <Icon as={ListIcon} />
     }
   });
 
@@ -67,7 +67,7 @@ const ToggleButton = ({ onToggle, top, title, isMobile, mobileTop, isOpen }) => 
   );
 };
 
-export const CollapsablePane = ({ children, header, top, title, mobileTop }) => {
+export const CollapsablePane = ({ children, header, top, title, iconType, mobileTop }) => {
   const { open, onToggle, onClose } = useDisclosure({ defaultOpen: false });
   const [isMobile] = useMediaQuery(["(max-width: 480px)"], { fallback: [false] });
   useEffect(() => {
@@ -91,6 +91,7 @@ export const CollapsablePane = ({ children, header, top, title, mobileTop }) => 
         onToggle={onToggle}
         top={top}
         title={title}
+        iconType={iconType}
         isMobile={isMobile}
         mobileTop={mobileTop}
         isOpen={open}

@@ -2,8 +2,10 @@ import Loading from "@components/pages/common/loading";
 import useUserListFilter from "@components/pages/user/common/use-user-filter";
 import styled from "@emotion/styled";
 import useGlobalState from "@hooks/use-global-state";
+import { useBatchOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { axCheckUserGroupFounderOrAdmin } from "@services/usergroup.service";
 import { useRouter } from "next/router";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 
@@ -39,8 +41,13 @@ export default function GridView() {
   const {
     currentGroup: { id }
   } = useGlobalState();
+  const { t } = useTranslation();
   const { pathname } = useRouter();
   const [canEdit, setCanEdit] = useState(false);
+  const users = Array.isArray(userListData?.l) ? userListData.l : [];
+  const { translateText, isTextTranslating } = useBatchOnTheFlyTranslate(
+    users.map((entry) => entry?.user?.name)
+  );
   useEffect(() => {
     if (id) {
       axCheckUserGroupFounderOrAdmin(id).then((data) => {
@@ -59,18 +66,23 @@ export default function GridView() {
         scrollableTarget="items-container"
       >
         <div className="grid-card">
-          {userListData?.l?.map((user) => (
-            <GridViewCard
-              key={user?.user?.id}
-              user={user}
-              canEdit={canEdit}
-              getItemProps={getItemProps}
-            />
-          ))}
+          {userListData?.l?.map((user) => {
+            const rawName = user?.user?.name || "";
+            return (
+              <GridViewCard
+                key={user?.user?.id}
+                user={user}
+                canEdit={canEdit}
+                getItemProps={getItemProps}
+                displayName={rawName ? translateText(rawName) : rawName}
+                isNameTranslating={rawName ? isTextTranslating(rawName) : false}
+              />
+            );
+          })}
         </div>
       </InfiniteScroll>
     </GridViewBox>
   ) : (
-    <p>Users Not Found</p>
+    <p>{t("user:users_not_found")}</p>
   );
 }

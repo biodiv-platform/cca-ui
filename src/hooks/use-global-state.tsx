@@ -1,14 +1,96 @@
+import SITE_CONFIG from "@configs/site-config";
 import { UserGroupCCAExtended } from "@interfaces/custom";
 import { axCheckUserGroupMember } from "@services/app.service";
 import { axGetTree } from "@services/pages.service";
 import { AUTHWALL } from "@static/events";
 import { getParsedUser, removeCookies } from "@utils/auth";
+import { getCachedClientTranslation, translateTextsClient } from "@utils/translate-client";
+import {
+  getAllowedSourceLangs,
+  isTargetLangEnabled,
+  isTranslationActive
+} from "@utils/translate-config";
+import { inferSourceLang, shouldSkipTranslation } from "@utils/translate-script";
 import { useRouter } from "next/router";
 import { DefaultSeo } from "next-seo";
 import useTranslation from "next-translate/useTranslation";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useListener } from "react-gbus";
 import { useDeepCompareMemo } from "use-deep-compare";
+
+const collectPageNodes = (nodes: any[], acc: any[] = []): any[] => {
+  if (!Array.isArray(nodes)) return acc;
+  nodes.forEach((node) => {
+    if (!node || typeof node !== "object") return;
+    acc.push(node);
+    if (Array.isArray(node.children) && node.children.length > 0) {
+      collectPageNodes(node.children, acc);
+    }
+  });
+  return acc;
+};
+
+const translatePageTree = async (tree: any[], targetLang: string): Promise<any[] | null> => {
+  if (!Array.isArray(tree) || !tree.length || !isTargetLangEnabled(targetLang)) {
+    return null;
+  }
+
+  const allowedLocales = Object.keys(SITE_CONFIG.LANG.LIST || {});
+  const allowedSourceLangs = getAllowedSourceLangs();
+  const cloned = structuredClone(tree);
+  const nodes = collectPageNodes(cloned);
+  const pendingBySource = new Map<string, { node: any; title: string }[]>();
+  let changed = false;
+
+  nodes.forEach((node) => {
+    if (typeof node.title !== "string" || shouldSkipTranslation(node.title, targetLang)) return;
+    const title = node.title;
+
+    const sourceLang = inferSourceLang(
+      title,
+      targetLang,
+      allowedLocales,
+      SITE_CONFIG.LANG.DEFAULT,
+      allowedSourceLangs
+    );
+    if (!sourceLang || sourceLang === targetLang) return;
+
+    const cached = getCachedClientTranslation(sourceLang, targetLang, false, title);
+    if (cached !== undefined) {
+      if (cached.trim() !== title.trim()) {
+        node.title = cached;
+        changed = true;
+      }
+      return;
+    }
+
+    const list = pendingBySource.get(sourceLang);
+    if (list) {
+      list.push({ node, title });
+    } else {
+      pendingBySource.set(sourceLang, [{ node, title }]);
+    }
+  });
+
+  for (const [sourceLang, entries] of pendingBySource.entries()) {
+    const resultMap = await translateTextsClient({
+      texts: entries.map((e) => e.title),
+      sourceLang,
+      targetLang,
+      isHtml: false
+    });
+
+    entries.forEach(({ node, title }) => {
+      const translated = resultMap.get(title);
+      if (translated && translated.trim() !== title.trim()) {
+        node.title = translated;
+        changed = true;
+      }
+    });
+  }
+
+  return changed ? cloned : null;
+};
 
 interface GlobalStateContextProps {
   user?;
@@ -51,6 +133,7 @@ export const GlobalStateProvider = ({ initialState, children }: GlobalStateProvi
 
   const [open, setOpen] = useState(true);
   const [announcement, setAnnouncement] = useState(initialState.announcement || {});
+  const pageTreeReqSeqRef = useRef(0);
 
   const router = useRouter();
   const { lang, t } = useTranslation();
@@ -71,12 +154,27 @@ export const GlobalStateProvider = ({ initialState, children }: GlobalStateProvi
   }, [initialState.currentGroup, user]);
 
   const getPageTree = async () => {
+    const seq = ++pageTreeReqSeqRef.current;
+    const useTranslate = isTranslationActive();
+    const treeLanguageId = useTranslate ? SITE_CONFIG.LANG.DEFAULT_ID : initialState.languageId;
+    const targetLang = lang || SITE_CONFIG.LANG.DEFAULT;
+
     try {
       const { data } = await axGetTree({
         userGroupId: initialState.currentGroup?.id,
-        languageId: initialState.languageId
+        languageId: treeLanguageId
       });
-      setPages(data);
+      if (seq !== pageTreeReqSeqRef.current) return;
+
+      const rawPages = Array.isArray(data) ? data : [];
+      setPages(rawPages);
+
+      if (useTranslate && isTargetLangEnabled(targetLang)) {
+        const translated = await translatePageTree(rawPages, targetLang);
+        if (translated && seq === pageTreeReqSeqRef.current) {
+          setPages(translated);
+        }
+      }
     } catch (e) {
       console.error(e);
     }
@@ -84,7 +182,7 @@ export const GlobalStateProvider = ({ initialState, children }: GlobalStateProvi
 
   useEffect(() => {
     getPageTree();
-  }, [initialState.currentGroup?.id, initialState.languageId]);
+  }, [initialState.currentGroup?.id, initialState.languageId, lang]);
 
   useEffect(() => {
     // Reconcile client state with actual browser auth cookies (restores accessToken client-side)

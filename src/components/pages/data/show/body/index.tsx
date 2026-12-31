@@ -52,11 +52,11 @@ export default function ShowBody() {
   const sections = useMemo(
     () => [
       ...templateGroups.map((tg) => ({ id: tg.heading.fieldId, label: tg.heading.name })),
-      { id: "biodiversity", label: "Biodiversity" },
+      { id: "biodiversity", label: t("template:biodiversity") },
       ...(user.id ? [{ id: "groups", label: t("common:microsites") }] : []),
       { id: "comments", label: t("common:activity") }
     ],
-    [templateGroups, user.id]
+    [templateGroups, user.id, t]
   );
 
   if (loading) {
@@ -100,7 +100,7 @@ export default function ShowBody() {
             textAlign="left"
             mb={8}
           >
-            Biodiversity
+            {t("template:biodiversity")}
           </Heading>
           <Stack gap={6}>
             <SpeciesGroupAggregation

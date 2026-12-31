@@ -1,5 +1,6 @@
 import { Box, Button, HStack, Stack, Text } from "@chakra-ui/react";
 import { GBIFSearchBuffers } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 
@@ -20,7 +21,7 @@ interface GBIFSearchDistanceProps {
 
 const isValid = (km: string) => km.trim() !== "" && Number(km) >= 0 && Number(km) <= MAX_BUFFER_KM;
 
-const DistanceInput = ({ label, value, onChange }) => (
+const DistanceInput = ({ label, value, onChange, unitLabel }) => (
   <HStack gap={2}>
     <Text fontSize="sm" color="gray.600" whiteSpace="nowrap">
       {label}
@@ -36,10 +37,10 @@ const DistanceInput = ({ label, value, onChange }) => (
       bg="white"
       invalid={!isValid(value)}
     >
-      <NumberInputField aria-label={`${label} (km)`} />
+      <NumberInputField aria-label={`${label} (${unitLabel})`} />
     </NumberInputRoot>
     <Text fontSize="sm" color="gray.600">
-      km
+      {unitLabel}
     </Text>
   </HStack>
 );
@@ -54,6 +55,7 @@ export default function GBIFSearchDistance({
   hasPoint,
   hasShape
 }: GBIFSearchDistanceProps) {
+  const { t } = useTranslation();
   const [pointKm, setPointKm] = useState(String(value.pointBufferKm));
   const [shapeKm, setShapeKm] = useState(String(value.bufferKm));
 
@@ -82,9 +84,9 @@ export default function GBIFSearchDistance({
       <HStack gap={{ base: 3, md: 5 }} wrap="wrap" rowGap={2}>
         <HStack gap={1}>
           <Text fontSize="sm" fontWeight="semibold" color="gray.700">
-            Buffered distance
+            {t("template:gbif.buffered_distance")}
           </Text>
-          <Tooltip content="GBIF records are counted within this distance of the CCA. Apply to refresh the species groups, IUCN categories, map and species list.">
+          <Tooltip content={t("template:gbif.buffered_distance_tooltip")}>
             <Box color="gray.500" cursor="help" display="flex" alignItems="center">
               <IoInformationCircleOutline size={16} />
             </Box>
@@ -92,16 +94,24 @@ export default function GBIFSearchDistance({
         </HStack>
         {hasShape && (
           <DistanceInput
-            label={hasPoint ? "Around the boundary" : "Around the CCA"}
+            label={
+              hasPoint ? t("template:gbif.around_boundary") : t("template:gbif.around_cca")
+            }
             value={shapeKm}
             onChange={setShapeKm}
+            unitLabel={t("template:gbif.km")}
           />
         )}
         {hasPoint && (
           <DistanceInput
-            label={hasShape ? "Around the point" : "Around the CCA location"}
+            label={
+              hasShape
+                ? t("template:gbif.around_point")
+                : t("template:gbif.around_cca_location")
+            }
             value={pointKm}
             onChange={setPointKm}
+            unitLabel={t("template:gbif.km")}
           />
         )}
         <HStack gap={1} ml={{ md: "auto" }}>
@@ -111,7 +121,7 @@ export default function GBIFSearchDistance({
             disabled={!valid || !changed}
             onClick={() => onApply(draft)}
           >
-            Apply
+            {t("template:gbif.apply")}
           </Button>
           <Button
             size="xs"
@@ -124,13 +134,13 @@ export default function GBIFSearchDistance({
               onApply(DEFAULT_GBIF_SEARCH_BUFFERS);
             }}
           >
-            Reset
+            {t("template:gbif.reset")}
           </Button>
         </HStack>
       </HStack>
       {!valid && (
         <Text fontSize="xs" color="red.600">
-          Enter a distance from 0 to {MAX_BUFFER_KM} km.
+          {t("template:gbif.distance_error", { max: MAX_BUFFER_KM })}
         </Text>
       )}
     </Stack>

@@ -56,7 +56,11 @@ export default function ShowAccordian({ data }) {
                 </AccordionItemTrigger>
               </h3>
               <AccordionItemContent bg="white" p={4}>
-                {isEmpty ? t("common:no_data") : <FieldShow field={field} response={response} />}
+                {isEmpty ? (
+                  t("common:no_data")
+                ) : (
+                  <FieldShow field={field} response={response} translateOnTheFly={true} />
+                )}
               </AccordionItemContent>
             </AccordionItem>
           );

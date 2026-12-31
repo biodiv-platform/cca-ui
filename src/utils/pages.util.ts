@@ -30,5 +30,8 @@ export const preProcessContent = (content) =>
     ?.replace(/\<\/table\>/g, "</table></div>");
 
 export const getFooterLinks = (pages, language) => {
-  return pages?.find((p) => p.id === SITE_CONFIG.FOOTER.PARENT_PAGE_ID[language])?.children || [];
+  const pageId =
+    SITE_CONFIG.FOOTER.PARENT_PAGE_ID[language] ??
+    SITE_CONFIG.FOOTER.PARENT_PAGE_ID[SITE_CONFIG.LANG.DEFAULT];
+  return pages?.find((p) => p.id === pageId)?.children || [];
 };

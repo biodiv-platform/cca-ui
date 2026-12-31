@@ -1,5 +1,6 @@
 import { Box, IconButton, Link } from "@chakra-ui/react";
 import LocalLink from "@components/@core/local-link";
+import SITE_CONFIG from "@configs/site-config";
 import styled from "@emotion/styled";
 import useGlobalState from "@hooks/use-global-state";
 import CrossIcon from "@icons/cross";
@@ -75,17 +76,22 @@ const Logo = styled.div`
 
 export default function PrimaryLogo({ isOpen, onToggle }) {
   const { currentGroup, isCurrentGroupMember, setIsCurrentGroupMember } = useGlobalState();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const { name, nameLocal, icon } = currentGroup;
+  const displayName = currentGroup.id
+    ? name
+    : SITE_CONFIG.SITE.TITLE?.[lang] || SITE_CONFIG.SITE.TITLE?.[SITE_CONFIG.LANG.DEFAULT] || name;
 
   return (
     <Logo>
       <Link asChild>
         <LocalLink href="/" prefixGroup={true}>
-          {currentGroup.id && <img src={`${icon}?w=128&preserve=true`} alt={name} title={name} />}
+          {currentGroup.id && (
+            <img src={`${icon}?w=128&preserve=true`} alt={displayName} title={displayName} />
+          )}
           <Box ml={2} textAlign="center" maxW={{ base: "8rem", sm: "unset" }}>
             {nameLocal && <Box mb={1}>{nameLocal}</Box>}
-            {name}
+            {displayName}
           </Box>
         </LocalLink>
       </Link>

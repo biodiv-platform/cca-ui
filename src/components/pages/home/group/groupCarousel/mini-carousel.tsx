@@ -14,6 +14,7 @@ import LocalLink from "@components/@core/local-link";
 import { memo, useMemo } from "react";
 import { LuMoveRight } from "react-icons/lu";
 
+import AiGeneratedTag from "@/components/@core/ai-generated-tag";
 import { RESOURCE_SIZE } from "@/static/constants";
 import { getNextResourceThumbnail, RESOURCE_CTX } from "@/utils/media";
 import { getInjectableHTML } from "@/utils/text";
@@ -60,7 +61,14 @@ const TextOnlyCard = memo(function TextOnlyCard({
           {item.title}
         </chakra.h2>
 
-        <chakra.div fontSize="lg" color="gray.500" dangerouslySetInnerHTML={desc} />
+        <chakra.div fontSize="lg" color="gray.500">
+          <Box
+            as="span"
+            css={{ "& > p:last-child": { display: "inline" } }}
+            dangerouslySetInnerHTML={desc}
+          />
+          {item?._aiTranslated?.customDescripition && <AiGeneratedTag />}
+        </chakra.div>
       </Box>
 
       {hasButton && (
@@ -114,7 +122,14 @@ const SingleImageCard = memo(function SingleImageCard({
           {item.title}
         </chakra.h2>
 
-        <chakra.div fontSize="lg" color="gray.500" dangerouslySetInnerHTML={desc} />
+        <chakra.div fontSize="lg" color="gray.500">
+          <Box
+            as="span"
+            css={{ "& > p:last-child": { display: "inline" } }}
+            dangerouslySetInnerHTML={desc}
+          />
+          {item?._aiTranslated?.customDescripition && <AiGeneratedTag />}
+        </chakra.div>
 
         {hasButton && (
           <GridItem display="flex" alignItems="center" justifyContent={{ md: "flex-end" }}>
@@ -167,7 +182,14 @@ const GridImageCard = memo(function GridImageCard({ item, imageSrc }: any) {
         </LocalLink>
       </Box>
 
-      <Box p={4} flex="1" color="gray.600" overflow="hidden" dangerouslySetInnerHTML={desc} />
+      <Box p={4} flex="1" color="gray.600" overflow="hidden">
+        <Box
+          as="span"
+          css={{ "& > p:last-child": { display: "inline" } }}
+          dangerouslySetInnerHTML={desc}
+        />
+        {item?._aiTranslated?.customDescripition && <AiGeneratedTag />}
+      </Box>
     </Box>
   );
 });
@@ -196,7 +218,14 @@ const CompactImageCard = memo(function CompactImageCard({ item, imageSrc }: any)
         </LocalLink>
       </Box>
 
-      <Box p={4} color="gray.600" dangerouslySetInnerHTML={desc} />
+      <Box p={4} color="gray.600">
+        <Box
+          as="span"
+          css={{ "& > p:last-child": { display: "inline" } }}
+          dangerouslySetInnerHTML={desc}
+        />
+        {item?._aiTranslated?.customDescripition && <AiGeneratedTag />}
+      </Box>
     </Box>
   );
 });

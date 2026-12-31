@@ -1,9 +1,11 @@
-import { Box, Button, CloseButton, Flex } from "@chakra-ui/react";
+import { Box, Button, CloseButton, Flex, Skeleton } from "@chakra-ui/react";
 import SITE_CONFIG from "@configs/site-config";
 import { useEffect, useRef, useState } from "react";
 import { LuBell, LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
+import AiGeneratedTag from "@/components/@core/ai-generated-tag";
 import useGlobalState from "@/hooks/use-global-state";
+import { useOnTheFlyTranslateResult } from "@/hooks/use-on-the-fly-translate";
 import { AnnouncementType } from "@/interfaces/custom";
 import { getInjectableHTML } from "@/utils/text";
 
@@ -71,11 +73,29 @@ export default function Announcement() {
   const handleMouseEnter = () => setIsPaused(true);
   const handleMouseLeave = () => setIsPaused(false);
 
+  const currentAnnouncement = filteredAnnouncements[currentIndex];
+  const hasNativeTranslation = Boolean(currentAnnouncement?.translations?.[languageId]);
+  const firstAvailableTranslation = Object.values(currentAnnouncement?.translations || {}).find(
+    (val) => typeof val === "string" && val.trim()
+  );
+  const fallbackText =
+    currentAnnouncement?.translations?.[languageId] ||
+    currentAnnouncement?.translations?.[SITE_CONFIG.LANG.DEFAULT_ID] ||
+    firstAvailableTranslation ||
+    "";
+  const {
+    text: displayAnnouncementHtml,
+    isAiTranslated,
+    isTranslating
+  } = useOnTheFlyTranslateResult({
+    text: fallbackText,
+    enabled: Boolean(open && currentAnnouncement && !hasNativeTranslation),
+    isHtml: true
+  });
+
   if (!open || !filteredAnnouncements || filteredAnnouncements.length === 0) {
     return null;
   }
-
-  const currentAnnouncement = filteredAnnouncements[currentIndex];
 
   return (
     <Box
@@ -111,15 +131,25 @@ export default function Announcement() {
             fontSize="sm"
             fontWeight="medium"
             color={currentAnnouncement.color}
+            flex={isTranslating ? "1" : undefined}
             minW={0}
             overflowWrap="anywhere"
-            dangerouslySetInnerHTML={{
-              __html: getInjectableHTML(
-                currentAnnouncement.translations[languageId] ||
-                  currentAnnouncement.translations[SITE_CONFIG.LANG.DEFAULT_ID]
-              )
-            }}
-          />
+          >
+            {isTranslating ? (
+              <Skeleton h="4" w="full" maxW="360px" borderRadius="sm" />
+            ) : (
+              <>
+                <Box
+                  as="span"
+                  css={{ "& > p": { display: "inline" } }}
+                  dangerouslySetInnerHTML={{
+                    __html: getInjectableHTML(displayAnnouncementHtml)
+                  }}
+                />
+                {isAiTranslated && <AiGeneratedTag />}
+              </>
+            )}
+          </Box>
         </Flex>
 
         {filteredAnnouncements.length > 1 && (

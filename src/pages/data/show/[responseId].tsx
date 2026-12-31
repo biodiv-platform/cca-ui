@@ -12,6 +12,8 @@ import { FORM_TYPE } from "@static/constants";
 import { canEditData } from "@utils/auth";
 import { absoluteUrl, capitalize } from "@utils/basic";
 
+import { translateDataShowProps } from "@/utils/translate.server";
+
 const ResponseShowPage = (props) =>
   props.success ? (
     <TemplateResponseShowProvider {...props}>
@@ -54,14 +56,16 @@ export const getServerSideProps = async (ctx) => {
       });
     }
 
+    const translated = await translateDataShowProps({ template, response, header }, ctx.locale);
+
     return {
       props: {
         success: true,
         permissions: { owner, editors },
-        template,
-        response,
+        template: translated.template,
+        response: translated.response,
         canEdit,
-        header,
+        header: translated.header,
         groups: groupsData.groups
       }
     };

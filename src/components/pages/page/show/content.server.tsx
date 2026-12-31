@@ -2,9 +2,10 @@ import { axGetOpenGraphMeta } from "@services/api.service";
 import { getLinkCard, preProcessContent } from "@utils/pages";
 import { useEffect } from "react";
 
+import AiGeneratedTag from "@/components/@core/ai-generated-tag";
 import { Prose } from "@/components/ui/prose";
 
-export function Content({ html }) {
+export function Content({ html, isAiTranslated = false }) {
   const getCards = async (selector, cardType) => {
     const elements = document.querySelectorAll(selector);
     const promises = Array.from(elements).map(async (el) => {
@@ -23,6 +24,7 @@ export function Content({ html }) {
   return (
     <Prose>
       <div className="article" dangerouslySetInnerHTML={{ __html: preProcessContent(html) }} />
+      {isAiTranslated && <AiGeneratedTag ml={0} />}
     </Prose>
   );
 }

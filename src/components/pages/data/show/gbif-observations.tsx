@@ -5,13 +5,16 @@ import {
   Heading,
   HStack,
   Link,
+  Skeleton,
   Spinner,
   Stack,
   Table,
   Text
 } from "@chakra-ui/react";
 import SitePreview from "@components/@core/site-preview";
+import { useBatchOnTheFlyTranslate } from "@hooks/use-on-the-fly-translate";
 import { axGetGBIFObservations, GBIFSearchBuffers } from "@services/cca.service";
+import useTranslation from "next-translate/useTranslation";
 import { useEffect, useState } from "react";
 import { LuExternalLink } from "react-icons/lu";
 
@@ -53,6 +56,7 @@ export default function GBIFObservations({
   selectedSpeciesGroup,
   selectedIucnCategory
 }: GBIFObservationsProps) {
+  const { t } = useTranslation();
   const [aggregations, setAggregations] = useState<SpeciesAggregation[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [totalOccurrenceRecords, setTotalOccurrenceRecords] = useState(0);
@@ -60,6 +64,10 @@ export default function GBIFObservations({
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
   const limit = 20;
+  const { translateText, isTextTranslating } = useBatchOnTheFlyTranslate([
+    selectedSpeciesGroup,
+    ...aggregations.flatMap((agg) => [agg.speciesGroup, agg.scientificName])
+  ]);
 
   const fetchObservations = async (currentOffset: number, isInitial = false) => {
     setLoading(true);
@@ -123,17 +131,24 @@ export default function GBIFObservations({
         {/* Header Panel */}
         <Box bg="white" px={6} py={4} borderBottom="1px solid var(--chakra-colors-gray-300)">
           <Heading size="md" color="gray.800">
-            GBIF Species Observations{" "}
+            {t("template:gbif.observations_title")}{" "}
             {totalCount > 0 &&
-              `(${totalCount} species, ${totalOccurrenceRecords} occurrence records)`}
+              t("template:gbif.observations_summary", {
+                species: totalCount,
+                records: totalOccurrenceRecords
+              })}
             {selectedSpeciesGroup && (
               <Badge ml={3} colorPalette="yellow">
-                Species: {selectedSpeciesGroup}
+                {isTextTranslating(selectedSpeciesGroup) ? (
+                  <Skeleton h="3" w="16" display="inline-block" verticalAlign="middle" />
+                ) : (
+                  t("template:gbif.species_badge", { group: translateText(selectedSpeciesGroup) })
+                )}
               </Badge>
             )}
             {selectedIucnCategory && (
               <Badge ml={3} colorPalette="orange">
-                IUCN: {selectedIucnCategory}
+                {t("template:gbif.iucn_badge", { category: selectedIucnCategory })}
               </Badge>
             )}
           </Heading>
@@ -145,7 +160,7 @@ export default function GBIFObservations({
             <Box textAlign="center" py={8}>
               <Spinner size="lg" />
               <Text mt={4} color="gray.500">
-                Loading species data...
+                {t("template:gbif.loading_species")}
               </Text>
             </Box>
           ) : (
@@ -165,19 +180,19 @@ export default function GBIFObservations({
                         data-sticky
                         bg="white"
                       >
-                        Scientific Name
+                        {t("template:gbif.scientific_name")}
                       </Table.ColumnHeader>
                       <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                        Species Group
+                        {t("template:gbif.species_group")}
                       </Table.ColumnHeader>
                       <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                        Observations
+                        {t("template:gbif.observations")}
                       </Table.ColumnHeader>
                       <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                        IUCN Status
+                        {t("template:gbif.iucn_status")}
                       </Table.ColumnHeader>
                       <Table.ColumnHeader fontWeight="bold" whiteSpace="nowrap">
-                        IBP Species Page
+                        {t("template:gbif.ibp_species_page")}
                       </Table.ColumnHeader>
                     </Table.Row>
                   </Table.Header>
@@ -185,7 +200,7 @@ export default function GBIFObservations({
                     {aggregations.length === 0 ? (
                       <Table.Row>
                         <Table.Cell colSpan={5} textAlign="center" py={8}>
-                          <Text color="gray.500">No observations found</Text>
+                          <Text color="gray.500">{t("template:gbif.no_observations")}</Text>
                         </Table.Cell>
                       </Table.Row>
                     ) : (
@@ -204,7 +219,11 @@ export default function GBIFObservations({
                                 _hover={{ textDecoration: "underline" }}
                               >
                                 <HStack gap={1} display="inline-flex" alignItems="center">
-                                  <Text as="span">{agg.scientificName}</Text>
+                                  {isTextTranslating(agg.scientificName) ? (
+                                    <Skeleton h="4" w="44" borderRadius="sm" />
+                                  ) : (
+                                    <Text as="span">{translateText(agg.scientificName)}</Text>
+                                  )}
                                   <LuExternalLink size={16} />
                                 </HStack>
                               </Link>
@@ -212,7 +231,11 @@ export default function GBIFObservations({
                           </Table.Cell>
                           <Table.Cell whiteSpace="nowrap">
                             {agg.speciesGroup ? (
-                              <Text>{agg.speciesGroup}</Text>
+                              isTextTranslating(agg.speciesGroup) ? (
+                                <Skeleton h="4" w="16" borderRadius="sm" />
+                              ) : (
+                                <Text>{translateText(agg.speciesGroup)}</Text>
+                              )
                             ) : (
                               <Text color="gray.400" fontSize="sm">
                                 -
@@ -283,7 +306,7 @@ export default function GBIFObservations({
               {hasMore && !loading && (
                 <Box textAlign="center" mt={4}>
                   <Button onClick={handleLoadMore} colorPalette="blue" variant="outline" size="sm">
-                    Load More
+                    {t("template:gbif.load_more")}
                   </Button>
                 </Box>
               )}
@@ -291,7 +314,7 @@ export default function GBIFObservations({
               {!hasMore && aggregations.length > 0 && (
                 <Box textAlign="center" mt={4}>
                   <Text fontSize="sm" color="gray.500">
-                    All species loaded
+                    {t("template:gbif.all_species_loaded")}
                   </Text>
                 </Box>
               )}

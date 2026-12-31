@@ -43,7 +43,12 @@ export const NextPageHeader = ({ page }) => {
         {page.galleryData?.length ? (
           <PageSlider images={page.galleryData} description={page.description} />
         ) : null}
-        <PageHeading description={page.description}>{page.title}</PageHeading>
+        <PageHeading
+          description={page.description}
+          isDescriptionAiTranslated={Boolean(page?._aiTranslated?.description)}
+        >
+          {page.title}
+        </PageHeading>
       </Box>
       <PageOptions title={page.title} pageId={page.id} />
     </>
