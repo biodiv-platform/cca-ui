@@ -160,8 +160,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2
       naksha-components-react:
-        specifier: 5.0.15-beta.4
-        version: 5.0.15-beta.4(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
+        specifier: 5.0.15-beta.5
+        version: 5.0.15-beta.5(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
       nanoid:
         specifier: ^6.0.1
         version: 6.0.2
@@ -448,8 +448,8 @@ packages:
       react: '>=18.0.0'
       react-map-gl: '>=7.0.0'
 
-  '@biodiv-platform/naksha-maplibre-layers@5.0.14-beta.3':
-    resolution: {integrity: sha512-9y2VfK8J3SWH900EPxTznreJpTymYPKSvEReyutkBoDpczCtwXp8OjR4Qji9uyR8Mmqyfkd6BWAM5a0fOdbk2Q==}
+  '@biodiv-platform/naksha-maplibre-layers@5.0.14-beta.4':
+    resolution: {integrity: sha512-GiVzXNqg2iezblxuBC6XWOI77hUrpP8dzXkq50P2iNbczFb1Q5l4I//jALfSh6IATYTYRdM6ID1Fzey1GL5jDA==}
     peerDependencies:
       '@dnd-kit/core': '>=6.0.0'
       '@dnd-kit/sortable': '>=8.0.0'
@@ -3021,8 +3021,8 @@ packages:
   murmurhash-js@1.0.0:
     resolution: {integrity: sha512-TvmkNhkv8yct0SVBSy+o8wYzXjE4Zz3PCesbfs8HiCXXdcTuocApFv11UWlNFWKYsP2okqrhb7JNlSm9InBhIw==}
 
-  naksha-components-react@5.0.15-beta.4:
-    resolution: {integrity: sha512-uwPSjskV25fKikYS+8b7q4Zqb2rvrgRlaIDAc+8eFqO6PEE7knrBbhHRSVe7A9L3cjIWDDN9Kl+r4aQv7Uh9aA==}
+  naksha-components-react@5.0.15-beta.5:
+    resolution: {integrity: sha512-IHxJV341dWpO0lngWfx6YH6URxx55w02QA5XNgpQnr8NDIafe8PynmFGHPu5BtdM9RpL1zArhgHbJiYvoT5tlw==}
     peerDependencies:
       react: '>=18.2.0'
 
@@ -4242,7 +4242,7 @@ snapshots:
       - react-dom
       - typescript
 
-  '@biodiv-platform/naksha-maplibre-layers@5.0.14-beta.3(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)':
+  '@biodiv-platform/naksha-maplibre-layers@5.0.14-beta.4(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)':
     dependencies:
       '@biodiv-platform/naksha-commons': 5.0.0(react@19.2.7)
       '@bumaga/tabs': 0.2.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -7302,13 +7302,13 @@ snapshots:
 
   murmurhash-js@1.0.0: {}
 
-  naksha-components-react@5.0.15-beta.4(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3):
+  naksha-components-react@5.0.15-beta.5(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3):
     dependencies:
       '@biodiv-platform/naksha-commons': 5.0.0(react@19.2.7)
       '@biodiv-platform/naksha-gmaps-draw': 4.5.6(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       '@biodiv-platform/naksha-gmaps-view': 4.5.1(@react-google-maps/api@2.20.8(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       '@biodiv-platform/naksha-maplibre-draw': 5.0.17(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
-      '@biodiv-platform/naksha-maplibre-layers': 5.0.14-beta.3(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
+      '@biodiv-platform/naksha-maplibre-layers': 5.0.14-beta.4(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@dnd-kit/sortable@10.0.0(@dnd-kit/core@6.3.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7))(@dnd-kit/utilities@3.2.2(react@19.2.7))(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)(typescript@6.0.3)
       '@biodiv-platform/naksha-maplibre-view': 5.0.7(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-map-gl@8.1.3(maplibre-gl@6.20.0(@types/react@18.3.18)(immer@9.0.21)(react@19.2.7))(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       react: 19.2.7
     transitivePeerDependencies:

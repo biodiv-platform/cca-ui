@@ -59,6 +59,14 @@ export default function Footer() {
                 {t("common:license")}
               </ExternalBlueLink>
             </Text>
+            <Text fontSize="sm">
+              <ExternalBlueLink
+                color="gray.700"
+                href="https://github.com/AI4Bharat/IndicTrans2"
+              >
+                {t("common:translation_attribution")}
+              </ExternalBlueLink>
+            </Text>
             <Stack direction="row" gap={6}>
               <SocialButton
                 label="Mail"

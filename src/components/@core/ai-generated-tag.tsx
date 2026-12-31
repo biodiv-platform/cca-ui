@@ -1,4 +1,5 @@
 import { Badge } from "@chakra-ui/react";
+import useTranslation from "next-translate/useTranslation";
 
 interface AiGeneratedTagProps {
   variant?: "subtle" | "solid" | "outline" | "surface";
@@ -6,6 +7,8 @@ interface AiGeneratedTagProps {
 }
 
 export default function AiGeneratedTag({ variant = "subtle", ml = 1.5 }: AiGeneratedTagProps) {
+  const { t } = useTranslation();
+
   return (
     <Badge
       colorPalette="teal"
@@ -21,7 +24,7 @@ export default function AiGeneratedTag({ variant = "subtle", ml = 1.5 }: AiGener
       verticalAlign="middle"
       className="no-print"
     >
-      AI Translated
+      {t("common:ai_translated")}
     </Badge>
   );
 }

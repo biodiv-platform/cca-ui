@@ -24,7 +24,8 @@ const SITE_CONFIG_EXAMPLE = {
     API_ENDPOINT_SSR: "http://localhost:8010/proxy/",
     ICON: "/logo.svg",
     TITLE: {
-      en: "Community Conserved Areas"
+      en: "Community Conserved Areas",
+      hi: "समुदाय संरक्षित क्षेत्र"
     },
     URL: "http://localhost:3000"
   },
